@@ -101,10 +101,9 @@ void string2binary(const char *s, char *binary) {
   }
 }
 
-void clrInputBuffer() {
+void clearInputBuffer() {
   int c;
-  while ((c = getchar()) != '\n' && c != EOF)
-    ;
+  while((c = getchar()) != '\n' && c != EOF);
 }
 
 /*
@@ -112,6 +111,7 @@ void clrInputBuffer() {
  * @param method Parameter for this function will determine the encryption
  * method.
  */
+//This is wayyy too fucking weak. Add sth. Maybe salt it with server time befor xor?
 int encrypt(int method, char *object_string) {
   switch (method) {
   case 1:
@@ -126,6 +126,9 @@ int encrypt(int method, char *object_string) {
  * method.
  */
 // int decrypt(int method, char *object_string)
+int decrypt(int decryptee, char *key) {
+
+}
 
 //*main
 int main(void) {
@@ -157,7 +160,7 @@ int main(void) {
 
   decrypt_or_encrypt = validate_selection(1, 2);
   if (decrypt_or_encrypt != -1)
-    clrInputBuffer();
+    clearInputBuffer();
 
   switch (decrypt_or_encrypt) {
   case 1: // Encrypt

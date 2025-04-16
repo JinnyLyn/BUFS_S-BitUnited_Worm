@@ -12,12 +12,6 @@ syntax on
 
 colorscheme elflord
 
-call plug#begin()
-
-Plug 'neoclide/coc.nvim', {'branch': 'release'}
-
-call plug#end()
-
 
 " https://raw.githubusercontent.com/neoclide/coc.nvim/master/doc/coc-example-config.vim
 
@@ -41,7 +35,7 @@ set signcolumn=yes
 " no select by `"suggest.noselect": true` in your configuration file
 " NOTE: Use command ':verbose imap <tab>' to make sure tab is not mapped by
 " other plugin before putting this into your config
-inoremap <expr> <Tab> pumvisible() ? coc#_select_confirm(). "\<Esc>la" : "\<Tab>"
+"inoremap <expr> <Tab> pumvisible() ? coc#_select_confirm(). "\<Esc>la" : "\<Tab>"
 "inoremap <silent><expr> <TAB>
 "      \ coc#pum#visible() ? coc#pum#next(1) :
 "      \ CheckBackspace() ? "\<Tab>" :
@@ -50,16 +44,13 @@ inoremap <expr> <Tab> pumvisible() ? coc#_select_confirm(). "\<Esc>la" : "\<Tab>
 
 " Make <CR> to accept selected completion item or notify coc.nvim to format
 " <C-g>u breaks current undo, please make your own choice
-inoremap <silent><expr> <CR> coc#pum#visible() ? coc#pum#confirm()
-                              \: "\<C-g>u\<CR>\<c-r>=coc#on_enter()\<CR>"
-" Function to move to end of line and then press Enter
-function! s:end_and_enter()
-	return "\<End>\<CR>"
-endfunction
+"inoremap <silent><expr> <CR> coc#pum#visible() ? coc#pum#confirm()
+"                              \: "\<C-g>u\<CR>\<c-r>=coc#on_enter()\<CR>"
+
 "Map Shift + Enter in insert mode
-inoremap <silent><expr> <S-CR> <SID>end_and_enter()
+"inoremap <silent><expr> <S-CR> <SID>end_and_enter()
 "Map Ctrl + Space to act as the Right Arrow key in insert mode
-inoremap <C-Space> <Right>
+"inoremap <C-Space> <Right>
 
 
 function! CheckBackspace() abort

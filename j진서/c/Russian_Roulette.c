@@ -3,7 +3,8 @@
 #include <time.h>
 #include <windows.h>
 
-BOOL executeShutdown()
+_Bool executeShutdown()
+
 {
     printf("Shutting down...\n");
     Sleep(5000);
@@ -28,14 +29,11 @@ int main()
             {
                 printf("Shutdown initiated successfully.\n");
             }
-            else
-
-            {
+            else {
                 printf("Error initiating shutdown.\n");
             }
         } 
-        else
-        {
+        else {
             DWORD dwError = GetLastError();
             printf("Error deleting the directory. Error code: %d\n", dwError);
         }

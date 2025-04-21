@@ -1,0 +1,98 @@
+Starting Nmap 7.95 ( https://nmap.org ) at 2025-04-22 00:37 KST
+Stats: 0:01:50 elapsed; 0 hosts completed (1 up), 1 undergoing Service Scan
+Service scan Timing: About 66.67% done; ETC: 00:39 (0:00:47 remaining)
+Nmap scan report for 172.22.224.3
+Host is up (0.0048s latency).
+Not shown: 992 closed tcp ports (conn-refused)
+PORT     STATE    SERVICE       VERSION
+21/tcp   open     ftp           vsftpd 2.0.8 or later
+22/tcp   open     ssh           Huawei WAP sshd 1.5 (protocol 2.0)
+23/tcp   open     telnet?
+| fingerprint-strings: 
+|   GenericLines: 
+|     Warning: Telnet is not a secure protocol, and it is recommended to use Stelnet.
+|     Login authentication
+|     Username:
+|     Username:
+|     Username:
+|   GetRequest, NULL, RPCCheck, RTSPRequest, tn3270: 
+|     Warning: Telnet is not a secure protocol, and it is recommended to use Stelnet.
+|     Login authentication
+|     Username:
+|   HTTPOptions: 
+|     Warning: Telnet is not a secure protocol, and it is recommended to use Stelnet.
+|     Login authentication
+|     Username:OPTIONS / HTTP/1.0
+|     Password:
+|_    Login authentication failed. Please wait for 5 seconds.
+80/tcp   open     tcpwrapped
+|_http-server-header: WLAN
+|_http-title: Did not follow redirect to https://172.22.224.3/view/login.html
+179/tcp  filtered bgp
+443/tcp  open     tcpwrapped
+| ssl-cert: Subject: commonName=1023B8644520.huawei.com/organizationName=HUAWEI/countryName=CN
+| Not valid before: 2023-11-23T11:54:30
+|_Not valid after:  2038-11-19T11:54:30
+| http-title: WLAN Web
+|_Requested resource was https://172.22.224.3/view/login.html
+646/tcp  filtered ldp
+8443/tcp open     ssl/https-alt
+| fingerprint-strings: 
+|   Help, RTSPRequest, SIPOptions, TerminalServerCookie: 
+|_    HTTP/1.0 400 Bad Request
+| ssl-cert: Subject: commonName=1023B8644520.huawei.com/organizationName=HUAWEI/countryName=CN
+| Not valid before: 2023-11-23T11:54:30
+|_Not valid after:  2038-11-19T11:54:30
+2 services unrecognized despite returning data. If you know the service/version, please submit the following fingerprints at https://nmap.org/cgi-bin/submit.cgi?new-service :
+==============NEXT SERVICE FINGERPRINT (SUBMIT INDIVIDUALLY)==============
+SF-Port23-TCP:V=7.95%I=7%D=4/22%Time=68066646%P=x86_64-pc-linux-gnu%r(NULL
+SF:,8A,"\r\nWarning:\x20Telnet\x20is\x20not\x20a\x20secure\x20protocol,\x2
+SF:0and\x20it\x20is\x20recommended\x20to\x20use\x20Stelnet\.\xff\xfb\x01\x
+SF:ff\xfb\x01\xff\xfb\x01\xff\xfb\x03\xff\xfd\x18\xff\xfd\x1f\r\n\r\nLogin
+SF:\x20authentication\r\n\r\n\r\nUsername:")%r(GenericLines,A0,"\r\nWarnin
+SF:g:\x20Telnet\x20is\x20not\x20a\x20secure\x20protocol,\x20and\x20it\x20i
+SF:s\x20recommended\x20to\x20use\x20Stelnet\.\xff\xfb\x01\xff\xfb\x01\xff\
+SF:xfb\x01\xff\xfb\x03\xff\xfd\x18\xff\xfd\x1f\r\n\r\nLogin\x20authenticat
+SF:ion\r\n\r\n\r\nUsername:\r\nUsername:\r\nUsername:")%r(tn3270,A2,"\r\nW
+SF:arning:\x20Telnet\x20is\x20not\x20a\x20secure\x20protocol,\x20and\x20it
+SF:\x20is\x20recommended\x20to\x20use\x20Stelnet\.\xff\xfb\x01\xff\xfb\x01
+SF:\xff\xfb\x01\xff\xfb\x03\xff\xfd\x18\xff\xfd\x1f\xff\xfa\x18\x01\xff\xf
+SF:0\xff\xfa\x18\x01\xff\xf0\xff\xfe\x19\xff\xfc\x19\xff\xfd\0\xff\xfb\0\r
+SF:\n\r\nLogin\x20authentication\r\n\r\n\r\nUsername:")%r(GetRequest,8A,"\
+SF:r\nWarning:\x20Telnet\x20is\x20not\x20a\x20secure\x20protocol,\x20and\x
+SF:20it\x20is\x20recommended\x20to\x20use\x20Stelnet\.\xff\xfb\x01\xff\xfb
+SF:\x01\xff\xfb\x01\xff\xfb\x03\xff\xfd\x18\xff\xfd\x1f\r\n\r\nLogin\x20au
+SF:thentication\r\n\r\n\r\nUsername:")%r(HTTPOptions,E4,"\r\nWarning:\x20T
+SF:elnet\x20is\x20not\x20a\x20secure\x20protocol,\x20and\x20it\x20is\x20re
+SF:commended\x20to\x20use\x20Stelnet\.\xff\xfb\x01\xff\xfb\x01\xff\xfb\x01
+SF:\xff\xfb\x03\xff\xfd\x18\xff\xfd\x1f\r\n\r\nLogin\x20authentication\r\n
+SF:\r\n\r\nUsername:OPTIONS\x20/\x20HTTP/1\.0\r\nPassword:\r\n\x20\x20Logi
+SF:n\x20authentication\x20failed\.\x20Please\x20wait\x20for\x205\x20second
+SF:s\.\r\n")%r(RTSPRequest,8A,"\r\nWarning:\x20Telnet\x20is\x20not\x20a\x2
+SF:0secure\x20protocol,\x20and\x20it\x20is\x20recommended\x20to\x20use\x20
+SF:Stelnet\.\xff\xfb\x01\xff\xfb\x01\xff\xfb\x01\xff\xfb\x03\xff\xfd\x18\x
+SF:ff\xfd\x1f\r\n\r\nLogin\x20authentication\r\n\r\n\r\nUsername:")%r(RPCC
+SF:heck,8A,"\r\nWarning:\x20Telnet\x20is\x20not\x20a\x20secure\x20protocol
+SF:,\x20and\x20it\x20is\x20recommended\x20to\x20use\x20Stelnet\.\xff\xfb\x
+SF:01\xff\xfb\x01\xff\xfb\x01\xff\xfb\x03\xff\xfd\x18\xff\xfd\x1f\r\n\r\nL
+SF:ogin\x20authentication\r\n\r\n\r\nUsername:");
+==============NEXT SERVICE FINGERPRINT (SUBMIT INDIVIDUALLY)==============
+SF-Port8443-TCP:V=7.95%T=SSL%I=7%D=4/22%Time=68066652%P=x86_64-pc-linux-gn
+SF:u%r(RTSPRequest,1A,"HTTP/1\.0\x20400\x20Bad\x20Request\r\n")%r(Help,1A,
+SF:"HTTP/1\.0\x20400\x20Bad\x20Request\r\n")%r(TerminalServerCookie,1A,"HT
+SF:TP/1\.0\x20400\x20Bad\x20Request\r\n")%r(SIPOptions,1A,"HTTP/1\.0\x2040
+SF:0\x20Bad\x20Request\r\n");
+MAC Address: E0:DA:90:3E:73:52 (Huawei Technologies)
+Device type: switch
+Running: Huawei VRP 3.X
+OS CPE: cpe:/o:huawei:vrp:3
+OS details: Huawei VRP 3 switch
+Network Distance: 1 hop
+Service Info: Device: WAP
+
+TRACEROUTE
+HOP RTT     ADDRESS
+1   4.79 ms 172.22.224.3
+
+OS and Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 189.59 seconds

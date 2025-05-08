@@ -1,0 +1,18 @@
+Starting Nmap 7.95 ( https://nmap.org ) at 2025-05-08 15:03 KST
+Nmap scan report for 223.195.222.138
+Host is up (0.015s latency).
+All 1000 scanned ports on 223.195.222.138 are in ignored states.
+Not shown: 1000 filtered tcp ports (no-response)
+Too many fingerprints match this host to give specific OS details
+Network Distance: 5 hops
+
+TRACEROUTE (using proto 1/icmp)
+HOP RTT      ADDRESS
+1   16.71 ms 172.22.224.1
+2   ...
+3   21.01 ms 172.22.32.139
+4   21.01 ms 172.22.32.162
+5   21.02 ms 223.195.222.138
+
+OS and Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 32.24 seconds

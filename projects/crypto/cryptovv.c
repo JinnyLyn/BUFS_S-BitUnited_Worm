@@ -8,7 +8,7 @@
 
 void *allocated[MAX_ALLOC_VAR];
 int allocated_count = 0;
-char mykey[] = "mykey";
+char mykey[6] = "mykey";
 char object_string[BUFFER_SIZE];
 int *addmykeyobjectstring = 0;
 int *xormykeyobjectstring = 0;
@@ -20,9 +20,9 @@ int *xormykeyobjectstring = 0;
  * -2: memory allocation failure
  * -3: encryption failure
  */
-char err1[39] = "Error Reading Input!!!\nExiting...\n";
-char err2[54] = "Memory failure\nExiting...\n";
-char err3[37] = "Undefined error\nExiting...\n";
+char err_input[39] = "Error Reading Input!!!\nExiting...\n";
+char err_memory[54] = "Memory failure\nExiting...\n";
+char err_undef[37] = "Undefined error\nExiting...\n";
 
 // Initial message
 void InitialMessage() {
@@ -75,7 +75,7 @@ int validate_selection(int min, int max) {
     }
     return value;
   } else {
-    fprintf(stderr, "%s\n", err1);
+    fprintf(stderr, "%s\n", err_input);
     return -1;
   }
 }
@@ -146,7 +146,7 @@ int main(void) {
   if (fgets(object_string, BUFFER_SIZE, stdin) != NULL) {
     object_string[strcspn(object_string, "\n")] = '\0';
   } else {
-    fprintf(stderr, "%s", err1);
+    fprintf(stderr, "%s", err_input);
     freeMalloc();
     return -1;
   }
@@ -185,7 +185,7 @@ int main(void) {
       decrypt(decrypt_method_selection, object_string);
     }
   default:
-    fprintf(stderr, "%s", err3);
+    fprintf(stderr, "%s", err_undef);
     freeMalloc();
     return -3;
   }

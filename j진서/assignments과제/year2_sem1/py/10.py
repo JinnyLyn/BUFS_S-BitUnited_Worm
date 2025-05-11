@@ -1,5 +1,6 @@
 import random as r
 
+# 처음 작성한 코드
 def game():
     get_random = r.randint(0, 2)
     player_selection = int(input("컴퓨터와 가위바위보 대결을 합니다. 선택을 숫자로 해주세요(가위:0, 바위:1, 보:2): "))
@@ -26,15 +27,16 @@ def game():
     else:
         print("비겼습니다")
 
+# 더 나은 코드
 def game_better():
     hands = ["가위", "바위", "보"]
     outcomes = ["비겼습니다", "당신이 이겼습니다", "컴퓨터가 이겼습니다"]
 
     user_input = input("컴퓨터와 가위바위보 대결을 합니다. 선택을 숫자로 해주세요 (가위:0, 바위:1, 보:2): ")
 
-    if not user_input.isdigit() or int(user_input) not in [0, 1, 2]:
-        print("잘못된 입력입니다. 0, 1, 2 중 하나를 선택해주세요.")
-        return
+    #if not user_input.isdigit() or int(user_input) not in [0, 1, 2]:
+    #    print("잘못된 입력입니다. 0, 1, 2 중 하나를 선택해주세요.")
+    #    return
 
     player = int(user_input)
     computer = r.randint(0, 2)

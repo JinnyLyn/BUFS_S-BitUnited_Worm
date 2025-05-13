@@ -6,6 +6,9 @@
 lvim.keys.normal_mode["H"] = ":BufferLineCyclePrev<CR>"
 lvim.keys.normal_mode["L"] = ":BufferLineCycleNext<CR>"
 lvim.keys.normal_mode["W"] = ":BufferKill<CR>"
+vim.opt.shiftwidth = 2
+vim.opt.relativenumber = true
+vim.opt.tabstop = 2
 local function open_nvim_tree()
   --open the tree
   require("nvim-tree.api").tree.open()

@@ -51,3 +51,10 @@ vim.api.nvim_create_autocmd("WinClosed", {
   end,
   nested = true
 })
+
+lvim.plugins = {
+  {
+    "tpope/vim-surround",
+    "tpope/vim-repeat"
+  }
+}

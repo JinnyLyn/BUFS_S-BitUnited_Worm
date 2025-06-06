@@ -15,6 +15,9 @@ local function open_nvim_tree()
 end
 
 vim.api.nvim_create_autocmd({ "VimEnter" }, { callback = open_nvim_tree} )
+-- optional: ensure <C-e> behavior is always consistent
+vim.keymap.set("i", "<C-e>", "<C-o>$", { noremap = true, silent = true })
+
 
 local function tab_win_closed(winnr)
   local api = require"nvim-tree.api"
@@ -55,6 +58,25 @@ vim.api.nvim_create_autocmd("WinClosed", {
 lvim.plugins = {
   {
     "tpope/vim-surround",
-    "tpope/vim-repeat"
-  }
+    "tpope/vim-repeat",
+  },
+  {
+    "abecodes/tabout.nvim",
+    config = function()
+      require("tabout").setup({
+        tabkey = "<C-l>",            -- Use Ctrl + L to jump out of pairs
+        backwards_tabkey = "<S-Tab>",-- You can keep Shift-Tab to jump backwards
+        act_as_tab = false,          -- <Tab> won't act as fallback insert
+        act_as_shift_tab = false,
+        enable_backwards = true,
+        completion = false,          -- Set true if using nvim-cmp
+        ignore_beginning = false,
+        exclude = {},                -- Add filetypes here to disable if needed
+      })
+    end,
+    dependencies = {
+      "nvim-treesitter/nvim-treesitter",
+      "hrsh7th/nvim-cmp",
+    },
+  },
 }

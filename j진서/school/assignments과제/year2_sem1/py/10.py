@@ -32,11 +32,15 @@ def game_better():
     hands = ["가위", "바위", "보"]
     outcomes = ["비겼습니다", "당신이 이겼습니다", "컴퓨터가 이겼습니다"]
 
-    user_input = input("컴퓨터와 가위바위보 대결을 합니다. 선택을 숫자로 해주세요 (가위:0, 바위:1, 보:2): ")
-
-    #if not user_input.isdigit() or int(user_input) not in [0, 1, 2]:
-    #    print("잘못된 입력입니다. 0, 1, 2 중 하나를 선택해주세요.")
-    #    return
+    while True:
+        user_input = input("컴퓨터와 가위바위보 대결을 합니다. 선택을 숫자로 해주세요 (가위:0, 바위:1, 보:2): ")
+        try:
+            user_input = int(user_input)
+            if 0 <= user_input <= 2:
+                break
+            print("[!] 잘못 입력하셨습니다. 0, 1, 2 중 하나를 선택해주세요 [!]")
+        except ValueError:
+            print("[!] 잘못 입력하셨습니다. 0, 1, 2 중 하나를 선택해주세요 [!]")
 
     player = int(user_input)
     computer = r.randint(0, 2)
@@ -48,4 +52,8 @@ def game_better():
     print(outcomes[result])
 
 if __name__ == "__main__":
-    game_better()
+    try:
+        #game()
+        game_better()
+    except KeyboardInterrupt:
+        print("\n\n\n[!] Ctrl+C detected [!]\nGoodbye!")

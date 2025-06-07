@@ -1,0 +1,31 @@
+[WordLists]
+decimal.wordlist
+has 4/5/6/8 digit random number.
+
+
+### GUIDE
+## 1 - using wordlist with hashcat
+# choose a .pcap file and corresponding wordlist if you wanna use one created by crunch
+hcxpcapngtool -o <output>.22000 -E <essid_list>.txt -I <identitylist> <handshake>.pcap
+hashcat --force -m 22000 /path/to/<output>.22000 /path/to/<wordlist>
+
+# for improved performance by optimizing workload and using optimized kernel
+hashcat -m 22000 <output>.22000 <wordlist> --force -w 3 --optimized-kernel-enable
+
+## 2 - using JtR
+# prepare hash in JtR format
+hcxpcapngtool -E <essidlist> -I <identitylist> -U <userlist> -z <john_hashes>.txt <input>.pcap
+
+# Run john with mask mode (WPA/WPA2). replace format wpa with wpa-opencl to use GPU acceleration if avaliable
+# to check support, run 'john --list=formats'
+# --fork=N to split workload across CPU cores. [!]ignored when GPU acceleration is used[!]
+# For monitoring progress, run 'john --status' on another terminal 
+john --format=wpa --mask='<format>' <john_hashes>.txt
+
+# JtR mask Syntax 
+?l      Lowercase letter            a-z 
+?u      Uppercase letter            A-Z
+?d      Digit                       0-9
+?s      Every special char          `!@#$%^&*()_+-=[]{} etc.
+?a      All printable ASCII         Combines ?l?u?d?s
+?b      All bytes (0x00-0xff)       For binary data

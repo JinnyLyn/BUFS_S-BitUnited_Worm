@@ -16,8 +16,8 @@ end
 
 vim.api.nvim_create_autocmd({ "VimEnter" }, { callback = open_nvim_tree} )
 -- shift e, shift q to move end or home
-vim.keymap.set("i", "<S-q>", "<Esc>I", { noremap = true, silent = true })
-vim.keymap.set("i", "<S-e>", "<Esc>A", { noremap = true, silent = true })
+vim.keymap.set("i", "<C-u>", "<Esc>I", { noremap = true, silent = true })
+vim.keymap.set("i", "<C-o>", "<Esc>A", { noremap = true, silent = true })
 
 
 

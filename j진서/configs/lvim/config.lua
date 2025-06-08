@@ -15,8 +15,11 @@ local function open_nvim_tree()
 end
 
 vim.api.nvim_create_autocmd({ "VimEnter" }, { callback = open_nvim_tree} )
--- optional: ensure <C-e> behavior is always consistent
-vim.keymap.set("i", "<C-e>", "<C-o>$", { noremap = true, silent = true })
+-- shift e, shift q to move end or home
+vim.keymap.set("i", "<S-q>", "<Esc>I", { noremap = true, silent = true })
+vim.keymap.set("i", "<S-e>", "<Esc>A", { noremap = true, silent = true })
+
+
 
 
 local function tab_win_closed(winnr)
@@ -64,7 +67,7 @@ lvim.plugins = {
     "abecodes/tabout.nvim",
     config = function()
       require("tabout").setup({
-        tabkey = "<C-l>",            -- Use Ctrl + L to jump out of pairs
+        tabkey = "<Tab>",            -- Use Ctrl + L to jump out of pairs
         backwards_tabkey = "<S-Tab>",-- You can keep Shift-Tab to jump backwards
         act_as_tab = false,          -- <Tab> won't act as fallback insert
         act_as_shift_tab = false,

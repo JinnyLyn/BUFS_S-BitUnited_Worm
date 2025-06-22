@@ -4,6 +4,9 @@
 #include <ctype.h>
 #include <stdio.h>
 
+/*TODO: strcspn, strtol 활용해서 인풋 필터링 할 것.
+* 예외문 활용할것. */
+
 bool is_prime(int n) {
   if (n <= 1) return false;
   if (n <= 3) return true;

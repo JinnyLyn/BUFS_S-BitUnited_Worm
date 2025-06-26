@@ -1,3 +1,4 @@
+[!] 172.22.244.3 is the switch config page. Rest of the hosts ending with .1 is EXOS login page [!]
 172.22.32.1
 172.22.32.2
 172.22.32.5

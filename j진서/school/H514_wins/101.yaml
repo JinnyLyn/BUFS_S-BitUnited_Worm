@@ -1,0 +1,32 @@
+Starting Nmap 7.95 ( https://nmap.org ) at 2025-09-18 15:02 KST
+NSE: Loaded 47 scripts for scanning.
+Initiating ARP Ping Scan at 15:02
+Scanning 10.0.0.101 [1 port]
+Completed ARP Ping Scan at 15:02, 0.05s elapsed (1 total hosts)
+Initiating Parallel DNS resolution of 1 host. at 15:02
+Completed Parallel DNS resolution of 1 host. at 15:02, 0.03s elapsed
+Initiating SYN Stealth Scan at 15:02
+Scanning 10.0.0.101 [1000 ports]
+Discovered open port 22/tcp on 10.0.0.101
+Discovered open port 111/tcp on 10.0.0.101
+Completed SYN Stealth Scan at 15:02, 0.09s elapsed (1000 total ports)
+Initiating Service scan at 15:02
+Scanning 2 services on 10.0.0.101
+Completed Service scan at 15:03, 6.01s elapsed (2 services on 1 host)
+NSE: Script scanning 10.0.0.101.
+Initiating NSE at 15:03
+Completed NSE at 15:03, 0.02s elapsed
+Initiating NSE at 15:03
+Completed NSE at 15:03, 0.01s elapsed
+Nmap scan report for 10.0.0.101
+Host is up (0.0017s latency).
+Not shown: 998 closed tcp ports (reset)
+PORT    STATE SERVICE VERSION
+22/tcp  open  ssh     OpenSSH 7.4 (protocol 2.0)
+111/tcp open  rpcbind 2-4 (RPC #100000)
+MAC Address: B4:05:5D:BB:BC:9C (Inspur Electronic Information Industry)
+
+Read data files from: /usr/share/nmap
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 6.53 seconds
+           Raw packets sent: 1001 (44.028KB) | Rcvd: 1001 (40.036KB)

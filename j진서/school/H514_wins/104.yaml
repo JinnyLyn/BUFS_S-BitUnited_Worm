@@ -1,0 +1,53 @@
+Starting Nmap 7.95 ( https://nmap.org ) at 2025-09-18 16:09 KST
+NSE: Loaded 47 scripts for scanning.
+Initiating ARP Ping Scan at 16:09
+Scanning 10.0.0.104 [1 port]
+Completed ARP Ping Scan at 16:09, 0.06s elapsed (1 total hosts)
+Initiating Parallel DNS resolution of 1 host. at 16:09
+Completed Parallel DNS resolution of 1 host. at 16:09, 0.03s elapsed
+Initiating SYN Stealth Scan at 16:09
+Scanning 10.0.0.104 [1000 ports]
+Discovered open port 22/tcp on 10.0.0.104
+Discovered open port 443/tcp on 10.0.0.104
+Completed SYN Stealth Scan at 16:09, 0.11s elapsed (1000 total ports)
+Initiating Service scan at 16:09
+Scanning 2 services on 10.0.0.104
+Completed Service scan at 16:11, 100.26s elapsed (2 services on 1 host)
+NSE: Script scanning 10.0.0.104.
+Initiating NSE at 16:11
+Completed NSE at 16:11, 0.61s elapsed
+Initiating NSE at 16:11
+Completed NSE at 16:11, 0.11s elapsed
+Nmap scan report for 10.0.0.104
+Host is up (0.0015s latency).
+Not shown: 998 closed tcp ports (reset)
+PORT    STATE SERVICE   VERSION
+22/tcp  open  ssh       libssh (protocol 2.0)
+443/tcp open  ssl/https
+1 service unrecognized despite returning data. If you know the service/version, please submit the following fingerprint at https://nmap.org/cgi-bin/submit.cgi?new-service :
+SF-Port443-TCP:V=7.95%T=SSL%I=7%D=9/18%Time=68CBB034%P=x86_64-pc-linux-gnu
+SF:%r(GetRequest,5C24,"HTTP/1\.0\x20200\x20OK\r\nConnection:\x20close\r\nC
+SF:ontent-Type:\x20text/html\r\nContent-Length:\x2023465\r\nDate:\x20Thu,\
+SF:x2018\x20Sep\x202025\x2006:52:19\x20GMT\r\n\r\n\xef\xbb\xbf<!DOCTYPE\x2
+SF:0HTML\x20PUBLIC\x20\"-//W3C//DTD\x20HTML\x204\.01\x20Transitional//EN\"
+SF:\x20>\r\n<html>\r\n<head>\r\n<title></title>\r\n\r\n<meta\x20http-equiv
+SF:=\"Content-Type\"\x20content=\"text/html;\x20charset=euc-kr\">\r\n\r\n<
+SF:style\x20type=\"text/css\">\r\n\t\.text_red_light\x20{\r\n\t\tfont-fami
+SF:ly:\x20\xea\xb5\xb4\xeb\xa6\xbc;\r\n\t\tfont-size:\x2012px;\r\n\t\tfont
+SF:-weight:\x20none;\r\n\t\tcolor:\x20#e60011;\r\n\t}\r\n\tbody\x20{\x20\r
+SF:\n\tbackground-image\x20:\x20url\(\./img/background\.jpg\);\x20\r\n\tfo
+SF:nt-size\x20:\x2012px;\x20\r\n\tfont-family\x20:\x20Verdana,\x20Arial,\x
+SF:20Helvetica,\x20SunSans-Regular,\x20Sans-Serif;\x20\r\n\tcolor\x20:\x20
+SF:#564b47;\x20\r\n\tpadding\x20:\x200;\x20\r\n\tmargin\x20:\x200;\x20\r\n
+SF:\t}\x20\r\n\t#content\x20{\x20\r\n\tposition\x20:\x20absolute;\x20\r\n\
+SF:theight\x20:\x20447px;\x20\r\n\twidth\x20:\x20608px;\x20\r\n\tmargin\x2
+SF:0:\x20-100px\x200\x200\x20-200px;\x20\r\n\ttop\x20:\x2030%;\x20\r\n\tle
+SF:ft\x20:\x2045%;\x20\r\n\ttext-align\x20:\x20left;\x20\r\n\tpadding\x20:
+SF:\x200;\x20\r\n\t}\x20\r\n\t\.text_white\x20{\x20\r\n\tfont-family\x20:\
+SF:x20Dotum,\x20Gulim,\x20AppleGothic,\x20Sans-serif;\x20\r\n\tfont-s");
+MAC Address: 08:35:71:07:A0:B6 (CASwell)
+
+Read data files from: /usr/share/nmap
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 101.41 seconds
+           Raw packets sent: 1001 (44.028KB) | Rcvd: 1001 (40.036KB)

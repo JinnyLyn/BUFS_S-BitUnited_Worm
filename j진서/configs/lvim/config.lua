@@ -100,6 +100,14 @@ lvim.plugins = {
         enable_backwards = true,
         completion = false,          -- Set true if using nvim-cmp
         ignore_beginning = false,
+        tabouts = {
+          {open = "'", close = "'"},
+          {open = '"', close = '"'},
+          {open = '`', close = '`'},
+          {open = '(', close = ')'},
+          {open = '[', close = ']'},
+          {open = '{', close = '}'}
+        },
         exclude = {},                -- Add filetypes here to disable if needed
       })
     end,

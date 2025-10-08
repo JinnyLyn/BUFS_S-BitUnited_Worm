@@ -3,6 +3,17 @@
 -- Video Tutorials: https://www.youtube.com/watch?v=sFA9kX-Ud_c&list=PLhoH5vyxr6QqGu0i7tt_XoVK9v-KvZ3m6
 -- Forum: https://www.reddit.com/r/lunarvim/
 -- Discord: https://discord.com/invite/Xb9B4Ny
+
+-- disable cmp Tab / S-Tab so tabout.nvim can take them
+pcall(function()
+  if lvim and lvim.builtin and lvim.builtin.cmp and lvim.builtin.cmp.mapping then
+    lvim.builtin.cmp.mapping["<Tab>"] = nil
+    lvim.builtin.cmp.mapping["<S-Tab>"] = nil
+  end
+end)
+
+
+
 lvim.keys.normal_mode["H"] = ":BufferLineCyclePrev<CR>"
 lvim.keys.normal_mode["L"] = ":BufferLineCycleNext<CR>"
 lvim.keys.normal_mode["W"] = ":BufferKill<CR>"
@@ -15,7 +26,7 @@ local function open_nvim_tree()
 end
 
 vim.api.nvim_create_autocmd({ "VimEnter" }, { callback = open_nvim_tree} )
--- shift e, shift q to move end or home
+-- Ctrl u, Ctrl o to move end or home
 vim.keymap.set("i", "<C-u>", "<Esc>I", { noremap = true, silent = true })
 vim.keymap.set("i", "<C-o>", "<Esc>A", { noremap = true, silent = true })
 
@@ -51,25 +62,40 @@ local function tab_win_closed(winnr)
 end
 
 vim.api.nvim_create_autocmd("WinClosed", {
-  callback = function ()
+  callback = function()
     local winnr = tonumber(vim.fn.expand("<amatch>"))
-    vim.schedule_wrap(tab_win_closed(winnr))
+    if winnr and vim.api.nvim_win_is_valid(winnr) then
+      tab_win_closed(winnr)
+    end
   end,
-  nested = true
+  nested = true,
+})
+
+-- Disable cmp from using <Tab> and <S-Tab>
+local cmp = require("cmp")
+cmp.setup({
+  mapping = {
+    ["<Tab>"] = nil,
+    ["<S-Tab"] = nil,
+  },
 })
 
 lvim.plugins = {
+  { "tpope/vim-surround" },
+  { "tpope/vim-repeat" },
   {
-    "tpope/vim-surround",
-    "tpope/vim-repeat",
+    "folke/lsp-colors.nvim",
+    event = "BufRead",
   },
+  { "rktjmp/lush.nvim" },
+
   {
     "abecodes/tabout.nvim",
     config = function()
       require("tabout").setup({
         tabkey = "<Tab>",            -- Use Ctrl + L to jump out of pairs
         backwards_tabkey = "<S-Tab>",-- You can keep Shift-Tab to jump backwards
-        act_as_tab = false,          -- <Tab> won't act as fallback insert
+        act_as_tab = true,          -- <Tab> won't act as fallback insert
         act_as_shift_tab = false,
         enable_backwards = true,
         completion = false,          -- Set true if using nvim-cmp

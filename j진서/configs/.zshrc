@@ -113,4 +113,5 @@ alias l="eza -l --icons=always --group-directories-first --follow-symlinks"
 alias la="eza -la --icons=always --group-directories-first --follow-symlinks"
 alias lt="eza -l --icons=always --group-directories-first --follow-symlinks -T"
 alias lat="eza -la --icons=always --group-directories-first --follow-symlinks -T"
-
+alias bat="batcat"
+alias ctfs="cd ~/bufs/j진서/CTFnWARGAMES/"

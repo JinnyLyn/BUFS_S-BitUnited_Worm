@@ -9,7 +9,7 @@ export ZSH="$HOME/.oh-my-zsh"
 # load a random theme each time Oh My Zsh is loaded, in which case,
 # to know which specific one was loaded, run: echo $RANDOM_THEME
 # See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
-ZSH_THEME="robbyrussell"
+ZSH_THEME="ys" # set by `omz`
 
 # Set list of themes to pick from when loading at random
 # Setting this variable when ZSH_THEME=random will cause zsh to load
@@ -111,3 +111,6 @@ alias n="lvim"
 alias gl="git pull --rebase --autostash"
 alias l="eza -l --icons=always --group-directories-first --follow-symlinks"
 alias la="eza -la --icons=always --group-directories-first --follow-symlinks"
+alias lt="eza -l --icons=always --group-directories-first --follow-symlinks -T"
+alias lat="eza -la --icons=always --group-directories-first --follow-symlinks -T"
+

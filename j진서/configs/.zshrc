@@ -115,3 +115,7 @@ alias lt="eza -l --icons=always --group-directories-first --follow-symlinks -T"
 alias lat="eza -la --icons=always --group-directories-first --follow-symlinks -T"
 alias bat="batcat"
 alias ctfs="cd ~/bufs/j진서/CTFnWARGAMES/"
+alias desk="cd ~/Desktop/"
+alias down="cd ~/Downloads/"
+# fix the dir accordingly if different.
+alias win="cd /mnt/c/Users/noh88/"

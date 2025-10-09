@@ -83,7 +83,7 @@ cmp.setup({
 lvim.plugins = {
   { "tpope/vim-surround" },
   { "tpope/vim-repeat" },
-  { "tpope/vim-commentary"},
+  { "tpope/vim-commentary" },
   {
     "folke/lsp-colors.nvim",
     event = "BufRead",
@@ -92,26 +92,27 @@ lvim.plugins = {
 
   {
     "abecodes/tabout.nvim",
-    config = function()
-      require("tabout").setup({
-        tabkey = "<Tab>",            -- Use Ctrl + L to jump out of pairs
-        backwards_tabkey = "<S-Tab>",-- You can keep Shift-Tab to jump backwards
-        act_as_tab = true,          -- <Tab> won't act as fallback insert
-        act_as_shift_tab = false,
-        enable_backwards = true,
-        completion = false,          -- Set true if using nvim-cmp
-        ignore_beginning = false,
-        tabouts = {
-          {open = "'", close = "'"},
-          {open = '"', close = '"'},
-          {open = '`', close = '`'},
-          {open = '(', close = ')'},
-          {open = '[', close = ']'},
-          {open = '{', close = '}'}
-        },
-        exclude = {},                -- Add filetypes here to disable if needed
-      })
-    end,
+      config = function()
+    require("tabout").setup({
+      tabkey = "<Tab>",
+      backwards_tabkey = "<S-Tab>",
+      act_as_tab = true,
+      act_as_shift_tab = false,
+      enable_backwards = true,
+      completion = false,
+      ignore_beginning = false,
+      use_treesitter = false,
+      tabouts = {
+        { open = "'", close = "'" },
+        { open = '"', close = '"' },
+        { open = "`", close = "`" },
+        { open = "(", close = ")" },
+        { open = "\\[", close = "\\]" },
+        { open = "{", close = "}" },
+      },
+      exclude = {},
+    })
+  end,
     dependencies = {
       "nvim-treesitter/nvim-treesitter",
       "hrsh7th/nvim-cmp",

@@ -71,14 +71,34 @@ vim.api.nvim_create_autocmd("WinClosed", {
   nested = true,
 })
 
--- Disable cmp from using <Tab> and <S-Tab>
-local cmp = require("cmp")
-cmp.setup({
-  mapping = {
-    ["<Tab>"] = nil,
-    ["<S-Tab"] = nil,
-  },
-})
+-- disable cmp Tab / S-Tab so tabout.nvim can take them
+pcall(function()
+  if lvim and lvim.builtin and lvim.builtin.cmp and lvim.builtin.cmp.mapping then
+    local cmp = require("cmp")
+    local luasnip = require("luasnip")
+
+    lvim.builtin.cmp.mapping["<Tab>"] = nil
+    lvim.builtin.cmp.mapping["<S-Tab>"] = nil
+
+    -- Add snippet navigation using Ctrl-l / Ctrl-h
+    lvim.builtin.cmp.mapping["<C-l>"] = cmp.mapping(function(fallback)
+      if luasnip.jumpable(1) then
+        luasnip.jump(1)
+      else
+        fallback()
+      end
+    end, { "i", "s" })
+
+    lvim.builtin.cmp.mapping["<C-h>"] = cmp.mapping(function(fallback)
+      if luasnip.jumpable(-1) then
+        luasnip.jump(-1)
+      else
+        fallback()
+      end
+    end, { "i", "s" })
+  end
+end)
+
 
 lvim.plugins = {
   { "tpope/vim-surround" },
@@ -99,9 +119,8 @@ lvim.plugins = {
       act_as_tab = true,
       act_as_shift_tab = false,
       enable_backwards = true,
-      completion = false,
+      completion = true,
       ignore_beginning = false,
-      use_treesitter = false,
       tabouts = {
         { open = "'", close = "'" },
         { open = '"', close = '"' },

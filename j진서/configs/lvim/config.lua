@@ -83,6 +83,7 @@ cmp.setup({
 lvim.plugins = {
   { "tpope/vim-surround" },
   { "tpope/vim-repeat" },
+  { "tpope/vim-commentary"},
   {
     "folke/lsp-colors.nvim",
     event = "BufRead",

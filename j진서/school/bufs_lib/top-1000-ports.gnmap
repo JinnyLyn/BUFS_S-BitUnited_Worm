@@ -1,0 +1,14 @@
+# Nmap 7.95 scan initiated Sun Oct 12 21:35:43 2025 as: /usr/lib/nmap/nmap -sC -sV -oA top-1000-ports -A -iL ./lib.txt -oX ./nmap
+Host: 172.22.224.1 ()	Status: Up
+Host: 172.22.224.1 ()	Ports: 22/open/tcp//ssh//OpenSSH 8.1 (protocol 2.0)/, 23/open/tcp//telnet///	Ignored State: closed (998)	OS: Linux 4.14	Seq Index: 261	IP ID Seq: All zeros
+Host: 172.22.224.3 ()	Status: Up
+Host: 172.22.224.3 ()	Ports: 21/open/tcp//ftp//vsftpd 2.0.8 or later/, 22/open/tcp//ssh//Huawei WAP sshd 1.5 (protocol 2.0)/, 23/open/tcp//telnet?///, 80/open/tcp//tcpwrapped///, 179/filtered/tcp//bgp///, 443/open/tcp//ssl|tcpwrapped///, 646/filtered/tcp//ldp///, 8443/open/tcp//ssl|https-alt///	Ignored State: closed (992)	OS: Huawei AP6050DN or S57205 WAP	Seq Index: 264	IP ID Seq: Incremental
+Host: 172.22.226.150 ()	Status: Up
+Host: 172.22.226.150 ()	Ports: 8000/open/tcp//ssl|http-alt?///	OS: Android 10 - 12 (Linux 4.14 - 4.19)	Seq Index: 263	IP ID Seq: All zeros
+Host: 172.22.228.80 ()	Status: Up
+Host: 172.22.228.80 ()	Ports: 5000/open/tcp//rtsp///, 7000/open/tcp//rtsp///	Ignored State: closed (998)	OS: Apple macOS 11 (Big Sur) - 13 (Ventura) or iOS 16 (Darwin 20.6.0 - 22.4.0)	Seq Index: 264	IP ID Seq: All zeros
+Host: 172.22.239.236 ()	Status: Up
+Host: 172.22.239.236 ()	Ports: 49152/open/tcp//tcpwrapped///, 62078/open/tcp//tcpwrapped///
+Host: 172.22.226.236 ()	Status: Up
+Host: 172.22.226.236 ()	Ports: 	Ignored State: closed (1000)
+# Nmap done at Sun Oct 12 22:06:02 2025 -- 6 IP addresses (6 hosts up) scanned in 1818.51 seconds

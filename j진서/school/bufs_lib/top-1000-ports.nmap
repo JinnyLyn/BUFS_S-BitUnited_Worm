@@ -1,0 +1,278 @@
+# Nmap 7.95 scan initiated Sun Oct 12 21:35:43 2025 as: /usr/lib/nmap/nmap -sC -sV -oA top-1000-ports -A -iL ./lib.txt -oX ./nmap
+Nmap scan report for 172.22.224.1
+Host is up (0.0077s latency).
+Not shown: 998 closed tcp ports (reset)
+PORT   STATE SERVICE VERSION
+22/tcp open  ssh     OpenSSH 8.1 (protocol 2.0)
+| ssh-hostkey: 
+|_  2048 33:42:89:f6:61:ed:55:ad:15:70:43:fd:f4:9b:99:cc (RSA)
+23/tcp open  telnet
+1 service unrecognized despite returning data. If you know the service/version, please submit the following fingerprint at https://nmap.org/cgi-bin/submit.cgi?new-service :
+SF-Port23-TCP:V=7.95%I=7%D=10/12%Time=68EBA708%P=x86_64-pc-linux-gnu%r(NUL
+SF:L,F,"\xff\xfb\x03\xff\xfb\x01\xff\xfd\x1f\xff\xfd\x18\xff\xfd'")%r(Gene
+SF:ricLines,F,"\xff\xfb\x03\xff\xfb\x01\xff\xfd\x1f\xff\xfd\x18\xff\xfd'")
+SF:%r(tn3270,1E,"\xff\xfb\x03\xff\xfb\x01\xff\xfd\x1f\xff\xfd\x18\xff\xfd'
+SF:\xff\xfd\x18\xff\xfe\x19\xff\xfc\x19\xff\xfe\0\xff\xfc\0")%r(GetRequest
+SF:,F,"\xff\xfb\x03\xff\xfb\x01\xff\xfd\x1f\xff\xfd\x18\xff\xfd'")%r(RPCCh
+SF:eck,F,"\xff\xfb\x03\xff\xfb\x01\xff\xfd\x1f\xff\xfd\x18\xff\xfd'")%r(He
+SF:lp,F,"\xff\xfb\x03\xff\xfb\x01\xff\xfd\x1f\xff\xfd\x18\xff\xfd'")%r(SIP
+SF:Options,F,"\xff\xfb\x03\xff\xfb\x01\xff\xfd\x1f\xff\xfd\x18\xff\xfd'")%
+SF:r(NCP,F,"\xff\xfb\x03\xff\xfb\x01\xff\xfd\x1f\xff\xfd\x18\xff\xfd'");
+MAC Address: A8:C6:47:4F:24:00 (Extreme Networks Headquarters)
+Device type: general purpose
+Running: Linux 4.X
+OS CPE: cpe:/o:linux:linux_kernel:4.14
+OS details: Linux 4.14
+Network Distance: 1 hop
+
+TRACEROUTE
+HOP RTT     ADDRESS
+1   7.68 ms 172.22.224.1
+
+Nmap scan report for 172.22.224.3
+Host is up (0.0097s latency).
+Not shown: 992 closed tcp ports (reset)
+PORT     STATE    SERVICE        VERSION
+21/tcp   open     ftp            vsftpd 2.0.8 or later
+22/tcp   open     ssh            Huawei WAP sshd 1.5 (protocol 2.0)
+23/tcp   open     telnet?
+| fingerprint-strings: 
+|   DNSVersionBindReqTCP, GetRequest, HTTPOptions, NULL, RPCCheck, RTSPRequest, tn3270: 
+|     Warning: Telnet is not a secure protocol, and it is recommended to use Stelnet.
+|     Login authentication
+|     Username:
+|   GenericLines: 
+|     Warning: Telnet is not a secure protocol, and it is recommended to use Stelnet.
+|     Login authentication
+|     Username:
+|     Username:
+|_    Username:
+80/tcp   open     tcpwrapped
+|_http-server-header: WLAN
+|_http-title: Did not follow redirect to https://172.22.224.3/view/login.html
+179/tcp  filtered bgp
+443/tcp  open     ssl/tcpwrapped
+|_http-server-header: WLAN
+| ssl-cert: Subject: commonName=1023B8644520.huawei.com/organizationName=HUAWEI/countryName=CN
+| Not valid before: 2023-11-23T11:54:30
+|_Not valid after:  2038-11-19T11:54:30
+646/tcp  filtered ldp
+8443/tcp open     ssl/https-alt
+| ssl-cert: Subject: commonName=1023B8644520.huawei.com/organizationName=HUAWEI/countryName=CN
+| Not valid before: 2023-11-23T11:54:30
+|_Not valid after:  2038-11-19T11:54:30
+| fingerprint-strings: 
+|   Help, RTSPRequest, SIPOptions, TerminalServerCookie: 
+|_    HTTP/1.0 400 Bad Request
+2 services unrecognized despite returning data. If you know the service/version, please submit the following fingerprints at https://nmap.org/cgi-bin/submit.cgi?new-service :
+==============NEXT SERVICE FINGERPRINT (SUBMIT INDIVIDUALLY)==============
+SF-Port23-TCP:V=7.95%I=7%D=10/12%Time=68EBA708%P=x86_64-pc-linux-gnu%r(NUL
+SF:L,8A,"\r\nWarning:\x20Telnet\x20is\x20not\x20a\x20secure\x20protocol,\x
+SF:20and\x20it\x20is\x20recommended\x20to\x20use\x20Stelnet\.\xff\xfb\x01\
+SF:xff\xfb\x01\xff\xfb\x01\xff\xfb\x03\xff\xfd\x18\xff\xfd\x1f\r\n\r\nLogi
+SF:n\x20authentication\r\n\r\n\r\nUsername:")%r(GenericLines,A0,"\r\nWarni
+SF:ng:\x20Telnet\x20is\x20not\x20a\x20secure\x20protocol,\x20and\x20it\x20
+SF:is\x20recommended\x20to\x20use\x20Stelnet\.\xff\xfb\x01\xff\xfb\x01\xff
+SF:\xfb\x01\xff\xfb\x03\xff\xfd\x18\xff\xfd\x1f\r\n\r\nLogin\x20authentica
+SF:tion\r\n\r\n\r\nUsername:\r\nUsername:\r\nUsername:")%r(tn3270,A2,"\r\n
+SF:Warning:\x20Telnet\x20is\x20not\x20a\x20secure\x20protocol,\x20and\x20i
+SF:t\x20is\x20recommended\x20to\x20use\x20Stelnet\.\xff\xfb\x01\xff\xfb\x0
+SF:1\xff\xfb\x01\xff\xfb\x03\xff\xfd\x18\xff\xfd\x1f\xff\xfa\x18\x01\xff\x
+SF:f0\xff\xfa\x18\x01\xff\xf0\xff\xfe\x19\xff\xfc\x19\xff\xfd\0\xff\xfb\0\
+SF:r\n\r\nLogin\x20authentication\r\n\r\n\r\nUsername:")%r(GetRequest,8A,"
+SF:\r\nWarning:\x20Telnet\x20is\x20not\x20a\x20secure\x20protocol,\x20and\
+SF:x20it\x20is\x20recommended\x20to\x20use\x20Stelnet\.\xff\xfb\x01\xff\xf
+SF:b\x01\xff\xfb\x01\xff\xfb\x03\xff\xfd\x18\xff\xfd\x1f\r\n\r\nLogin\x20a
+SF:uthentication\r\n\r\n\r\nUsername:")%r(HTTPOptions,8A,"\r\nWarning:\x20
+SF:Telnet\x20is\x20not\x20a\x20secure\x20protocol,\x20and\x20it\x20is\x20r
+SF:ecommended\x20to\x20use\x20Stelnet\.\xff\xfb\x01\xff\xfb\x01\xff\xfb\x0
+SF:1\xff\xfb\x03\xff\xfd\x18\xff\xfd\x1f\r\n\r\nLogin\x20authentication\r\
+SF:n\r\n\r\nUsername:")%r(RTSPRequest,8A,"\r\nWarning:\x20Telnet\x20is\x20
+SF:not\x20a\x20secure\x20protocol,\x20and\x20it\x20is\x20recommended\x20to
+SF:\x20use\x20Stelnet\.\xff\xfb\x01\xff\xfb\x01\xff\xfb\x01\xff\xfb\x03\xf
+SF:f\xfd\x18\xff\xfd\x1f\r\n\r\nLogin\x20authentication\r\n\r\n\r\nUsernam
+SF:e:")%r(RPCCheck,8A,"\r\nWarning:\x20Telnet\x20is\x20not\x20a\x20secure\
+SF:x20protocol,\x20and\x20it\x20is\x20recommended\x20to\x20use\x20Stelnet\
+SF:.\xff\xfb\x01\xff\xfb\x01\xff\xfb\x01\xff\xfb\x03\xff\xfd\x18\xff\xfd\x
+SF:1f\r\n\r\nLogin\x20authentication\r\n\r\n\r\nUsername:")%r(DNSVersionBi
+SF:ndReqTCP,8A,"\r\nWarning:\x20Telnet\x20is\x20not\x20a\x20secure\x20prot
+SF:ocol,\x20and\x20it\x20is\x20recommended\x20to\x20use\x20Stelnet\.\xff\x
+SF:fb\x01\xff\xfb\x01\xff\xfb\x01\xff\xfb\x03\xff\xfd\x18\xff\xfd\x1f\r\n\
+SF:r\nLogin\x20authentication\r\n\r\n\r\nUsername:");
+==============NEXT SERVICE FINGERPRINT (SUBMIT INDIVIDUALLY)==============
+SF-Port8443-TCP:V=7.95%T=SSL%I=7%D=10/12%Time=68EBA713%P=x86_64-pc-linux-g
+SF:nu%r(RTSPRequest,1A,"HTTP/1\.0\x20400\x20Bad\x20Request\r\n")%r(Help,1A
+SF:,"HTTP/1\.0\x20400\x20Bad\x20Request\r\n")%r(TerminalServerCookie,1A,"H
+SF:TTP/1\.0\x20400\x20Bad\x20Request\r\n")%r(SIPOptions,1A,"HTTP/1\.0\x204
+SF:00\x20Bad\x20Request\r\n");
+MAC Address: E0:DA:90:3E:73:52 (Huawei Technologies)
+Device type: WAP
+Running: Huawei embedded
+OS CPE: cpe:/h:huawei:ap6050dn cpe:/h:huawei:s57205
+OS details: Huawei AP6050DN or S57205 WAP
+Network Distance: 1 hop
+Service Info: Device: WAP
+
+TRACEROUTE
+HOP RTT     ADDRESS
+1   9.73 ms 172.22.224.3
+
+Nmap scan report for 172.22.226.150
+Host is up (0.023s latency).
+Not shown: 783 closed tcp ports (reset), 216 filtered tcp ports (no-response)
+PORT     STATE SERVICE       VERSION
+8000/tcp open  ssl/http-alt?
+MAC Address: 8A:E1:C9:E7:2B:F2 (Unknown)
+Device type: phone
+Running: Linux 4.X, Google Android 10.X|11.X|12.X
+OS CPE: cpe:/o:linux:linux_kernel:4 cpe:/o:google:android:10 cpe:/o:google:android:11 cpe:/o:google:android:12
+OS details: Android 10 - 12 (Linux 4.14 - 4.19)
+Network Distance: 1 hop
+
+TRACEROUTE
+HOP RTT      ADDRESS
+1   22.55 ms 172.22.226.150
+
+Nmap scan report for 172.22.228.80
+Host is up (0.015s latency).
+Not shown: 998 closed tcp ports (reset)
+PORT     STATE SERVICE VERSION
+5000/tcp open  rtsp
+|_rtsp-methods: ERROR: Script execution failed (use -d to debug)
+| fingerprint-strings: 
+|   FourOhFourRequest: 
+|     HTTP/1.1 403 Forbidden
+|     Content-Length: 0
+|     Server: AirTunes/870.14.1
+|     X-Apple-ProcessingTime: 2
+|     X-Apple-RequestReceivedTimestamp: 369762420
+|   GetRequest: 
+|     HTTP/1.1 403 Forbidden
+|     Content-Length: 0
+|     Server: AirTunes/870.14.1
+|     X-Apple-ProcessingTime: 2
+|     X-Apple-RequestReceivedTimestamp: 369757358
+|   HTTPOptions: 
+|     HTTP/1.1 403 Forbidden
+|     Content-Length: 0
+|     Server: AirTunes/870.14.1
+|     X-Apple-ProcessingTime: 2
+|     X-Apple-RequestReceivedTimestamp: 369762394
+|   RTSPRequest: 
+|     RTSP/1.0 403 Forbidden
+|     Content-Length: 0
+|     Server: AirTunes/870.14.1
+|     X-Apple-ProcessingTime: 2
+|     X-Apple-RequestReceivedTimestamp: 369757383
+|   SIPOptions: 
+|     RTSP/1.0 403 Forbidden
+|     Content-Length: 0
+|     Server: AirTunes/870.14.1
+|     CSeq: 42 OPTIONS
+|     X-Apple-ProcessingTime: 2
+|_    X-Apple-RequestReceivedTimestamp: 369762451
+7000/tcp open  rtsp
+|_irc-info: Unable to open connection
+| fingerprint-strings: 
+|   FourOhFourRequest: 
+|     HTTP/1.1 403 Forbidden
+|     Content-Length: 0
+|     Server: AirTunes/870.14.1
+|     X-Apple-ProcessingTime: 2
+|     X-Apple-RequestReceivedTimestamp: 369762406
+|   GetRequest: 
+|     HTTP/1.1 403 Forbidden
+|     Content-Length: 0
+|     Server: AirTunes/870.14.1
+|     X-Apple-ProcessingTime: 4
+|     X-Apple-RequestReceivedTimestamp: 369762355
+|   HTTPOptions: 
+|     HTTP/1.1 403 Forbidden
+|     Content-Length: 0
+|     Server: AirTunes/870.14.1
+|     X-Apple-ProcessingTime: 2
+|     X-Apple-RequestReceivedTimestamp: 369762378
+|   RTSPRequest: 
+|     RTSP/1.0 403 Forbidden
+|     Content-Length: 0
+|     Server: AirTunes/870.14.1
+|     X-Apple-ProcessingTime: 4
+|     X-Apple-RequestReceivedTimestamp: 369757331
+|   SIPOptions: 
+|     RTSP/1.0 403 Forbidden
+|     Content-Length: 0
+|     Server: AirTunes/870.14.1
+|     CSeq: 42 OPTIONS
+|     X-Apple-ProcessingTime: 3
+|_    X-Apple-RequestReceivedTimestamp: 369762440
+|_rtsp-methods: ERROR: Script execution failed (use -d to debug)
+2 services unrecognized despite returning data. If you know the service/version, please submit the following fingerprints at https://nmap.org/cgi-bin/submit.cgi?new-service :
+==============NEXT SERVICE FINGERPRINT (SUBMIT INDIVIDUALLY)==============
+SF-Port5000-TCP:V=7.95%I=7%D=10/12%Time=68EBA708%P=x86_64-pc-linux-gnu%r(G
+SF:etRequest,90,"HTTP/1\.1\x20403\x20Forbidden\r\nContent-Length:\x200\r\n
+SF:Server:\x20AirTunes/870\.14\.1\r\nX-Apple-ProcessingTime:\x202\r\nX-App
+SF:le-RequestReceivedTimestamp:\x20369757358\r\n\r\n")%r(RTSPRequest,90,"R
+SF:TSP/1\.0\x20403\x20Forbidden\r\nContent-Length:\x200\r\nServer:\x20AirT
+SF:unes/870\.14\.1\r\nX-Apple-ProcessingTime:\x202\r\nX-Apple-RequestRecei
+SF:vedTimestamp:\x20369757383\r\n\r\n")%r(HTTPOptions,90,"HTTP/1\.1\x20403
+SF:\x20Forbidden\r\nContent-Length:\x200\r\nServer:\x20AirTunes/870\.14\.1
+SF:\r\nX-Apple-ProcessingTime:\x202\r\nX-Apple-RequestReceivedTimestamp:\x
+SF:20369762394\r\n\r\n")%r(FourOhFourRequest,90,"HTTP/1\.1\x20403\x20Forbi
+SF:dden\r\nContent-Length:\x200\r\nServer:\x20AirTunes/870\.14\.1\r\nX-App
+SF:le-ProcessingTime:\x202\r\nX-Apple-RequestReceivedTimestamp:\x203697624
+SF:20\r\n\r\n")%r(SIPOptions,A2,"RTSP/1\.0\x20403\x20Forbidden\r\nContent-
+SF:Length:\x200\r\nServer:\x20AirTunes/870\.14\.1\r\nCSeq:\x2042\x20OPTION
+SF:S\r\nX-Apple-ProcessingTime:\x202\r\nX-Apple-RequestReceivedTimestamp:\
+SF:x20369762451\r\n\r\n");
+==============NEXT SERVICE FINGERPRINT (SUBMIT INDIVIDUALLY)==============
+SF-Port7000-TCP:V=7.95%I=7%D=10/12%Time=68EBA70D%P=x86_64-pc-linux-gnu%r(R
+SF:TSPRequest,90,"RTSP/1\.0\x20403\x20Forbidden\r\nContent-Length:\x200\r\
+SF:nServer:\x20AirTunes/870\.14\.1\r\nX-Apple-ProcessingTime:\x204\r\nX-Ap
+SF:ple-RequestReceivedTimestamp:\x20369757331\r\n\r\n")%r(GetRequest,90,"H
+SF:TTP/1\.1\x20403\x20Forbidden\r\nContent-Length:\x200\r\nServer:\x20AirT
+SF:unes/870\.14\.1\r\nX-Apple-ProcessingTime:\x204\r\nX-Apple-RequestRecei
+SF:vedTimestamp:\x20369762355\r\n\r\n")%r(HTTPOptions,90,"HTTP/1\.1\x20403
+SF:\x20Forbidden\r\nContent-Length:\x200\r\nServer:\x20AirTunes/870\.14\.1
+SF:\r\nX-Apple-ProcessingTime:\x202\r\nX-Apple-RequestReceivedTimestamp:\x
+SF:20369762378\r\n\r\n")%r(FourOhFourRequest,90,"HTTP/1\.1\x20403\x20Forbi
+SF:dden\r\nContent-Length:\x200\r\nServer:\x20AirTunes/870\.14\.1\r\nX-App
+SF:le-ProcessingTime:\x202\r\nX-Apple-RequestReceivedTimestamp:\x203697624
+SF:06\r\n\r\n")%r(SIPOptions,A2,"RTSP/1\.0\x20403\x20Forbidden\r\nContent-
+SF:Length:\x200\r\nServer:\x20AirTunes/870\.14\.1\r\nCSeq:\x2042\x20OPTION
+SF:S\r\nX-Apple-ProcessingTime:\x203\r\nX-Apple-RequestReceivedTimestamp:\
+SF:x20369762440\r\n\r\n");
+MAC Address: 5A:E5:89:D7:3A:DB (Unknown)
+Device type: general purpose
+Running: Apple macOS 11.X|12.X|13.X
+OS CPE: cpe:/o:apple:mac_os_x:11 cpe:/o:apple:mac_os_x:12 cpe:/o:apple:mac_os_x:13
+OS details: Apple macOS 11 (Big Sur) - 13 (Ventura) or iOS 16 (Darwin 20.6.0 - 22.4.0)
+Network Distance: 1 hop
+
+TRACEROUTE
+HOP RTT      ADDRESS
+1   14.64 ms 172.22.228.80
+
+Nmap scan report for 172.22.239.236
+Host is up (0.029s latency).
+Not shown: 826 closed tcp ports (reset), 172 filtered tcp ports (no-response)
+PORT      STATE SERVICE    VERSION
+49152/tcp open  tcpwrapped
+62078/tcp open  tcpwrapped
+MAC Address: 8E:25:BF:F2:82:F4 (Unknown)
+OS fingerprint not ideal because: Didn't receive UDP response. Please try again with -sSU
+No OS matches for host
+Network Distance: 1 hop
+
+TRACEROUTE
+HOP RTT      ADDRESS
+1   28.59 ms 172.22.239.236
+
+Nmap scan report for 172.22.226.236
+Host is up (0.000069s latency).
+All 1000 scanned ports on 172.22.226.236 are in ignored states.
+Not shown: 1000 closed tcp ports (reset)
+Too many fingerprints match this host to give specific OS details
+Network Distance: 0 hops
+
+OS and Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Sun Oct 12 22:06:02 2025 -- 6 IP addresses (6 hosts up) scanned in 1818.51 seconds

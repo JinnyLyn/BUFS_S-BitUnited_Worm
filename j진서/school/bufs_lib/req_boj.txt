@@ -1,0 +1,21 @@
+POST /api/login HTTP/2
+Host: boj.bufs.ac.kr
+Cookie: csrftoken=2wruId7ycHW95zVlb6hk7JQVgS5YJYc5yK2xFdk057KzBH1alqlc3fW0KRh5RwAO; _ga=GA1.3.1616805523.1760270917; _gid=GA1.3.1751996214.1760270917; _ga_59QEB25NR7=GS2.3.s1760270917$o1$g0$t1760270917$j60$l0$h0
+Content-Length: 40
+Sec-Ch-Ua-Platform: "Linux"
+X-Csrftoken: 2wruId7ycHW95zVlb6hk7JQVgS5YJYc5yK2xFdk057KzBH1alqlc3fW0KRh5RwAO
+Accept-Language: en-US,en;q=0.9
+Sec-Ch-Ua: "Chromium";v="137", "Not/A)Brand";v="24"
+Sec-Ch-Ua-Mobile: ?0
+User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36
+Accept: application/json, text/plain, */*
+Content-Type: application/json;charset=UTF-8
+Origin: https://boj.bufs.ac.kr
+Sec-Fetch-Site: same-origin
+Sec-Fetch-Mode: cors
+Sec-Fetch-Dest: empty
+Referer: https://boj.bufs.ac.kr/
+Accept-Encoding: gzip, deflate, br
+Priority: u=1, i
+
+{"username":"admin","password":"aaaaaa"}

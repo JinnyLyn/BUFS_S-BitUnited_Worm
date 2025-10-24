@@ -129,12 +129,19 @@ end)
 
 
 lvim.plugins = {
-  -- --- CHANGED ---
-  -- FIX 2A: Make `vimux` a top-level plugin so it's always loaded
   { "preservim/vimux" },
-
-  -- --- CHANGED ---
-  -- FIX 2B: Put keymaps and config inside a `config` function
+  { "rktjmp/lush.nvim" },
+  { "christoomey/vim-tmux-navigator" },
+  { "rafamadriz/friendly-snippets" },
+  { "saadparwaiz1/cmp_luasnip" },
+  { "L3MON4D3/LuaSnip" },
+  { "tpope/vim-surround" },
+  { "tpope/vim-repeat" },
+  { "tpope/vim-commentary" },
+  {
+    "folke/lsp-colors.nvim",
+    event = "BufRead",
+  },
   {
     "vim-test/vim-test",
     dependencies = { "preservim/vimux" },
@@ -147,20 +154,6 @@ lvim.plugins = {
       vim.cmd("let test#strategy = 'vimux'")
     end
   },
-
-  { "christoomey/vim-tmux-navigator" },
-  { "rafamadriz/friendly-snippets" },
-  { "saadparwaiz1/cmp_luasnip" },
-  { "L3MON4D3/LuaSnip" },
-  { "tpope/vim-surround" },
-  { "tpope/vim-repeat" },
-  { "tpope/vim-commentary" },
-  {
-    "folke/lsp-colors.nvim",
-    event = "BufRead",
-  },
-  { "rktjmp/lush.nvim" },
-
   {
     "abecodes/tabout.nvim",
     config = function()

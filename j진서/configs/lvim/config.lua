@@ -13,6 +13,17 @@ pcall(function()
 end)
 
 
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "*",
+  callback = function()
+    vim.bo.shiftwidth = 2
+    vim.bo.tabstop = 2
+    vim.bo.softtabstop = 2
+    vim.bo.expandtab = true
+  end,
+})
+
+
 
 lvim.keys.normal_mode["H"] = ":BufferLineCyclePrev<CR>"
 lvim.keys.normal_mode["L"] = ":BufferLineCycleNext<CR>"
@@ -20,6 +31,9 @@ lvim.keys.normal_mode["W"] = ":BufferKill<CR>"
 vim.opt.shiftwidth = 2
 vim.opt.relativenumber = true
 vim.opt.tabstop = 2
+vim.opt.expandtab = true
+vim.opt.smartindent = true
+vim.opt.autoindent = true
 local function open_nvim_tree()
   --open the tree
   require("nvim-tree.api").tree.open()
@@ -101,6 +115,9 @@ end)
 
 
 lvim.plugins = {
+  { "rafamadriz/friendly-snippets" },
+  { "saadparwaiz1/cmp_luasnip" },
+  { "L3MON4D3/LuaSnip" },
   { "tpope/vim-surround" },
   { "tpope/vim-repeat" },
   { "tpope/vim-commentary" },

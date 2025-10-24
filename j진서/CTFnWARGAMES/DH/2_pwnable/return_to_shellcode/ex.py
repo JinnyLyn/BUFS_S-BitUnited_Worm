@@ -1,6 +1,7 @@
 from pwn import *
 
-p = remote('host8.dreamhack.games', 11109)
+# p = remote('host8.dreamhack.games', 11109)
+p = process("./r2s")
 e = ELF('./r2s')
 context(arch='amd64', os='linux', log_level='debug')
 

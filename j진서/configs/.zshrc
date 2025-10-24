@@ -124,3 +124,7 @@ alias desk="cd ~/Desktop/"
 alias down="cd ~/Downloads/"
 # fix the dir accordingly if different.
 alias win="cd /mnt/c/Users/noh88/"
+
+if [ -z "$TMUX" ]; then
+  tmux attach || tmux new
+fi

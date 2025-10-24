@@ -130,6 +130,7 @@ end)
 
 lvim.plugins = {
   { "preservim/vimux" },
+  { "lambdalisue/suda.vim" },
   { "rktjmp/lush.nvim" },
   { "christoomey/vim-tmux-navigator" },
   { "rafamadriz/friendly-snippets" },

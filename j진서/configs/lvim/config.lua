@@ -138,7 +138,6 @@ lvim.plugins = {
   { "tpope/vim-surround" },
   { "tpope/vim-repeat" },
   { "tpope/vim-commentary" },
-  { "lambdalisue/sudo.nvim" },
   {
     "folke/lsp-colors.nvim",
     event = "BufRead",

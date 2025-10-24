@@ -124,23 +124,6 @@ pcall(function()
 
     lvim.builtin.cmp.mapping["<Tab>"] = nil
     lvim.builtin.cmp.mapping["<S-Tab>"] = nil
-
-    -- Add snippet navigation using Ctrl-l / Ctrl-h
-    lvim.builtin.cmp.mapping["<C-l>"] = cmp.mapping(function(fallback)
-      if luasnip.jumpable(1) then
-        luasnip.jump(1)
-      else
-        fallback()
-      end
-    end, { "i", "s" })
-
-    lvim.builtin.cmp.mapping["<C-h>"] = cmp.mapping(function(fallback)
-      if luasnip.jumpable(-1) then
-        luasnip.jump(-1)
-      else
-        fallback()
-      end
-    end, { "i", "s" })
   end
 end)
 

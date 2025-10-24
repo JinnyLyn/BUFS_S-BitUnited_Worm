@@ -46,6 +46,34 @@ vim.keymap.set("i", "<C-u>", "<Esc>I", { noremap = true, silent = true })
 vim.keymap.set("i", "<C-o>", "<Esc>A", { noremap = true, silent = true })
 
 
+-- for running code
+-- Add this function somewhere in your config.lua
+local function compile_and_run()
+  -- Save the current file before running
+  vim.cmd('write')
+
+  local filetype = vim.bo.filetype
+  local file = vim.fn.expand('%')     -- Gets full filename e.g. "main.c"
+  local exe = vim.fn.expand('%<')    -- Gets filename without extension e.g. "main"
+  
+  local cmd
+  if filetype == 'c' then
+    cmd = "gcc " .. file .. " -o " .. exe .. " && ./" .. exe
+  elseif filetype == 'cpp' then
+    cmd = "g++ " .. file .. " -o " .. exe .. " && ./" .. exe
+  elseif filetype == 'rust' then
+    -- cargo run automatically compiles and runs
+    cmd = "cargo run"
+  elseif filetype == 'go' then
+    cmd = "go run " .. file
+  else
+    vim.notify("No compile command for filetype: " .. filetype, vim.log.levels.WARN)
+    return
+  end
+  
+  -- This is the magic: tell vimux to run the command
+  require('vimux').run_command(cmd)
+end
 
 
 local function tab_win_closed(winnr)
@@ -167,4 +195,22 @@ lvim.plugins = {
       "hrsh7th/nvim-cmp",
     },
   },
+  { "github/copilot.vim",
+    -- Load it when you enter insert mode
+    config = function()
+      -- Disable the default Tab keymap, since you are using tabout.nvim
+      vim.g.copilot_no_tab_map = true
+      vim.g.copilot_assume_mapped = true
+      -- You can set a custom keymap to accept a suggestion
+      -- For example, to accept with Ctrl + L
+      vim.keymap.set('i', '<C-l>', 'copilot#Accept("<CR>")', {
+        expr = true,
+        replace_keycodes = false
+      })
+      vim.g.copilot_enabled = 1
+      vim.cmd('autocmd InsertLeave * :call copilot#Clear()')
+    end
+  },
 }
+
+lvim.keys.normal_mode["<leader>r"] = compile_and_run

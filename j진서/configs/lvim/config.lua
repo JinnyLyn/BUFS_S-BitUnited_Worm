@@ -1,82 +1,82 @@
--- Read the docs: https://www.lunarvim.org/docs/configuration
--- Example configs: https://github.com/LunarVim/starter.lvim
+-- Read the docs: https://www.lunarvim.org/docs/cnfiguration
+-- example configs: https://github.com/lunarvim/starter.lvim
 
--- --- CHANGED ---
--- FIX 1: Set Copilot global variables *before* plugins are loaded
 vim.g.copilot_no_tab_map = true
 vim.g.copilot_assume_mapped = true
 
+-- =============================================================================
+-- 1. GLOBAL EDITOR SETTINGS
+-- =============================================================================
+vim.o.mouse = "a"
+vim.o.relativenumber = true
+vim.opt.shiftwidth = 2
+vim.opt.softtabstop = 2
+vim.opt.tabstop = 8
+vim.opt.expandtab = true
 
--- disable cmp Tab / S-Tab so tabout.nvim can take them
-pcall(function()
-  if lvim and lvim.builtin and lvim.builtin.cmp and lvim.builtin.cmp.mapping then
-    lvim.builtin.cmp.mapping["<Tab>"] = nil
-    lvim.builtin.cmp.mapping["<S-Tab>"] = nil
-  end
-end)
+-- DO NOT set smartindent or autoindent.
+-- They are obsolete and conflict with LunarVim's LSP/Treesitter indentation.
 
+-- =============================================================================
+-- 2. LANGUAGE-SPECIFIC INDENTATION OVERRIDES
+-- =============================================================================
 
+-- We create a group to hold all our indentation rules.
+local indent_group = vim.api.nvim_create_augroup("LanguageSpecificIndents", { clear = true })
+
+-- Python, Rust, Java (require 4 spaces)
 vim.api.nvim_create_autocmd("FileType", {
-  pattern = "*",
+  group = indent_group,
+  pattern = "python,rust,java",
   callback = function()
-    vim.o.mouse = "a"
-    vim.bo.shiftwidth = 2
-    vim.bo.tabstop = 2
-    vim.bo.softtabstop = 2
+    vim.bo.shiftwidth = 4
+    vim.bo.softtabstop = 4
+    vim.bo.tabstop = 4
     vim.bo.expandtab = true
+  end,
+})
+
+-- Assembly (often uses literal 8-space tabs)
+vim.api.nvim_create_autocmd("FileType", {
+  group = indent_group,
+  pattern = "asm",
+  callback = function()
+    vim.bo.shiftwidth = 8
+    vim.bo.softtabstop = 8
+    vim.bo.tabstop = 8
+    vim.bo.expandtab = false
   end,
 })
 
 
 
+
+-- =============================================================================
+-- (Your existing config continues below)
+-- =============================================================================
+
+-- disable cmp tab / s-tab so tabout.nvim can take them
+pcall(function()
+  if lvim and lvim.builtin and lvim.builtin.cmp and lvim.builtin.cmp.mapping then
+    lvim.builtin.cmp.mapping["<tab>"] = nil
+    lvim.builtin.cmp.mapping["<s-tab>"] = nil
+  end
+end)
+
+
 lvim.keys.normal_mode["H"] = ":BufferLineCyclePrev<CR>"
 lvim.keys.normal_mode["L"] = ":BufferLineCycleNext<CR>"
 lvim.keys.normal_mode["W"] = ":BufferKill<CR>"
-vim.opt.shiftwidth = 2
-vim.opt.relativenumber = true
-vim.opt.tabstop = 2
-vim.opt.expandtab = true
-vim.opt.smartindent = true
-vim.opt.autoindent = true
-local function open_nvim_tree()
-  --open the tree
-  require("nvim-tree.api").tree.open()
-end
 
-vim.api.nvim_create_autocmd({ "VimEnter" }, { callback = open_nvim_tree })
+-- For opening explorer (nvim-tree) on startup
+-- local function open_nvim_tree()
+--   require("nvim-tree.api").tree.open()
+-- end
+-- vim.api.nvim_create_autocmd({ "VimEnter" }, { callback = open_nvim_tree })
+
 -- Ctrl u, Ctrl o to move end or home
 vim.keymap.set("i", "<C-u>", "<Esc>I", { noremap = true, silent = true })
 vim.keymap.set("i", "<C-o>", "<Esc>A", { noremap = true, silent = true })
-
-
--- for running code
-local function compile_and_run()
-  -- Save the current file before running
-  vim.cmd('write')
-
-  local filetype = vim.bo.filetype
-  local file = vim.fn.expand('%') -- Gets full filename e.g. "main.c"
-  local exe = vim.fn.expand('%<') -- Gets filename without extension e.g. "main"
-
-  local cmd
-  if filetype == 'c' then
-    cmd = "gcc " .. file .. " -o " .. exe .. " && ./" .. exe
-  elseif filetype == 'cpp' then
-    cmd = "g++ " .. file .. " -o " .. exe .. " && ./" .. exe
-  elseif filetype == 'rust' then
-    -- cargo run automatically compiles and runs
-    cmd = "cargo run"
-  elseif filetype == 'go' then
-    cmd = "go run " .. file
-  else
-    vim.notify("No compile command for filetype: " .. filetype, vim.log.levels.WARN)
-    return
-  end
-
-  -- This is the magic: tell vimux to run the command
-  vim.fn.VimuxRunCommand(cmd)
-end
-
 
 local function tab_win_closed(winnr)
   local api = require "nvim-tree.api"
@@ -105,6 +105,135 @@ local function tab_win_closed(winnr)
     end
   end
 end
+
+
+-- Storage for { buffer_number = pane_id }
+local runner_panes = {}
+
+-- Helper function to check if a tmux pane ID is still valid
+local function is_pane_valid(pane_id)
+  if not pane_id then return false end
+  -- List all pane IDs and check if ours is present
+  local check_cmd = "tmux list-panes -F '#{pane_id}'"
+  local existing_panes = vim.fn.system(check_cmd)
+  -- Use string.find with explicit boundaries to avoid partial matches
+  return existing_panes:find(pane_id .. "\n", 1, true) ~= nil
+end
+
+-- Helper function to send command to a specific pane
+local function send_cmd_to_pane(pane_id, cmd)
+  -- Clear the pane first, then send the actual command + Enter
+  local clear_cmd = vim.fn.shellescape("clear")
+  local escaped_cmd = vim.fn.shellescape(cmd) -- cmd includes '; zsh'
+  local send_keys_clear = string.format("tmux send-keys -t %s %s Enter", pane_id, clear_cmd)
+  local send_keys_actual = string.format("tmux send-keys -t %s %s Enter", pane_id, escaped_cmd)
+
+  vim.fn.system(send_keys_clear) -- Send clear
+  if vim.v.shell_error ~= 0 then
+    vim.notify("Failed to send clear command to tmux pane " .. pane_id, vim.log.levels.WARN)
+    -- Don't return, try sending the actual command anyway
+  end
+  vim.fn.system(send_keys_actual) -- Send actual command
+  if vim.v.shell_error ~= 0 then
+    vim.notify("Failed to send command to tmux pane " .. pane_id, vim.log.levels.ERROR)
+    return false -- Indicate failure
+  end
+  return true    -- Indicate success
+end
+
+
+-- function to compile and run code in a tmux pane
+local function compile_and_run()
+  -- Save the current file before running
+  vim.cmd('write')
+  -- Get buffer info BEFORE prompting for args
+  local bufnr = vim.api.nvim_get_current_buf()
+  local fullpath = vim.api.nvim_buf_get_name(bufnr)
+  local dir = vim.fn.fnamemodify(fullpath, ':h')
+  local exe = vim.fn.fnamemodify(fullpath, ':r') -- Full path without extension
+  local filetype = vim.bo.filetype
+  -- Prompt for arguments
+  local args = vim.fn.input("Enter arguments (optional): ")
+  -- Build the command string (without 'clear &&' now)
+  local cmd_core -- Renamed from 'cmd' to avoid confusion later
+  if filetype == 'c' then
+    cmd_core = "gcc " .. fullpath .. " -o " .. exe .. " && " .. exe .. " " .. args
+  elseif filetype == 'cpp' then
+    cmd_core = "g++ " .. fullpath .. " -o " .. exe .. " && " .. exe .. " " .. args
+  elseif filetype == 'rust' then
+    local cargo_args = ""
+    if args ~= "" then cargo_args = " -- " .. args end
+    cmd_core = "cargo run" .. cargo_args
+  elseif filetype == 'go' then
+    cmd_core = "go run " .. fullpath .. " " .. args
+  elseif filetype == 'sh' then
+    cmd_core = "sh " .. fullpath .. " " .. args
+  elseif filetype == 'python' then
+    cmd_core = "python " .. fullpath .. " " .. args
+  else
+    vim.notify("No compile/run command for filetype: " .. filetype, vim.log.levels.WARN)
+    return
+  end
+  -- Final command includes '; zsh' to keep pane open
+  local cmd_final = cmd_core
+  -- Check if a valid pane already exists for this buffer
+  local target_pane_id = runner_panes[bufnr]
+  if is_pane_valid(target_pane_id) then
+    -- Reuse existing pane
+    if not send_cmd_to_pane(target_pane_id, cmd_final) then
+      -- If sending failed, clear the stored ID so we create a new pane next time
+      runner_panes[bufnr] = nil
+    end
+  else
+    -- Create a new pane
+    local current_pane = os.getenv('TMUX_PANE')
+    if not current_pane then
+      vim.notify("Not running inside tmux?", vim.log.levels.WARN)
+      -- Fallback to basic vimux if not in tmux
+      vim.fn.VimuxRunCommand(vim.fn.shellescape(cmd_final))
+      return
+    end
+    local escaped_dir = vim.fn.shellescape(dir)
+    -- Command to create pane in dir, targeting current pane, returning new ID
+    -- Choose vertical (-v) or horizontal (-h)
+    local create_cmd = string.format('tmux split-window -P -F "#{pane_id}" -v -p 20 -t %s -c %s', current_pane,
+      escaped_dir)
+    -- local create_cmd = string.format('tmux split-window -P -F "#{pane_id}" -h -p 20 -t %s -c %s', current_pane, escaped_dir)
+    local new_pane_id = vim.fn.trim(vim.fn.system(create_cmd))
+    if vim.v.shell_error ~= 0 or new_pane_id == "" then
+      vim.notify("Failed to create tmux pane. Output: " .. new_pane_id, vim.log.levels.ERROR)
+      runner_panes[bufnr] = nil -- Ensure we don't store a bad ID
+      return
+    end
+    -- Store the new ID and send the command
+    runner_panes[bufnr] = new_pane_id
+    if not send_cmd_to_pane(new_pane_id, cmd_final) then
+      runner_panes[bufnr] = nil -- Clear if sending failed
+    end
+  end
+end
+
+
+-- Add autocommand to clean up panes when Neovim exits
+vim.api.nvim_create_autocmd("VimLeavePre", {
+  pattern = "*",
+  callback = function()
+    -- Check if we are inside tmux first
+    if os.getenv('TMUX_PANE') then
+      print("Cleaning up runner panes...")
+      for bufnr, pane_id in pairs(runner_panes) do
+        if is_pane_valid(pane_id) then
+          print("Killing pane: " .. pane_id)
+          local kill_cmd = string.format("tmux kill-pane -t %s", pane_id)
+          vim.fn.system(kill_cmd)
+        end
+      end
+      -- Clear the table for the next session
+      runner_panes = {}
+    end
+  end,
+})
+
 
 vim.api.nvim_create_autocmd("WinClosed", {
   callback = function()
@@ -139,10 +268,19 @@ lvim.plugins = {
   { "tpope/vim-surround" },
   { "tpope/vim-repeat" },
   { "tpope/vim-commentary" },
+
+  {
+    "lewis6991/gitsigns.nvim",
+    config = function()
+      require("gitsigns").setup()
+    end
+  },
+
   {
     "folke/lsp-colors.nvim",
     event = "BufRead",
   },
+
   {
     "vim-test/vim-test",
     dependencies = { "preservim/vimux" },
@@ -155,6 +293,7 @@ lvim.plugins = {
       vim.cmd("let test#strategy = 'vimux'")
     end
   },
+
   {
     "abecodes/tabout.nvim",
     config = function()
@@ -183,15 +322,9 @@ lvim.plugins = {
     },
   },
 
-  -- --- CHANGED ---
-  -- FIX 1: We removed the `vim.g` variables from here
   {
     "github/copilot.vim",
     config = function()
-      -- These `vim.g` lines were moved to the top of the file
-
-      -- You can set a custom keymap to accept a suggestion
-      -- For example, to accept with Ctrl + L
       vim.keymap.set('i', '<C-l>', 'copilot#Accept("<CR>")', {
         expr = true,
         replace_keycodes = false

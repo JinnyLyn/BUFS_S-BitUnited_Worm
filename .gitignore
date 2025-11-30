@@ -9,3 +9,4 @@ notes/
 *.nam
 *.til
 *.i64
+.env

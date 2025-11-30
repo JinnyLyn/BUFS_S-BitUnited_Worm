@@ -1,6 +1,5 @@
 #!/bin/bash
 # Simple script to run this app
-# check if it is run as root
 
 set -e
 
@@ -30,5 +29,4 @@ if [ ! -f requirements.txt ]; then
     pip install -r requirements.txt
 fi
 
-echo "Setup complete. To run the application, use:"
-echo "python app.py"
+echo "Setup complete."

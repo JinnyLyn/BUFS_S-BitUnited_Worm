@@ -1,0 +1,951 @@
+author_name,date,message,sha
+sebres,2025-11-28T21:23:45Z,"`filter.d/apache-badbots.conf`, `filter.d/apache-fakegooglebot.conf` - regexs fixed to match lines with vhost in accesslog;
+closes gh-1594",ef6565267153d6528cedd461c24fefca8c58d9f2
+sebres,2025-11-28T21:16:23Z,"`filter.d/apache-badbots.conf`, `filter.d/apache-fakegooglebot.conf` - rewrite apache access-log REs more strict (remove catch-alls)",bfafd12c59f934e56c371c4c761b7432ff3aea80
+Sergey G. Brester,2025-11-24T22:14:47Z,"Fix image size for IPv6 logo in README
+
+Updated image tag in README to use 'style' attribute.",7c2bda49773ff5448db251cae70b84d94e5e03fb
+sebres,2025-10-28T20:34:00Z,fixed typo in comparison by build of stream from filter options (see #4066),3f78f1520bd203039a1d69d644c16a182190a7c9
+Sergey G. Brester,2025-09-24T16:23:44Z,"Merge pull request #4069 from sebres/init-param-to-cond-section
+
+Setting of blocktype=""DROP"" via jail doesn't apply for IPv6 chain",7bac8396034b1857577359513911c29a14f8f586
+Sergey G. Brester,2025-09-24T16:22:06Z,Update ChangeLog,d0b94c147edfa20d22b9283c59d6645f845194f1
+Sergey G. Brester,2025-09-24T16:18:38Z,`man/jail.conf.5` - update docu,070d49e09cfbc0090310151989b5e532466f2cc1
+Sergey G. Brester,2025-09-24T14:58:27Z,"Merge pull request #4075 from para-do-x/froxlor-auth
+
+Froxlor auth update",dda4aa7d2d84912a80f92c7824e2fbe08878fded
+para-do-x,2025-09-24T14:43:39Z,Update ChangeLog gh4075,ad9aba5871e7d3924aa42f76d8eeb739fef8cdcd
+sebres,2025-09-24T14:23:05Z,"combine both REs to single RE, no prefregex needed here",13563fd09b05604a5be32625663ea4533facf66d
+sebres,2025-09-24T14:09:42Z,"code review, make it backwards compatible to logging type=1 (as suggested in https://github.com/fail2ban/fail2ban/issues/2926#issuecomment-774780120); use by default type=2",a9401233ddc58e7481a6ce0ae43e182e47215939
+para-do-x,2025-09-24T07:06:54Z,Update froxlor-auth testfile,1379a262f6e87c9ad06da44a817c0f47278d5e31
+para-do-x,2025-09-22T05:49:33Z,"Update jail.conf for froxlor-auth
+
+Changed logpath to syslog_user for froxlor-auth",abdd0d4b25b8f1f021d858d8d8cd8a321461fac0
+para-do-x,2025-09-22T05:46:46Z,"Update froxlor-auth.conf
+
+updated the regex to the new logging situation for froxlor.",897b21a4c56c51ac7580dc1a3de6b07876528487
+sebres,2025-09-23T10:18:45Z,"`filter.d/postfix.conf` - modes `ddos` and `aggressive` extended to match `rate limit exceeded` for connection or message delivery request rates;
+closes gh-3265;
+closes gh-4073;",65668b8ed880ef1f61fa648b99d081b6972c45bd
+sebres,2025-09-18T12:57:59Z,"`filter.d/postfix.conf` - use common prefix instead of NOQUEUE for all modes, outside of `mdpr-<mode>` in `prefregex` (amend to gh-4072)",2856092709470250dc299931bc748f112590059f
+Sergey G. Brester,2025-09-18T12:35:35Z,"Merge pull request #4072 from ulm/postfix-ddos
+
+filter.d/postfix.conf: Add optional ""NOQUEUE:"" to mdpr-ddos",2ac7e1284f404b9f6d5591e2f5616594e218b9e9
+Ulrich Müller,2025-09-18T05:20:38Z,"filter.d/postfix.conf: Add optional ""NOQUEUE:"" to mdpr-ddos
+
+The current regex doesn't match the following log entry, seen with
+Postfix 3.10.2:
+
+Sep 17 18:19:20 mxhost postfix/smtpd[12345]: NOQUEUE: lost connection after CONNECT from unknown[192.0.2.25]
+Sep 17 18:19:20 mxhost postfix/smtpd[12345]: disconnect from unknown[192.0.2.25] commands=0/0",0fee8dbe9241f8d387f064a079668457a0efd33d
+Sergey G. Brester,2025-09-15T15:23:32Z,"Merge pull request #4068 from billfor/xarf
+
+fix `dig` to filter out warnings and prevent them from being injected as emails",6c47bf6461c0a2cd49c1305bec1a45c8cffd2aee
+sebres,2025-09-15T14:14:22Z,"`filter.d/nginx-http-auth.conf`: filter rewritten and extended:
+  - with `prefregex` to capture content of error only (bypass common prefix and suffix, like server, request, host, referrer);
+  - to match PAM authentication failures (gh-4071)",9534bdac374af595633173cfafd7ec43fecc2c39
+Sergey G. Brester,2025-09-12T12:51:14Z,"Merge pull request #4070 from yizhao1/fix
+
+clientreadertestcase.py: set correct config dir for testReadStockJailFilterComplete",a8875c36b838ba7cf1a2f0c261cae45630d75d8d
+Yi Zhao,2025-09-11T14:36:07Z,"clientreadertestcase.py: set correct config dir for testReadStockJailFilterComplete
+
+In test case testReadStockJailFilterComplete, set configuration
+directory to CONFIG_DIR (/etc/fail2ban/filter.d on the target) instead
+of the hardcoded ""config"" directory. Otherwise, the config files will
+not be found during runtime testing.
+
+Signed-off-by: Yi Zhao <yi.zhao@windriver.com>",9f26da3cf854e48b7939c2a9baa0cb3ffbee5994
+sebres,2025-09-11T21:11:45Z,"allow to overwrite conditional parameters only direct from jail, for example
+`banaction = iptables-ipset[blocktype=""..."", blocktype?family=inet6=""...""]`",5beee494a38bbb5b2fb08467f60e10d026baa403
+sebres,2025-09-11T17:39:06Z,"if parameter supplied to the config, overwrite also conditional init options (from `init?...` section)",3fd3454146fa223340ad3e1589806936cee0469b
+sebres,2025-09-11T14:44:06Z,"test illustrating the issue with blocktype=""DROP"" for IPv6 chain (supplying init parameter to action doesn't overwrite the value in conditional section)",ce8cc5d26112f192c6ecef82cf5b0e76a8cd37e5
+Sergey G. Brester,2025-09-10T18:19:34Z,Update ChangeLog,4539e6719c433aa0af5bc7e5fbd8f2e4e7e0d65f
+Sergey G. Brester,2025-09-10T18:04:10Z,lets see an error (with debug messages) in debug case,85cfb8178263cf9a612a0e6996eb7095c1db27fd
+bill,2025-09-10T17:27:30Z,fix `dig` to filter out warnings from email address capture,3d23a44bb162534470974dd1209ae47e6a631a30
+Sergey G. Brester,2025-09-02T17:46:57Z,"Merge pull request #4020 from billfor/sendmail
+
+Update sendmail-reject.conf",77efe3b40c8372d36cbf7b076f66365f82483e36
+sebres,2025-09-02T17:41:40Z,introduces a parameter `mta_dname` (default `\S+`) to allow more complex REs to match custom MTA daemon names (e.g. with spaces etc),26b91862fcb8660f51711d00e8de42c5f046d0dc
+sebres,2025-09-02T16:36:22Z,reorder 2 tests belonging together,10b12e8c57ed3a10b5756285c4e277c699aeb21c
+sebres,2025-09-02T16:30:23Z,"fixes the inconsistency with F-MLFID (""ID"" matched by `(?:\w{14,20}: )?` is optional in message); simplify PR",13876e93ad513bb4f9a7e26032acd335e5388116
+bill,2025-09-02T16:54:42Z,update the test for lost input channel with real ip,70d7fd0fddf7d6522a46de7eaa868f7183cbf5eb
+bill,2025-09-02T02:34:53Z,filter.d/sendmail-reject.conf: support BSD log format. match user unknown messages. add aggressive mode for lost input channel and relaying denied messages,9e72e78f3483c273a59fa04516093e46210d496b
+sebres,2025-09-01T18:12:07Z,removes mistaken return in quiet case for set jail attempt command,912e3c81a2c56aa741cac9602e681614dcfc1041
+sebres,2025-09-01T16:10:43Z,small amend (info with date pattern before debug message with regex),c54d505dea7c18608481bf481cda88cbf908b61c
+sebres,2025-09-01T16:03:09Z,"improve logging of date pattern (count of default templates added, info if it's filtered or used pre-match)",6ac181f559afa763f744a773becfeef02d6c8239
+sebres,2025-08-26T16:03:46Z,"amend to #2351: providing the attempt via fail2bans protocol (Pickle, client command, etc) must follow ignore facilities (shall be ignored if matches ignoreip, ignoreself, ignorecommand etc)",52399e6ef10f062ee7261fee21149907ed120336
+sebres,2025-08-23T20:18:56Z,"silence warning ""Unknown distribution option: 'test_suite'"", seems not work anymore (2.x only?) - test suite shall be invoked using `bin/fail2ban-testcases`",c9e1a1b087098770bc6e46c0dbe655afa421ae3f
+sebres,2025-08-23T20:10:55Z,GHA: update python 3.14.0-rc.2,a0555685004b5782edf939a016934a04ba990db5
+sebres,2025-08-23T20:00:03Z,silence skipping tests output for python versions that basically can not have the modules,0265df854e0db07d79da735e2a9bf4aee86f7975
+sebres,2025-08-23T18:21:11Z,"`filter.d/dovecot.conf`: new matches in `aggressive` mode:
+- new variant for `no auth attempts in X secs` with `Login aborted` and `(no_auth_attempts)`;
+- covered `disconnected during TLS handshake` with `no application protocol` and `no shared cipher`.",a3d181c973adeabd8d3168f92d886f9ed06a3e7e
+sebres,2025-08-23T18:18:59Z,ChangeLog update,002719dca4f28e174c122a2c7d90ae1d8f53826a
+sebres,2025-08-23T18:16:07Z,"`filter.d/dovecot.conf`: new matches in `aggressive` mode:
+- new variant for `no auth attempts in X secs` with `Login aborted` and `(no_auth_attempts)`;
+- covered `disconnected during TLS handshake` with `no application protocol` and `no shared cipher`.",c26fda9dbba3d3b6066ed57b62283c7a22302b97
+sebres,2025-08-19T09:37:01Z,"Log `Repeal Ban` instead of `Unban` on stop action, jail or fail2ban, because the tickets are ""unbanned"" temporary (till restart);
+closes gh-4057",bdb5d999068c8ef9a33bf3f8fbae0da512d056c9
+sebres,2025-08-12T21:46:10Z,"fixes `ignoreip` prefix `file://` - it shall resolve absolute file name (starting with `/`) unless it starts with `./`;
+relative paths are based relative the working dir;
+to use it relative current config root (normally `/etc/fail2ban`), one can use interpolation `%(fail2ban_confpath)s`, e.g.:
+  file://%(fail2ban_confpath)s/ignore-ipaddr-file",4e22c20559ea6488bf9a8e84c5f7d8bff5a52c34
+sebres,2025-08-12T21:26:42Z,fixes beautifier `get` `ignoreip` (explicit convert to string),3ce6f344e3c988306d92982ba6699fa31304a956
+Sergey G. Brester,2025-08-08T08:29:02Z,update ChangeLog (enhancement from #3291),bf4903538d619bfde2264b2c10dcf57a4e4c8df1
+Sergey G. Brester,2025-08-08T08:23:08Z,"Merge pull request #3291 from ttyS4/patch-1
+
+nftables.conf - add support for cidr notation and address ranges",77ba28bae19117abed1c6ec7e120f00f3e1bcbb4
+Sergey G. Brester,2025-08-08T08:16:01Z,servertestcase.py: adjust test coverage,dc3268ce5dd41e3dd896ce376cf9f21df01d4bcb
+Sergey G. Brester,2025-08-08T08:10:40Z,provides flags interval as `addr_options` now,eb80b895d1e17baf3eaf2f4440ee61d1bbdf0870
+Bill,2025-08-04T19:16:26Z,"update nginx limit-req filter again (#4048)
+
+amend to #4047 - removes unused ngx_limit_con_zones parameter.",6120a731d97b170e7902bf1c8c1da98b2ada4686
+Sergey G. Brester,2025-08-04T09:34:35Z,"Merge pull request #4047 from billfor/nginx
+
+Update nginx-limit-req filter (extended to ban hosts failed by limit connection in ngx_http_limit_conn_module);
+closes gh-3674",e16e982a45502ef0a2bb7447f392fde924ef9421
+Sergey G. Brester,2025-08-04T09:32:10Z,Update ChangeLog,dd58d440bc71f2705ca468bac3965b9f0a36ce24
+Sergey G. Brester,2025-08-04T09:24:51Z,"combine 2 REs to single regex
+
+closes gh-3674",e6516fd2b34f1a79ae50ea0c625e18fc9ce57709
+bill,2025-08-04T04:27:45Z,add filter for delayed requests and connection limiting,0a91bf69a55c028ce26b2aaf8427de028678bcae
+sebres,2025-07-31T15:38:28Z,amend to #3979: removed mistaken double pipes in group matches,d86a7aecca9a780b5e8fbebcb74a9f72d9273185
+sebres,2025-07-24T09:17:05Z,"* Merge pull request #3527 from vafgoettlich/master
+(partial merge, only postfix-backend)",ff3eca1d61ebf14f896738dd7732af60d1e5bba0
+sebres,2025-07-24T09:09:42Z,"Merge pull request #3527 from vafgoettlich/master
+(partial merge, only postfix-backend)",0b255a87230cef1cc5b216ad3999cae3ed00431b
+Sergey G. Brester,2025-07-20T13:17:17Z,"Merge pull request #4037 from kusaka-0107/fix/asterisk-conf-regex
+
+filter.d/asterisk: fix regex to match ""No matching endpoint found"" with retry info (like `after X tries in Y ms`)",793d0c655546ffe103fccd9122930df09f25cd1d
+Sergey G. Brester,2025-07-20T13:15:38Z,Update ChangeLog,7bb86822d0b1970baee4f1abb2580db06e209d25
+Sergey G. Brester,2025-07-20T13:04:15Z,"revert RE back, but relive the end-anchor a bit (ignore any text without single quote, so also preventing false match by injection on foreign data)",6d3bfa8781a79bd838a999b58ae587c4ed2aedbd
+177ac,2025-07-20T09:06:33Z,Add test line,b309cf6b3c065387f593f32d520ddfe1243f31c5
+177ac,2025-07-20T09:05:35Z,"filter.d/asterisk: fix regex to match ""No matching endpoint found"" with retry info",e97df4672a666803db865f3f1eb76be47e8f38cc
+sebres,2025-07-12T23:08:50Z,GHA: update python 3.14.0-beta.4,1c2ace295821f983e95146de59dd63a5dc484abd
+sebres,2025-07-12T23:03:53Z,"`filter.d/sendmail-reject.conf` - also recognize ""Domain of sender address ... does not resolve"";
+closes gh-4035",b710d5b6c7b0249a257246b15ce6408630a5fe9c
+sebres,2025-07-06T23:04:35Z,"avoid error ""Unable to get failures"" by stop (if file gets removed from filter, but filter already entered getFailures for the file);
+closes gh-4032",dc899e438fc473366f02ddb6b9e84e1a24510c2b
+sebres,2025-06-16T20:09:46Z,workflows/publish.yml: amend (allow manual trigger for publishing),86b9adb2f576d06fcc41ae8575c78e77a9966e73
+sebres,2025-06-16T19:55:58Z,workflows/publish.yml: flow to publish package on pypi,85faeab6448a922e9824583628a0106034c4e2e5
+Sergey G. Brester,2025-06-15T16:09:40Z,"Merge pull request #4016 from nabbi/dovecot-2.4
+
+add Dovecot 2.4 support",9ef134c17d9700cba0c68516dbd8af0ef177f0ac
+Sergey G. Brester,2025-06-15T16:07:43Z,integrate new RE in already existing (combine new and old format),8a4f3736179d86e89b4991f5414f5a5938a95f3a
+Nic Boet,2025-06-13T22:00:47Z,"dovecot 2.4 into changelog
+
+Signed-off-by: Nic Boet <nic@boet.cc>",646832d5bd64ded1c1522a967adc0c4d0881f41a
+Nic Boet,2025-06-13T21:44:57Z,"Dovecot 2.4 filter support
+
+Dovecot 2.4 release is a major upgrade
+Logger event structure has changed, all messages are now
+prefixed with:
+
+        ""Login aborted: "" <reason> ""auth failed""
+
+Maintain 2.3 support as many folks have yet to migrate,
+community edition is still receiving cretial security patches
+
+Dovecot 2.4.1
+Python 3.12.10
+
+Signed-off-by: Nic Boet <nic@boet.cc>",04ff4c060cdc233af9a6deeb85a6523da0416f31
+Sergey G. Brester,2025-06-03T20:23:19Z,"Merge pull request #4001 from sebres/f2b-regex--inverted-out
+
+fail2ban-regex: new feature `-i` or `--invert` to output not-matched lines by `-o` or `--out`",cfa3356e0f2b0f5db8fbebe8b55a4458c50ec9b0
+sebres,2025-06-03T20:19:54Z,man and changelog,4254d6bcd3b7eeea9d269ab37965a7d07288cd05
+Sergey G. Brester,2025-06-02T10:40:45Z,"Merge pull request #4006 from pzl/smtp-py-wrap
+
+Line-wrap long messages in smtp.py",afe9bc08eca18c85a891f0685f66ffc1a8903b73
+pzl,2025-05-20T18:55:03Z,"construct smtp.py email wrap long lines
+
+RFC 5322 2.1.1 requires <=998 chars per line.
+If matches are included, and are very long lines,
+the email will be rejected. Constructing the mail
+as a message instead of a subpart (mimetext) fixes this",a5d7127109bf17202fcf657b4b251ebd8e23358a
+sebres,2025-05-06T16:15:05Z,"fail2ban-regex: implemented new feature `-i` or `--invert` - inverting the sense of matching, to output non-matching lines.",cca2de984f9b6262cf4fcff8a093e8eb670b5610
+Sergey G. Brester,2025-04-27T21:00:09Z,`filter.d/exim.conf`: colon must be outside of F-RCPT group,f7aaaf50b8bfa9a92a9cd72d67c12fe5137ff8c4
+sebres,2025-04-23T22:12:26Z,coverage for non zero journalflags,f0a083449a2ba8c3bdda21c198c654646662dc3c
+sebres,2025-04-23T22:11:45Z,increase max wait time a bit - some (systemd) tests may fail occasionally in fast mode,9ecf6150c87e12a8f987c82cfdbe07dc7f27a9be
+sebres,2025-04-23T22:04:37Z,amend to a0093b557e920d5635ee714b8ba87c4b588651fe (systemd-review): flags cannot be specified simultaneously with files too;,cbc3cb431cfc0011a2e3270b45afdb8930ea90b2
+Sergey G. Brester,2025-04-17T10:46:51Z,"Merge pull request #3909 from avcbvamorec/patch-1
+
+Enhancement on iptables: allow bans to be effective on multiple chains at the same time",d731b385f98d393efa3b90d38bcbac9307c3edb8
+Sergey G. Brester,2025-04-16T15:18:36Z,typo,52d239483d193a949b97e72b3ea001aae267528e
+sebres,2025-04-16T15:13:58Z,ChangeLog (enhancement and compat entries),0d4a92602980df3e277b73f2f17f607ce954b194
+sebres,2025-04-16T14:56:46Z,"iptables.conf rewritten to affect all derivative actions (multiple chains are also supported by `iptables-ipset` etc);
+iptables-xt_recent-echo.conf adjusted to be compatible to new syntax of inherited iptables.conf;
+test coverage fixed to new handling",cbe14c70c5c6330daab362b6d098dcfa9fda1d26
+Arnaud,2024-12-27T22:21:25Z,"Reverting chains to chain in order to preserve backward compatibilityu
+
+backing to the option named ""chain"", using ""iteredchain"" a new variable to iterate over.",37f72f88ef27e646f4cc8bdc95781ef370dd3b69
+Arnaud,2024-12-27T10:34:59Z,"Update iptables.conf - allow bans to be efective on multiple chains at the same time
+
+This patch allows the ban to be applied on the INPUT and the FORWARD chain at the time. May be useful at least on routing devices and on docker hosting machines.",139151ec8178dbbefcbaf42ea8694b50c10573d5
+sebres,2025-04-02T13:11:38Z,"* Merge pull request #3940 from exim-pr-mode-more
+
+`filter.d/exim.conf` - fewer REs by default, introduces mode `more`",c76e90fbb17115b90ca5b641c2183c0e3e644942
+Sergey G. Brester,2025-04-02T12:57:03Z,Update ChangeLog,6538d43a8e638150dd6ea0b7641bcf583cb31f62
+Sergey G. Brester,2025-04-02T12:41:38Z,"Merge pull request #3979 from LearningSpot/vaultwarden
+
+Added jail for Vaultwarden",bfd80ce5223fe4d34949883eea6d3809ca010e41
+Sergey G. Brester,2025-04-02T12:40:04Z,Update ChangeLog,70ce1cef086e36d73caaf9def3f18719e78504a0
+Sergey G. Brester,2025-04-02T11:52:58Z,fixed times in test-log (test suite working in TZ CET),426eeca62a0ca69ca28ccb9c944f9a8f35a24dad
+Sergey G. Brester,2025-04-01T15:28:58Z,"improve regex (anchored from left, no catch-alls, `<ADDR>` for IP, etc)",6104444bb4bbe96a2a44d16c38c1dfd13626b219
+Rajib Sharia,2025-04-01T12:40:15Z,"Update jail.conf
+
+Added jail for vaultwarden",cf9135983cd9e71d3e87419a23703ad6741206cd
+Rajib Sharia,2025-04-01T12:36:53Z,"Create vaultwarden.conf
+
+Filter for unsuccessful Vaultwarden authentication attempts",c7f7bc55bbd36b6c3009af9dad0cb311da93d355
+Rajib Sharia,2025-04-01T12:32:00Z,Create vaultwarden test log,6b57e460702e7fac440497c3fec38dbb1246e8f0
+sebres,2025-03-31T00:29:51Z,"remove help command from protocol (the command was never supported);
+closes gh-3241",fc3e8a5d37b28a367fa2f79434ca29b9d89ce161
+sebres,2025-03-31T00:28:40Z,amend to a0093b557e920d5635ee714b8ba87c4b588651fe: filter only readable journal files by retrieving non-rotated files (if user is not root),1d6ff0685683213a22f26aa0707a0015c375d264
+sebres,2025-03-30T23:27:52Z,satisfy spellcheck,767c89f863edc83096c49f8a7a2fc39ec9d42fd9
+sebres,2025-03-30T23:15:40Z,"Merge branch 'systemd-review'
+Large set of fixes and enhancements for `systemd` and `auto` backends:
+* fixes `systemd` bug with missing journal descriptor after rotation by reopening of journal if it is recognized as not alive (gh-3929)
+* improve threaded clean-up of all filters, new thread functions `afterStop` (to force clean-up after stop) and `done`, invoking `afterStop` once
+* ensure journal-reader is always closed (additional prevention against leaks and ""too many open files""), thereby avoid sporadic segfault in systemd module (see https://github.com/systemd/python-systemd/issues/143)
+* fixes `systemd` causing ""too many open files"" error for a lot of journal files and large amout of systemd jails (see new parameter `rotated` below, gh-3391);
+* backend `systemd` extended with new parameter `rotated` (default `false`, as prevention against ""too many open files""),
+  that allows to monitor only actual journals and ignore now a lot of rotated files by default; so can drastically reduce
+  amount of used file descriptors, normally to 1 or 2 descriptors per jail (gh-3391)
+* implements automatic switch `backend = auto` to backend `systemd`, when the following is true (RFE gh-3768):
+  - no files matching `logpath` found for this jail;
+  - no `systemd_if_nologs = false` is specified for the jail (`true` by default);
+  - option `journalmatch` is set for the jail or its filter (otherwise it'd be too heavy to allow all auto-jails,
+    even if they have never been foreseen for journal monitoring);
+  (option `skip_if_nologs` will be ignored if we could switch backend to `systemd`)",a0093b557e920d5635ee714b8ba87c4b588651fe
+sebres,2025-03-30T23:13:02Z,update changelog and documentation (new features and handling),d5718503ad44ca811d99f509b2caeac80eed6519
+sebres,2025-03-30T23:11:05Z,"amend, obtain argument namespace before we'll use it",6b56259f9ac6f7f6c006605aa0a0bd759df2c00b
+sebres,2025-03-30T20:31:44Z,"implements the feature of automatic switch `backend = auto` to backend `systemd`, when:
+- no files matching `logpath` found for this jail;
+- no `systemd_if_nologs = false` (`true` by default) is specified for the jail;
+- option `journalmatch` is set for the jail or its filter (otherwise it'd be too heavy to allow all auto-jails, even if they have never been foreseen for journal);
+- option `skip_if_nologs` will be ignored if we could switch backend to `systemd`;
+closes gh-3768",b2352f113eed5c54fb6c85e9e916b3b1ee02a854
+sebres,2025-03-30T18:13:39Z,split new test to 2 tests (allows to cover `_globJournalFiles` even if system-journal is not available),5a2fd9b31ce0288e6e4e3894850f4235c71b9ef4
+sebres,2025-03-30T17:03:32Z,"backend `systemd` extended with new parameter `rotated` (default false, as prevention against ""too many open files""), that allows to monitor only actual journals and ignore a lot of rotated files by default; so can drastically reduce amount of used file descriptors (to 1 or 2 per jail);
+closes #3391",4eef68b3d3ceb46bc13f0a767ff09fef5daf840f
+sebres,2025-03-30T16:59:18Z,amend,7a4985178f9aea49e896c9281aac3b819b421992
+sebres,2025-03-30T04:07:17Z,"test-suite: increase wait-time for fast-mode for long waiting intervals (stability, avoid sporadic errors)",786d5b7e9e3d27cfaeaada36cb6f659adb48d2f1
+sebres,2025-03-30T03:52:42Z,"improve threaded clean-up of filters, new functions `afterStop` (to force clean-up after stop) and `done`, invoking `afterStop` once; ensure journal-reader is always closed (prevention against ""too many open files""), thereby avoid sporadic segfault in systemd module (https://github.com/systemd/python-systemd/issues/143)",191d1e953340a20310bcfdb1e02e4dfc683b9f07
+sebres,2025-03-30T00:10:28Z,idle must be before anything else in loop (to avoid endless errors if something continuously fails and filter will be placed to idle state after 100 unhandled errors),9f0b6382bf489003a169196a847c8fa8957ca5a7
+sebres,2025-03-30T04:03:51Z,ensure the reader is really closed before reopen (preventing leaks if some handles or whatever are still open),f49d50b8fdcb4442110b674549085cf102a040d8
+sebres,2025-03-29T23:53:27Z,"fixes systemd bug with missing journal descriptor after rotation by reopening of journal if it is recognized (it is not alive);
+closes gh-3929",994a0b69da311b8fa10a5f53826240947c597a2c
+Sergey G. Brester,2025-03-28T22:07:27Z,"Update main.yml
+
+GHA: update python, 3.14.0-alpha.6 and pypy3.11",16ae53e888ee0c4e83d5bf8314f40c78de0b8f06
+sebres,2025-03-28T21:52:51Z,"`filter.d/apache-noscript.conf` - consider new log-format with ""AH02811: stderr from /..."";
+closes gh-3900",ee421dfbd614b4eb6582c8544af5c7d1539941da
+sebres,2025-03-19T01:44:32Z,command-line: test config shall output error directly and not using logger,b0d4eb07e5719a03c9eb0edf647cd0ff3272291e
+sebres,2025-03-19T01:19:16Z,"configreaders: don't swallow return code by decoding error (whole jail or fail2ban config failed to read due to some error like encoding etc), so dump or test of config would get an error at end (and coverage for #3971)",d02a613e890bc2a5c7c969d66c1d4f4d95ed3a9b
+sebres,2025-03-10T21:35:26Z,"`filter.d/postfix.conf` - default `_daemon` in prefix-line is loosened - can match everything starting with word postfix, like `postfix-example.com/smtpd`;
+closes gh-3297",8ae6eaf39a601e80429e0b25c09e7eab0df5ed7c
+Sergey G. Brester,2025-03-04T18:19:57Z,Update PULL_REQUEST_TEMPLATE.md,505d51fd5df151a093c6423d1762785cff435fb2
+sebres,2025-03-04T13:39:24Z,"test-suite: if failed, sample regexs factory would show responsible header line (failJSON) together with the error line",4bb1fd519db09c44a76b35963cc0152a703c90f4
+sebres,2025-03-04T13:27:21Z,"test-suite: fixed sample regexs factory counting of line number (if it errors, the line number showing in error line was incorrect, because of missing increment)",cf9c8f1e9b3a712525e46d5e6a894aab90e80ca5
+Sergey G. Brester,2025-03-04T13:20:01Z,"Merge pull request #3954 from luckylittle/feature/systemd-journal-vsftpd
+
+`filter.d/vsftpd.conf` - fixed regex (if failures generated by systemd-journal)",c035428535d15c65c76e6263d74be987d08d9911
+sebres,2025-03-04T13:15:14Z,updated ChangeLog,79346e4f2c8a1f43be0ea02657a4318eda7cec37
+sebres,2025-03-04T13:13:07Z,"more fixes, capture user names, more tests...
+since line 7 matches successfully now (it was disabled in gh-358 because of obsolete format), it is marked as match:true (line can be removed later if unneeded)",94fe9cf4a8ce86c11af71be87f0e682bae210edd
+sebres,2025-03-04T12:47:59Z,"fixed filter (new regex is unneeded), tests format of failures produced by system journal",1e06ab68b4eba5391b78c5da8fbd5d062a965376
+Sergey G. Brester,2025-03-04T12:21:43Z,"Merge pull request #3955 from luckylittle/feature/systemd-journal-lighttpd
+
+`filter.d/lighttpd-auth.conf` - fixed regex (if failures generated by systemd-journal), bypass several prefixes now",e9a42847bcf2eec903ffb4f5c4ba1b1576266290
+Sergey G. Brester,2025-03-04T12:20:54Z,Update ChangeLog,3e9a4b4a4865d56488a007722a4da96d0f5a9bea
+Sergey G. Brester,2025-03-04T12:09:21Z,fixes test in lighttpd-auth: added failJSON to match the line,95cdf553f551a23dec37fcfef996d6b156cc594e
+Sergey G. Brester,2025-03-04T12:02:50Z,"2nd RE unneeded, fix single RE - bypass everything before open parenthesis",13a74feaad10f52b6b54fc60f54334f089e2e8cf
+Lucian Maly,2025-03-04T01:26:14Z,Added author,6e3bfd800c1cd7e8a769e754edc6db5e0e6f11de
+Lucian Maly,2025-03-04T01:25:27Z,Added author,9d7646e6c0b0f03db7f9a1dd3a9aef5178e4da8d
+Lucian Maly,2025-03-04T01:22:35Z,Added sample log line,f5ba525cd2c665037ac88b2d7380f1e028b1c163
+Lucian Maly,2025-03-04T01:20:24Z,Added regex for systemd-journal matches of lighttpd-auth,fd1d0d25a828321dc705d05006216e26d399fdea
+Lucian Maly,2025-03-04T00:47:49Z,Added sample log line,bd4cb606e59e612a6dac124d296389ff28b45f0f
+Lucian Maly,2025-03-04T00:43:38Z,Added regex for systemd-journal matches of vsftpd,65d473fc8e3edea0419e061d88dac5586d9c223e
+sebres,2025-03-03T23:07:31Z,"increase interval for up-to-date check (to 1 minute) after error, to avoid continuous flood in log on further possible errors",e3ab969047cd340333dba9fc27b253797efa1dfc
+sebres,2025-03-03T22:59:36Z,"small code review of FileIPAddrSet: encapsulate check for changed logic to _isModified and slightly increase coverage for it (latency, changed, unchanged)",9145db8de3872011e090fc6d22c33d705af95850
+sebres,2025-03-03T19:05:11Z,"amend ChangeLog updated: `ignoreip` extended with `file:...` syntax to ignore IPs from file-ip-set;
++ silence codespell",7233edd0bff030eb886541905ce9ce07714e4dbe
+sebres,2025-03-03T18:54:44Z,"Merge branch 'ignore-file-ip-addr-set':
+configuration `ignoreip` and fail2ban-client commands `addignoreip`/`delignoreip` extended with `file:...` syntax to ignore IPs from file-ip-set (containing IP, subnet, dns/fqdn or raw strings);
+the file would be read lazy on demand, by first ban (and automatically reloaded by update after small latency to avoid expensive stats check on every compare);
+the entries inside the file can be separated by comma, space or new line with optional comments (text following chars # or ; after space or newline would be ignored up to next newline)",c54f1a460355b2e82703de351bd44d67edda61a5
+sebres,2025-03-03T18:52:23Z,add few comments to test-ign-ips-file for the sake of completeness and coverage,5bea1c87f135989a6458f37c3214aa463a052a2b
+sebres,2025-03-03T18:19:21Z,man extended (`ignoreip` supports file://path/file-with-ip-set),6efa3a3144a96c52aa52fc0ec0a29f0fd25a0adb
+sebres,2025-03-03T18:06:08Z,test coverage for FileIPAddrSet and ignoreip for file://...,fe37047061012803491c0ddbd070a352429c2046
+sebres,2025-03-03T18:03:48Z,"filter and configuration `ignoreip` extended with file:... to ignore IPs from file-ip-set (containing IP, subnet, dns/fqdn or raw strings); the file would be read lazy on demand, by first ban (and automatically reloaded by update after small latency)",81a5b1596b026a7c11746a896a6d3c42b38c0519
+sebres,2025-03-03T18:00:09Z,allow comments in file with ip-set: text followed # or ; chars after space or newline would be ignored,d684339edd02646b71deb786349723f5bb47abdf
+sebres,2025-03-03T17:40:15Z,"ipdns.py: implemented FileIPAddrSet supporting file with IP-set, what may contain IP, subnet, or dns, with lazy load and dynamically reloaded by changes (with small latency to avoid expensive stats check on every compare)",bdae15b5220634f7ffc19d3d0bbf6ec8cfcfc842
+Sergey G. Brester,2025-03-01T19:19:35Z,"`action.d/cloudflare-token.conf`: fixes `actionunban` retrieving of CF-ID from IP:
+
+force adding parameters to URL as query string (add `-G` to curl);
+closes gh-3952",c9b5e845ba5cdfff5fdde3ea1ddc2c97a5cfb22a
+Sergey G. Brester,2025-02-28T23:23:55Z,"action.d/ufw.conf: update comment:
+
+fix syntax in example, because `dst` as command parameter doesn't have precedence over or-expression, so second `sport` would ignore `dst` and kill any connection for https regardless the IP",e5199aee9271177a5ea06286dc85d57b267ceaa2
+sebres,2025-02-25T17:36:04Z,"main.yml: merge branch 'gha-try-new-runner':
+- update runner image (20.04 gets end of date)
+- update python versions (v.3.7 is unsupported for 24.04, bump v.3.14 to next alpha)",1c618361692773f898dcd18133d07ecf1f8055a5
+Sergey G. Brester,2025-02-25T17:29:26Z,"main.yml: update python versions
+
+v.3.7 is unsupported for 24.04, bump v.3.14 to next alpha",fdac34a3eedaa8f746c0c47510e4c83376d51969
+Sergey G. Brester,2025-02-25T17:24:40Z,"main.yml: update runner image
+
+(20.04 gets end of date)",c340fb0ef4dbac3cf82efe5837af5c21ac778380
+Sergey G. Brester,2025-02-13T20:42:52Z,adjust exim-log in the test factory,6d4b487eb9b5d1d488e9da523e056653546f8e29
+Sergey G. Brester,2025-02-13T20:30:04Z,"`filter.d/exim.conf` - introduces mode `more` (several rules moved from mode `normal` to `more`), because:
+
+- they have basically nothing with authentication;
+- they can cause false positives (e. g. someone sends several mails from google mailing server to wrong recipients and if they would cause ""rejected RCPT - Unknown user"", the google host gets banned;
+- to avoid occasional ban of legitimate servers one'd need create large white-list for `ignoreip` or construct complex `ignorecommands` to exclude all legitimate servers of big players (like google, microsoft, GMX, etc);",c88967df2d2907b5a3d1440678b8c4860d221442
+sebres,2025-02-10T16:30:07Z,"`filter.d/exim.conf` - mode `aggressive` extended to catch dropped by ACL failures, e.g. ""ACL: Country is banned""",882e6d5e0011fe12bac8a356caea0394bc19b26c
+Sergey G. Brester,2025-01-31T18:51:29Z,small amend,2d736ad7550c766efc56976cfb731ebf8acd008b
+Sergey G. Brester,2025-01-31T18:51:29Z,"Update FILTERS: clarify and improve docu, update some urls, etc
+
+(related #3934)",a44c8dc3ec26c9f3f0a9c8ab0f483177b325b4ee
+Sergey G. Brester,2025-01-30T13:06:00Z,"Merge pull request #3931 from brianjmurrell/patch-2
+
+`from '[^']*'` is not always present …",6fb3532c452bedc5fd2d5d5e2f9fe8f54dddfab0
+sebres,2025-01-30T13:04:00Z,amend (move ChangeLog entry),a1268f37c3cb187a64e1e71b995ba157b39eed76
+sebres,2025-01-30T13:00:43Z,"`paths-common.conf`: changed default `mysql_log` path (default `logpath` of `mysqld-auth` jail without maintainer overrides); adjusted comments (`log_error_verbosity = 3` instead of `log-warnings = 2`)
+closes gh-3932",b55c20594e341c1e6dee5a772482c11824cc9d45
+Sergey G. Brester,2025-01-30T12:16:44Z,"Merge pull request #2702 from pburndorfer/master
+
+New openvpn jail",6d3308ecb4ca101c01bda78e83bd71e9f718c6b5
+Brian J. Murrell,2025-01-30T00:36:54Z,Merge branch 'fail2ban:master' into patch-2,b8ab346257c4b6b49d7b3dc41f09928b184d3873
+sebres,2025-01-29T20:14:56Z,combine several regexes to single RE,d2c60a168f61ad87f3841a35ea49a2e81ae50e53
+sebres,2025-01-29T20:09:47Z,"normalize jail (defaults, etc); added missing tests for all REs; common prefix for failregex, no catch-alls, etc",e1fc569291a34509eb8440d154101e3e67afeaa6
+Philipp Burndorfer,2020-04-25T11:56:53Z,Adapted changelog.,95710e9dacefd4a8ff95e6bd8f39fb2b267a5958
+Philipp Burndorfer,2020-04-25T11:54:44Z,New openvpn jail.,88385eb6c15732c7a2352c8899e9ec8c146e4093
+sebres,2025-01-30T00:11:34Z,"Merge branch 'example-com-ips': fixed test-suite (adjusted fqdn/ips, codespell)",7a5e2c8419605c59e3eeb50a8077c0f074f607a4
+sebres,2025-01-30T00:09:20Z,GHA main.yml: update python versions ('3.14.0-alpha.4'),8c6d7dc12f056812724ee5528aa5f79e85634273
+sebres,2025-01-30T00:05:30Z,"example.com changes the IPs, again... additionally it got more IPs, which look unstable now (depends on resolver), so replaced with fail2ban.org, that seems to resolve to single IPv4 and IPv6 (can be adjusted later for something more persistent)",5b6c13f0aae79a23d94570bacd1b5796e57f088d
+sebres,2025-01-29T20:22:04Z,silence codespell,155a0855f24c6c3efc3f7a9e3167e3bb90f9b2d8
+Brian J. Murrell,2025-01-28T18:22:04Z,"Add test line
+
+Signed-off-by: Brian J. Murrell <brian@interlinx.bc.ca>",eb1fc5b2610436443af6cd3739a389dca28a846b
+Brian J. Murrell,2025-01-28T18:09:29Z,"from '[^']*' is not always present …
+
+In the message from asterisk.
+
+Signed-off-by: Brian J. Murrell <brian@interlinx.bc.ca>",325613a8f809bcd652fcea129a9d34ed15c779c3
+sebres,2024-12-29T19:27:03Z,"typo, shall be negative lookbehind ignoring escaped open parenthesis, like `\(?iu)`",9dde3d019e26c5ab604de234361c62305a41087a
+sebres,2024-12-27T15:43:33Z,"`filter.d/dropbear.conf`: failregex extended to match different format of ""Exit before auth"" message;
+closes gh-3791",a796cc9b91656721fee0d1904911101c678452ad
+Sergey G. Brester,2024-12-27T15:16:34Z,"Merge pull request #3597 from MichaIng/patch-1
+
+Fix Dropbear filter when logging to STDOUT",4b6f69a14a8ed137250e3c0b18ca9c4265d7a880
+MichaIng,2024-07-11T17:33:44Z,"Make Dropbear regex more compatible and simpler
+
+Dropbear uses `strftime` `""%b %d %H:%M:%S` to print its timestamps, hence we know the day and time format, but the month could be localized. We hence allow any 3 word characters for it, and additionally simplify the day and time pattern into a single group.
+
+Signed-off-by: MichaIng <micha@dietpi.com>",eb8b44370ae93794208de1c60220d45a57b44018
+Sergey G. Brester,2024-07-11T13:44:20Z,Update ChangeLog,b7b1fff53c66cefcc7c4a608b88b1dce52894eff
+Sergey G. Brester,2024-07-11T13:27:36Z,dropbear test: added description,62aeb55b63c9ead79ebf66c1c726baac85017aa8
+MichaIng,2023-10-06T15:49:39Z,"Fix Dropbear filter when logging to STDOUT
+
+Since Debian Bookworm, the distribution ships Dropbear with a native systemd service instead of the default upstream init.d service, and accordingly uses the `-F` and `-E` flags, to run it in foreground and have it logging to STDOUT instead of syslog.
+
+As usual, timestamps and also the PID are now included by the log message emitted by Dropbear, in addition to the systemd journal log prefix.
+
+The Dropbear filter hence does not match anymore. This commit adds the PID and timestamp as optional pattern between prefix and fail log text, to support Dropbear on Debian Bookworm and newer (and likely new versions of other distros) without breaking the old pattern when running Dropbear without `-E` flag.
+
+Additionally, for performance reasons, this commit adds a `journalmatch` entry, matching Debian's and Fedora's `dropbear.service` with `dropbear` executable/identifier, the most likely match for a Dropbear systemd service.
+
+Signed-off-by: MichaIng <micha@dietpi.com>",dd9f359f5c6bf0f8d397ba920beb1648fcb7c1e2
+sebres,2024-12-26T13:24:15Z,"`filter.d/sshd.conf`: `ddos` and `aggressive` modes, regex extended for timeout before authentication (optional connection from part);
+closes gh-3907",89b5f3bb1ecd3789b3271b648eeb83c620668e6f
+Sergey G. Brester,2024-12-21T18:31:54Z,"Merge pull request #3636 from szepeviktor/typos
+
+Fix more typos",51358e158797b4efceb9c88ea48f7bfbbfb9b161
+Jesús Cea,2024-12-21T03:25:09Z,"Trivial typo in ""jail.conf.5""",d89ded39b0df1a9bce71815885f6137c469d23f3
+Sergey G. Brester,2024-12-21T17:43:32Z,"Merge pull request #3903 from pano9000/docs_status-flavor
+
+docs: explicitly list supported status flavors",b6aebc333c1604375bb2955990caac8013f2cf86
+Panagiotis Papadopoulos,2024-12-20T07:42:19Z,docs: explicitly list status flavors,d38f233e91d6ac90f87ee60d57c331ee39425eca
+Sergey G. Brester,2024-12-16T12:09:23Z,"Merge pull request #3897 from pano9000/master
+
+docs: Remove outdated link to sourcecodebrowser",a6ca6e2a26b579c5d65049070ac81c298719bba9
+Panagiotis Papadopoulos,2024-12-14T01:04:15Z,docs: Remove outdated link to sourcecodebrowser,a57a768cb8736d8ada36834cd1b561419be0e9a7
+sebres,2024-12-11T20:55:20Z,"fixes mistaken usage of ignoreregex from filter, if ignoreregex is supplied with command line;
+also avoid after-effect with ""IndexError: list index out of range"" from onIgnoreRegex (the lists of REs are different in filter and fail2banregex);
+closes gh-3895",4151eeccfe179e94e23add7ce503bd26ce864e2b
+sebres,2024-12-04T15:56:23Z,"`filter.d/freeswitch.conf`: bypass some new info in prefix before [WARNING] (changed default `_pref_line`);
+closes gh-3143",91c27d0600dfd9b7e6e7eba3726ca409377b2601
+sebres,2024-11-07T18:32:31Z,"GHA main.yml: update python versions ('3.13.0', '3.14.0-alpha.1')",12ff98027f82d4d6d02a9cc8fb0b23f1a817a34f
+sebres,2024-11-07T18:28:53Z,"action.d/*-ipset.conf: workaround sporadic failures by stop if destroying ipset too fast (sleep a bit in error case and repeat);
+closes gh-3624",eb4731d8b1c40957cd1c68f7fc76be45e6a03bf7
+sebres,2024-10-08T11:34:19Z,"manually added attempts inform the observer module (take the known ban-count of bad IPs into account);
+closes gh-3845",0bf1106d72094b95996fa9b75ec76235d64703d3
+Sergey G. Brester,2024-09-29T08:01:58Z,"Merge pull request #1351 from AntagonistHQ/csf
+
+add support for the CSF firewall",89970d2e3e298d18abd3698317483828550cbe43
+Sergey G. Brester,2024-09-07T11:15:45Z,"nftables.conf: fixed comment (since 7f1b578af43faa3d54bc72aaee0c2b49c9570e25, gh-488 actioncheck would be never invoked in regular case)",363c0d5fd074abfb394acdea91d547727881ac17
+Sergey G. Brester,2024-09-02T09:32:05Z,"Merge pull request #3826 from thomas-333/patch-1
+
+Update apprise.conf: typo",1ea8a6de58e6d982b5e42db5b1761281e91c51e1
+thomas-333,2024-09-02T09:17:10Z,"Update apprise.conf
+
+Correct typo. ""as"" should read ""has""",44bd87951e02ed0ad387ed1254a5bf1399927973
+Sergey G. Brester,2024-08-24T22:28:25Z,"Merge pull request #3823 from orlitzky/after-nftables
+
+files/fail2ban-openrc.init.in: start after nftables",3361fb0805630ff8eabd4531ee1e3bd97cee6ce6
+Michael Orlitzky,2024-08-24T15:59:59Z,"files/fail2ban-openrc.init.in: start after nftables
+
+The ""after iptables"" clause in the OpenRC service script's depend()
+function causes fail2ban to start after iptables, if iptables is
+scheduled to start. Here we add ""after nftables"" as well: nftables is
+the successor to iptables, and fail2ban supports it out-of-the-box.
+If nftables is scheduled to start, we want to wait until it's done
+before starting fail2ban.",9e31cfc1f10e8304dc0b5adf0a429d57fcb598a3
+Sergey G. Brester,2024-08-23T18:20:55Z,"main.yml: update python versions ('3.13.0-rc.1', '3.14.0-alpha.0')",be734991ebce3de01a7895c11c1c7e1f2bde9665
+Sergey G. Brester,2024-08-23T18:15:55Z,main.yml: update actions/setup-python to v5,fda37fac814e2324484128a2972d5f20a3e0574c
+sebres,2024-08-23T18:04:48Z,"Merge branch 'gh-2756': new jail option `skip_if_nologs` to ignore jail if no `logpath` matches found, fail2ban continue to start with warnings/errors, thus other jails become running",47e995cb57e7cd6d5091d31b62ac70470d9d6867
+sebres,2024-08-23T13:22:00Z,man/jail.conf.5: docu for skip_if_nologs,2950e41186e38e80303ad180df9b7fc090551197
+sebres,2024-08-23T10:16:08Z,"new jail option `skip_if_nologs` to ignore jail if no `logpath` matches found, fail2ban continue to start with warnings/errors, thus other jails become running;
+closes gh-2756",78af48862f49ffa283a4844d798e418db64a8b89
+sebres,2024-08-11T10:10:12Z,filter.d/sshd.conf: amend to #3747/#3812 (new ssh version would log with `_COMM=sshd-session`),54c0effceb998b73545073ac59c479d9d9bf19a4
+sebres,2024-08-11T09:55:39Z,"Revert ""`filterd./sshd.conf`: fixed journalmatch (sshd.service seems to be renamed to ssh.service)"" - it'd patched in debian branch.
+This reverts commit 6fce23e7baa484c7d1f9b0c9a11986f3916c41dd.",c769046a1f729880cc53efdff4b52ac96010752f
+Sergey G. Brester,2024-08-10T11:26:54Z,"Merge pull request #3816 from Skamasle/patch-1
+
+Fix roundcube login failregex for roundcube 1.4+",a43f7ad63f56ec0e368de863001320c7e9dbb28c
+sebres,2024-08-10T11:23:28Z,ChangeLog,2749109f10b1f86c4300d538a4f146fd83e218e9
+sebres,2024-08-10T11:20:18Z,"Fixes unmatched tag (caused unmatched brace); review: combined to single regex, simple case without injection attempts faster, `<HOST>` replaced with `<ADDR>` (faster and fewer vulnerable on complex cases, since doesn't match text as hostname) etc.",8e0a2366f067ee33d0840b57fcd2810b3281b378
+Maksim Usmanov | Maks,2024-08-09T21:22:43Z,roundcube 1.4+ logs,af119e0ae1c27fcb82fe33d782af9b431fad0116
+Maksim Usmanov | Maks,2024-08-09T20:53:45Z,"Roundcube 1.4 change log format
+
+From roundcube 1.4 log change format -> https://github.com/roundcube/roundcubemail/blob/e92d8e31a342653fb65d12cf5fb706cac4031841/program/lib/Roundcube/rcube_imap.php#L194",35afe20ea0ddf003c0b63f50bef132fc73c80356
+sebres,2024-08-07T20:43:42Z,"`action.d/firewallcmd-rich-*.conf`: fixed incorrect quoting, disabling port variable expansion by substitution of rich rule; closes gh-3815",d4663e89414405752a682c676da1b48f8de85ab7
+sebres,2024-07-30T17:25:33Z,"Merge pull request #2966 from Derecho-com/master
+
+Add support to Proxmox Web GUI",216f0abb5eeee4581f1dd025b8cf909ab06ff559
+sebres,2024-07-30T17:19:24Z,ChangeLog,4a87802c59752353906d7c0fb78ed16b753cd4ef
+sebres,2024-07-30T17:16:40Z,"review (anchoring RE, etc)",9a558589d7e67bfd553641bd9c074f85f97c50f4
+Jose,2021-03-10T14:45:31Z,Add jail to jail.conf as requested by test-suite 'More filters exists than are referenced in stock jail.conf set(['proxmox']),db8c943a7b784ab88742d2cec1b64ce5ddd523cc
+Jose,2021-03-10T14:39:03Z,match numbers,83f2d59eeeb9095b19545d2bfcf534eaaa7394d7
+Jose,2021-03-10T14:35:25Z,Remove greedy catch-all before HOST,07a7da8d8eaf13d61777dabb0b840ba384b8f372
+Jose,2021-03-10T14:22:52Z,add log file for tests,4fb04842a26a0dffcc9a4c024ee8263aa82e98f1
+Jose,2021-03-09T11:14:45Z,Add support to Proxmox Web GUI,ca45671db2ee4e397c672845cf8a68c25fbcf8c4
+Sergey G. Brester,2024-07-28T18:39:29Z,"Merge pull request #3805 from nabbi/postfix-3.9
+
+tests for Postfix 3.9 SASL reason unavailable",7fd097d73fb995daa39a834879b553a53d1f64ca
+sebres,2024-07-26T17:25:09Z,"consider CONNECT and other rejected commands as a valid `_pref`;
+closes gh-3800",93810fff75640ddfe4c248e670ed80b5d225bf10
+Nic Boet,2024-07-25T18:57:46Z,"tests for Postfix 3.9 SASL reason unavailable
+
+SASL auth failure message changed with Postfix 3.9
+Include addtional test log
+
+https://github.com/vdukhovni/postfix/commit/17dbfb9b8b9b483a23ea84dcd272c6d4010ad74b
+
+Signed-off-by: Nic Boet <nic@boet.cc>",a4f1b0ce9fb909f001680acf6ce6e5dd08365168
+Sergey G. Brester,2024-07-16T11:47:28Z,Update FUNDING.yml: added my liberapay,766d2b8d742cf207f3321b27bf74fce2760a8eb7
+sebres,2024-07-04T17:06:36Z,suppress SetuptoolsDeprecationWarning in test suite,8170e9fe75fd2c2c4c51a1d9972b683401cddccb
+Sergey G. Brester,2024-07-04T16:53:01Z,main.yml: bump version 3.13.0-beta.3,599ec5e01e529a61c5f9820f76531e9084cd1b04
+Sergey G. Brester,2024-07-03T17:43:04Z,"Merge pull request #3782 from fdellwing/patch-1
+
+Adjust sshd.conf filter for OpenSSH 9.8",7004d175b731b43a1ffb1f82ac8680390bce9c34
+Sergey G. Brester,2024-07-03T17:42:19Z,Update ChangeLog,216622adb2f2ff1c151ab905db23c5508e2416b3
+Sergey G. Brester,2024-07-03T17:35:28Z,filter.d/sshd.conf: ungroup (unneeded for _daemon),50ff131a0fd8f54fdeb14b48353f842ee8ae8c1a
+Sergey G. Brester,2024-07-03T17:33:39Z,zzz-sshd-obsolete-multiline.conf: adjusted to new sshd-session log format,8360776ce1b119d519a842069c73bec7f5e24fad
+Sergey G. Brester,2024-07-03T17:09:28Z,"sshd: add test coverage for new format, gh-3782",7b335f47ea112e2a36e59287582e613aef2fa0a3
+Fabian Dellwing,2024-07-02T05:54:15Z,Adjust sshd filter for OpenSSH 9.8 new daemon name,2fed408c05ac5206b490368d94599869bd6a056d
+sebres,2024-06-28T10:50:14Z,"`filter.d/apache-overflows.conf` - consider AH10244: invalid URI path;
+closes gh-3778",59c5e78ce90a49a6f5fb325d35199923c9c65f7c
+sebres,2024-06-21T11:24:46Z,"`filter.d/recidive.conf` - restore possibility to set jail name in the filter, _jailname is positive now (but by default it uses now negative lookahead to exclude recidive jail);
+closes gh-3769",a7f3a04b0e0c50a82db0b7a27cc783fd5faad0ec
+sebres,2024-06-14T12:31:21Z,"beautifier detect whether it can use unicode chars in stats table; asciified output of beautifier in test suite;
+closes gh-3750",ab9d41e5309b417a3c7a84fa8f03cf4f93831f1b
+Sergey G. Brester,2024-06-09T23:40:59Z,"`filterd./sshd.conf`: fixed journalmatch (sshd.service seems to be renamed to ssh.service)
+
+closes gh-3747",6fce23e7baa484c7d1f9b0c9a11986f3916c41dd
+sebres,2024-06-09T22:10:25Z,GHA: update python version in CI-flow (3.13 is beta now),8ae5e7e3e4bf4b6f848d7c298e32e7b3c83bd91c
+sebres,2024-06-09T21:41:56Z,Merge branch 'ipsettype-in-ipset-actions',cd95c3a1fc9e73c271e23c9f6430189da9bb3adb
+sebres,2024-06-09T21:38:58Z,"extend ipset actions with new parameter `ipsettype` for the type of set (gh-3760), affected actions:
+`action.d/firewallcmd-ipset.conf`, `action.d/iptables-ipset.conf`, `action.d/shorewall-ipset-proto6.conf`",25335268276184b5339bb066f19e178da07e3366
+sebres,2024-06-09T21:32:03Z,"`action.d/firewallcmd-ipset.conf`: rename `ipsettype` to `ipsetbackend` (`ipsettype` will be used now to the real set type);
+amend to #2620",17daf0ec7887a3c436093b56c8720645ef4ccf62
+sebres,2024-05-27T14:18:26Z,"improve fix with fallback to local async libraries - add path to compat folder (pyinotify module may have dependency to asyncore module, see https://github.com/fail2ban/fail2ban/issues/3487#issuecomment-2133529081);
+amend to 054e1d89ca3fa8b767ee21db1a3368f3d890baa8",304c3cd56693c9ba90ace8b11c656ac2912648ca
+sebres,2024-05-27T13:38:32Z,.codespellrc: silence codespell flow on assertIn,7d2fffbe19920388112742476e9195fff9a700cc
+sebres,2024-05-27T13:32:17Z,GHA: output current preferred encoding of fail2ban,8bbdb7b5a7f2462cc32bc26e6ad505140b2ad094
+Sergey G. Brester,2024-05-21T11:24:32Z,"Merge pull request #3749 from by/patch-1
+
+abuseipdb.conf: update link",246a617cd6a1083905e5440e19c49920b6ef6c05
+by,2024-05-20T13:34:24Z,"Update abuseipdb.conf
+
+Corrected link for HP helper (see https://shaunc.com/blog/article/reporting-to-abuseipdb.com-with-fail2ban~kDoa-Hml95wW)",21bf6360562cd522cc37568d403e486454d78e21
+Sergey G. Brester,2024-05-14T09:46:49Z,"README.md: typos
+
+closes gh-3746",65e9c411ef7a78b302e974724bfce782df4eb57e
+sebres,2024-05-07T11:26:11Z,GHA: 3.13.0-alpha.6,ecb97711236dd119a6fb9096267e0c51f946bcf5
+Sergey G. Brester,2024-05-07T11:18:08Z,"Update README.md
+
+distutils support removed",4da56cf4bca388b7aad1a8e151f54b86bb2b5eb4
+Sergey G. Brester,2024-05-07T11:14:57Z,"Merge pull request #3728 from branchvincent/distutils
+
+distutils removal",ac62658c10f492911f8a0037a0bcf97c8521cd78
+sebres,2024-05-07T11:06:50Z,setup.py: no distutils anymore,0185e1c7d5e6534ab212462dd2aeab6f89e2fb50
+sebres,2024-05-07T10:51:14Z,there is no systemd < 204 and pyinotify < 0.8.3 for supported python3 versions anymore,ed20a9a5b9039319dd8913dfecf640e6eafee28b
+sebres,2024-04-29T09:03:33Z,Merge remote-tracking branch 'remotes/gh-upstream/0.11',c04e12dd8de0eaa3851da76d476c5c0c69dfe2d6
+Sergey G. Brester,2024-04-28T19:12:49Z,"Merge pull request #2455 from Thermi/improved-action-blocklist-de
+
+Improved blocklist_de action to not resend bans that were already reported",1434e3089cb93649e02f598ab557eb31731936e6
+Branch Vincent,2024-04-27T17:24:01Z,replace distutils for python 3.12,a763fbbdfd6486e372965b4009eb3fe5db346718
+sebres,2024-04-25T22:25:19Z,"cherry-pick from debian: debian default banactions are nftables, systemd backend for sshd
+closes gh-3292",d0d07285234871bad3dc0c359d0ec03365b6dddc
+sebres,2024-04-26T00:06:09Z,version bump,c14327565d3a68642424c69b25aaff9472a80f1b
+sebres,2024-04-25T21:08:13Z,release 1.1.0 -- object-found--norad-59479-cospar-2024-069a--altitude-36267km,61799e15e1dd4389dea0cc7595da0a287835a177
+sebres,2023-12-30T21:22:18Z,preparing release,22ffe12abb8523a09825e1a6b08a813adf1d4a2f
+sebres,2024-04-24T17:14:43Z,"example.com seemed to switch its IPs, replace them everywhere (and use test IP-range instead where it is possible)",7b528a6da68822d25cd8a671fc4212a1539feee1
+sebres,2024-04-24T16:49:59Z,"implemented `fail2ban-client stats` (or alias `fail2ban-client statistic[s]`) for tabulated output of fail2ban stats
+amend to #2975",3ca36464725989d089d84b993689566a7b6e2615
+sebres,2024-04-24T14:29:49Z,"implemented `fail2ban-client status --all [flavor]`
+closes #2975",bdba42edd90eec3f409fd29d9c193a30bcbd5f23
+sebres,2024-04-02T16:04:52Z,"Merge branch 'gh-2655--f2b-regex-4-jail': implemented loading of jail settings in fail2ban-regex;
+amend to RFE gh-2655",921d9a5a405d4cedc0f266b51a4ac133b72b6552
+sebres,2024-04-02T16:02:07Z,amend to 781321d6092d415e079439389e6e6588b8feaaa7: better regex to detect jail name (it could contain dot etc),3b97182f6294465bdf5c069ebbf746f41f47317d
+Sergey G. Brester,2024-03-25T15:41:11Z,"Merge pull request #3697 from remontti/patch-1
+
+named-refused.conf: denied allows any reason in parenthesis as suffix",b59fd2e7b5c817e4709d05dedd9c3cf43d207756
+sebres,2024-03-25T15:32:50Z,changelog,44f32d6132d52ca1ed30116ddd05c18ee6a05f88
+sebres,2024-03-25T15:26:34Z,"loosening for denied suffix (would match no matter which reason in parenthesis);
+add coverage for denied with ""(allow-query-cache did not match)""",2c13cba73d6ec81627de0ac697458eb44ebc1215
+Rudimar Remontti,2024-03-19T22:53:40Z,Update named-refused.conf,fd7657f9a982dd1e7c913f0a9a210c2e6b2afcbd
+sebres,2024-03-25T15:34:12Z,ChangeLog: reorder (filters after actions),4550e3ad276283a52727668eb85ca00937df9076
+sebres,2024-03-25T14:52:43Z,"Merge branch 'gh-3060': adjusted `filter.d/exim.conf` and `filter.d/exim-spam.conf`:
+- messages are prefiltered by `prefregex` now
+- filter can bypass additional timestamp or pid that may be logged via systemd-journal or syslog-ng (gh-3060)
+closes #3060",a4ca2e83bd5dd899c570c762860dccfd67eaf1d0
+sebres,2024-03-25T14:47:43Z,"bypass additional pid in prefix (may be logged by syslog-ng, gh-3060); matches protocol error with authentication mechanism not supported",1ec9237e53a71fb99db605b475a5bf71160ca9b0
+sebres,2024-03-25T14:31:23Z,"`filter.d/exim.conf`:
+  - messages are prefiltered by `prefregex` now
+  - filter can bypass additional timestamp that may be logged via systemd-journal (gh-3060)",c80908837fe2fae5821a53bef82988586dbef2dd
+Sergey G. Brester,2024-03-22T21:52:11Z,"Merge pull request #3702 from bes-internal/exim
+
+exim: final `<HOST>` to `<ADDR>` conversion",e0f1a1e02ada9ebde45d5f8c8a24d589df467626
+Vladimir Varlamov,2024-03-22T19:01:31Z,pid part may contain full hostname,8da0a99cdeaae5711bd0094d682eab98dba3d986
+Vladimir Varlamov,2024-03-22T18:55:08Z,final `<HOST>` to `<ADDR>` conversion,806a27cb4f136aab66e6dd7149057d9bb2b9e18b
+Sergey G. Brester,2024-03-22T15:52:33Z,"Merge pull request #3701 from bes-internal/exim
+
+filter.d/exim.conf: rewrite host line regex for all varied exim's log_selector states",5ecc26d3ba8a18fe528df38e2e6cb5f7508277b7
+sebres,2024-03-22T15:43:34Z,"simplify fields-group a bit (everything up to 4 chars long but H), so it'll be faster (no multiple branches) as well as would theoretically accept future enhancements of logged fields.",e605415f6172928b4b2b7a4184df4b8c3e3dfa99
+sebres,2024-03-22T15:35:46Z,"let's use `<ADDR>` instead `<HOST>` - only IPs expected, since host-name bypassed before it (directly after H=)",c22a83933bed691cd8532b158e86fc4211fd62d2
+Vladimir Varlamov,2024-03-21T21:16:41Z,"filter.d/exim.conf: rewrite host line regex for all varied exim's log_selector states
+
+Depending on Exim's log_selector settings, log lines may contain additional information about the connection. And also the line itself with the address of the remote host can vary greatly. But fortunately, all states can be found in the Exim code itself and taken into account. Makes it easier to add new regexps.
+Closes #3263",df94ec4c5267d96b09ae9696c35aed3239e5a053
+Anton Samets,2024-03-19T19:30:45Z,"filter.d/postfix.conf: add Sender address rejected: Malformed DNS server reply (#3590)
+
+* add Sender address rejected: Malformed DNS server reply",0c125ec9c93d70f81a5fb6a18b84a380e1099333
+sebres,2024-03-18T13:22:39Z,amend to df9584505aea0e8570fb53dd5a8e43f8b3af994a (for gh-3487): setup must install fail2ban.compat,77b052fdea51fe20cc6d56f3a11d59ce32e753ed
+sebres,2024-03-15T21:40:26Z,"filter.d/apache-common.conf: accepts remote instead of client
+(closes gh-3622)",5a59b0bae2d1e2c1666dff132a83ebd84b2dc080
+Sergey G. Brester,2024-03-15T21:36:40Z,"filter.d/apache-common.conf: remote besides client, gh-3622",f63868b3e85400d16ebf9bdce686600b7cf2e616
+Sergey G. Brester,2024-03-15T21:23:45Z,"test for apache-auth with remote, gh-3622",9ca137b42b3b7f3936cc912fc12ef8ae332ecb55
+Sergey G. Brester,2024-03-13T01:34:03Z,"Merge pull request #3692 from pingou2712/postfixSystemd
+
+Change journalmatch postfix",529eb79ddb43638003e411198f80cebcf7cc6920
+Vincent Laffargue,2024-03-12T03:42:36Z,Maintain backward compatibility Postfix SYSTEMD_UNIT,d260ed31d2f39480929c2d8502f070eeb4480e2d
+Sergey G. Brester,2024-03-11T18:12:16Z,"Merge pull request #3693 from pingou2712/ModifRecidive
+
+Change Regex Recidive and journalmatch For Systemd Match",8be16f1c1cb23d0a9e193a0a9c77996a7d038cd7
+Sergey G. Brester,2024-03-11T16:50:09Z,recidive: test case for journal log-format,f12917c491181f7d4950fcb1e82db3b584d7816e
+Sergey G. Brester,2024-03-11T16:49:06Z,filter.d/recidive.conf: conditional RE depending on logtype (for file or journal),dd3c78ecaba07328d5a0ba29d7dcce4ee4ed2317
+Vincent Laffargue,2024-03-10T09:56:35Z,Change Regex Recidive and journalmatch For Systemd Match,0b63fc312d27589edad94b9226d188bde8f6945f
+Vincent Laffargue,2024-03-10T09:10:03Z,Change journalmatch postfix,93082ead79e87c0e935ad34735612afd928fb1f4
+Sergey G. Brester,2024-03-08T13:45:53Z,"Merge pull request #3690 from karolyi/master
+
+Add to postfix accepted logs",383adec83cc33d9dcb12e94594440e35f75ba3df
+Sergey G. Brester,2024-03-08T10:43:46Z,no space in any case,45d7f3cb978cf73d865c23bddd5a0dae3de42fa0
+László Károlyi,2024-03-07T16:38:29Z,Add to postfix syslog daemon format,ff701e94c3cba689bc5203521c148e8563b24c94
+sebres,2024-03-01T11:49:59Z,"set restored mark on ticket before ignore invocation (it can be checked in `ignorecommand`, considered by `ignorecache`, etc)",3047572701cbba0dca4008b00440e9bf03bab24d
+sebres,2024-02-13T15:58:20Z,"Merge branch 'gh-3486'
+filter.d/sshd.conf: ddos/aggressive mode extended to match new messages caused by port scanner, wrong payload on ssh port:
+  - message authentication code incorrect [preauth]
+  - connection corrupted [preauth]
+  - timeout before authentication",dce2c608c19e1907bdeefc81befdd52181930238
+sebres,2024-02-13T15:52:13Z,"filter.d/sshd.conf: ddos/aggressive mode extended to match new messages caused by port scanner, wrong payload on ssh port:
+  - message authentication code incorrect [preauth]
+  - connection corrupted [preauth]
+  - timeout before authentication
+closes gh-3486",4f679a56e0d564bafa7781938f8d28bb69fd96af
+sebres,2024-01-03T12:41:28Z,"Merge branch 'gh-2655--f2b-regex-4-jail': implemented loading of jail settings in fail2ban-regex;
+closes gh-2655",9bedc3c38385a2eb3c62677360c520a58819b9b1
+sebres,2024-01-03T12:37:45Z,"ChangeLog, gh-2655",302252b25c5e5f515b3552e31da33ca5fc8fb563
+sebres,2024-01-03T12:17:37Z,"fail2ban-regex: fixes forgotten basedir (-c ""$basedir"") of jailreader",cab6f93364c7853ddc6ebeeb2de972a80b07add4
+sebres,2023-12-31T16:03:38Z,test coverage (restore usage with filter and load setting from jail),b3178851fe35711ec375b4a4e4db1ef2eb5dea1d
+sebres,2023-12-31T15:34:22Z,"fail2ban-regex: loading parsing settings from jail now (by simple name it'd prefer jail to the filter now), fallback:
+  - fail2ban-regex ... sshd
+  + fail2ban-regex ... filter.d/sshd
+closes gh-2655",781321d6092d415e079439389e6e6588b8feaaa7
+sebres,2023-12-31T11:47:08Z,avoid DNS of local names in fast tests (small optimization),7de1057f943c7cf26beb1c0fcb8df6b2c4b2e7e3
+sebres,2023-12-31T11:45:24Z,remove remaining tweaks for obsolete python,dd4431cd63e7a4b2c8123dcedf75b5c3ff73eaa7
+Sergey G. Brester,2023-12-30T20:56:01Z,"Merge pull request #3268 from Logic-32/feature/smtp-ssl
+
+`action.d/smtp.py` - add support for TLS SMTP connections.",e1b7720d43fc44defb73997727d084acf9a9ee86
+sebres,2023-12-30T20:27:35Z,"combine smtpd and aiosmtpd tests; encapsulate smtp facilities to setUpClass/tearDownClass (behaves like a singleton, doesn't start smtp server per test); don't generate cert every time (too slow by RSA:2048, use short ECC:256 instead);
+drastically speedup all smtp-action tests",0c2edfacb0ff7d3a39876f0d844b30c559287afb
+Logic-32,2023-12-27T20:41:50Z,Adding STARTTLS test with the help of aiosmtp.  Make sure SMTP specifies host/port in addition to connect() due to bug with starttls.,b161e55ca7ecd64cf28dc5e3bdbb13611957eb78
+Sergey G. Brester,2022-08-11T16:27:03Z,"attempt to fix action for 2.x
+
+self.host cannot be supplied to SMTP because it can contain port (but `connect` takes place few lines below)",6fb3198a41fb8933c8ec2ceb56012e9ac25c16e9
+Logic-32,2022-05-08T02:59:58Z,Removing logging in favor of just throwing.  Removing user from message as it doesn't add any value.,6a1da5e16419cf829c4a26c5f8d6e0c6d7841518
+Logic-32,2022-04-27T18:45:23Z,Add support for TLS SMTP connections.,419e380870c5cc77146ba9a0ab76940e045447de
+sebres,2023-12-30T14:49:44Z,testIPToName: switch from google to one of the root-servers (8.8.4.4 seems not to have rDNS anymore),6fb89d170954737385f2a2ffe5a01f3d4d389fe0
+sebres,2023-12-30T14:10:37Z,IPv6 fix (second IP logged in form for IPv6); pam authentication failure (part of gh-3410),3190febb2723bca7cd38b6086751b26bdb7e0e68
+sebres,2023-12-22T13:08:39Z,"`fail2ban-regex`: don't error by output if stdout pipe gets closed (e. g. using together with `head`);
+amend to gh-2758 (see gh-3653)",c6244a8509d4e7a7bba65c453802e5ca24dfcebd
+sebres,2023-12-22T13:05:04Z,amend for python 3.x switch: BrokenPipeError is a build-in exception since 3.3,7523a777f07bf0ea360b94a6ecb5667fd58ae47d
+sebres,2023-12-14T23:58:45Z,"filter.d/postfix.conf: ""rejected"" extended to match ""Access denied"" too;
+closes gh-3474",093cd763ced5699356d76be75f9b9871ba227dd6
+sebres,2023-12-14T23:32:26Z,"filter.d/postfix.conf: avoid double counting ('lost connection after AUTH' together with message 'disconnect ...');
+closes gh-3505",ff4a2a12fc468957c58b239df896ea6b30bdec80
+sebres,2023-12-14T23:01:22Z,"fixes testRepairDb for sqlite >= 3.42;
+closes gh-3586",cabcc9b3f49e59e57c3909ec83de74bab9911f7f
+sebres,2023-12-12T14:41:40Z,satisfy CI spelling (let's use original asyncore lib as long as possible),f2d7f16d2fb2a05eccad9a999a379534c6580ad4
+sebres,2023-12-12T14:35:39Z,"Merge fix-gh-3487: bundling async modules removed in python 3.12 into f2b (fallback to local libraries if import would miss them);
+closes gh-3487",1024452fe1befeb5a0a014386a81ec183cd45bb5
+sebres,2023-12-12T14:30:41Z,pyasyncore and pyasynchat optional for python 3.12+ (bundled-in within fail2ban),86cacca9e4632ddd025eb088779dbfaf1f6ed1d4
+sebres,2023-12-12T14:23:10Z,"don't install async* modules, we need to cover bundled-in libraries and their successful import",1371c915127fca13686e32d12851ab086d8ecfb8
+sebres,2023-12-12T14:16:05Z,"bundling async modules removed in python 3.12 into f2b (fallback to local libraries if import would miss them);
+closes gh-3487",054e1d89ca3fa8b767ee21db1a3368f3d890baa8
+sebres,2023-12-12T13:40:46Z,"Merge test-3.13: python 3.13 support, see gh-3487",8d6bfd89bfc196673f608d45bd98548220494b6e
+sebres,2023-12-12T13:27:24Z,more compat issues (Logger.warn -> Logger.warning),7e88c9be8db703ca85c9b7b91eb432c808eb13bd
+sebres,2023-12-12T13:21:11Z,python3.13 support - unittest.makeSuite is removed in 3.13,337a519cb2ad12a23d51cb74c37de5961bc044e5
+Sergey G. Brester,2023-12-12T13:13:39Z,main.yml: test python 3.13,e3b36756c07502cf7ff628bb2ecfecdde5760412
+Sergey G. Brester,2023-12-12T12:45:11Z,main.yml: restore test systemd/journal for python >= 3.10,36c890f15bc8ad2eb07adbaffa1ec0d39b818310
+sebres,2023-12-12T12:40:11Z,"Merge python-3.12--asyncore: python 3.12 support, see gh-3487",4e326cb5cbd43ffff3e37533861b754cfd9ea7db
+sebres,2023-12-12T12:37:56Z,"amend to 70aef2c3c68d690232fe6c96ba2b6d84ca8af019: py3.12: silence warnings ""invalid escape sequence""",340d45ca88363a919d0b8a304346d4e2feaf5ad0
+sebres,2023-12-12T12:31:04Z,revert heavydebug logging for 3.12 in GHA,26597f625d5a3e98e5c8f453990d688747b21620
+sebres,2023-12-11T20:58:23Z,py3.12: install setuptools (packaged now),f1efea6a4fc51a4989841545470d64d664bccf08
+sebres,2023-12-11T20:50:56Z,verbose output for 3.12,f966d88ce5689766bf6098458512d40561bbf1ec
+sebres,2023-12-11T20:45:34Z,py3.12: ignore smtpd based tests (if no smtpd module),ef208e91490178daa084256bd38a95a155ac2aa3
+sebres,2023-12-11T20:26:55Z,"py3.12: silence warnings ""invalid escape sequence""",70aef2c3c68d690232fe6c96ba2b6d84ca8af019
+sebres,2023-12-11T18:51:49Z,try to use pip-modules asyncore/asynchat,572582137c417df65e2abdd3493386f8aef60f0b
+Sergey G. Brester,2023-12-10T15:24:02Z,"main.yml: bump pypy to latest stock version (3.10, because 3.9 seems to have sporadic timing issues anyway)",7076af637f8931c21e2fe6b1ca2f8e7563bc0727
+Sergey G. Brester,2023-12-10T15:11:05Z,"Merge pull request #3503 from repcsi/pf_allproto
+
+BSD Pf allproto actiontype to block all communication from source on IP level",5277e9101321b83014c81468618669c1b1e89f82
+Sergey G. Brester,2023-12-10T15:09:32Z,"servertestcase.py: adjusted, protocol is variable now",c03afd3ad4fb1fe1825f647b7f5db689cffa853f
+sebres,2023-12-10T14:41:53Z,Merge branch 'fix-gh-3646': nginx error-log filters extended with support of journal format; closes gh-3646,e03df4805f21d3f0e1cb4dccd7a01dbd57f59967
+sebres,2023-12-10T14:41:03Z,"update main CI flow to new version of GHA (silence deprecated warnings, etc)",7c8366970045a7cde0ae73a37f02d1ff86fb46d7
+Sergey G. Brester,2023-12-10T14:36:44Z,GHA: pypy seems need exact version now,b71ed9e472805ae2f6f6750d8eba5f58e13ac1ca
+Sergey G. Brester,2023-12-10T14:30:38Z,CI/main.yml: try to silence warning about deprecated node usage (switch to newer actions version),95542791297515035015f6e304c7612636ef6578
+sebres,2023-12-10T14:18:27Z,"more filters for nginx error-log supporting journal format now, added generalized include and __prefix_line",0abba5dc6e95305336c634e7e35a7104865f3e52
+sebres,2023-12-10T13:39:21Z,filter.d/nginx-http-auth.conf: added optional prefix to support systemd-journal format and additional timestamp (optionally) in prefix,b245225b13ba8d8ba9973d9783af4b58c5f514e6
+repcsi,2023-12-10T10:20:39Z,added pf[protocol=all] options as recommended by sebres,199759f0ba0318c182a127efda1ed2a52883d96b
+Viktor Szépe,2023-11-26T17:16:42Z,Exclude .typos.toml in codespellrc,70e964c062867c8da4dcb9eedadfdede0ce9a7fa
+sebres,2023-11-22T19:16:53Z,fixes gh-3635: avoid sporadic error in pyinotify backend if pending file deleted in other thread; restore correct logging in tests,44fa2959e7c8ee010138250b3dafcfebc57dbce8
+sebres,2023-11-22T19:05:02Z,"fixes multi-threaded issue on `__pending` dict (caused due to missing lock on `__pending` dict);
+an entry can be deleted by `_delPending` with 1st thread, while 2nd thread in filter doing `_checkPending` where it still got this key in iterator, but later fails in the cycle because `__pending[path]` may be deleted by 1st thread in-between;
+closes #3635",5d9817728da9a7355b02b5966dffd51a0441462e
+sebres,2023-11-22T19:01:31Z,added missing inherited `tearDown` invocation,4d603f97261f879b56f55460cadd84a06844ca93
+sebres,2023-11-22T19:00:50Z,"remove double call of inherited setup in test cases;
+previously caused that after that no restore of log-handler takes place in `tearDown` later, so after that tests it remains by `LogCaptureTestCase._MemHandler`, so every future logged message disappear in nirvana;
+partially fixes #3635",cdb66072610aee2b621e7c5f79280e0c93f1e0df
+Viktor Szépe,2023-11-22T17:14:57Z,Remove false positive in logs,6bfc23b868dbbc67f9d2049349a42a568e0e4d84
+Viktor Szépe,2023-11-22T16:32:38Z,Add Typos configuration,44bd1f09fa6d735939057e8353fcd9109a5e3e12
+Viktor Szépe,2023-11-22T16:32:05Z,Fix more typos,1427625528b2d381720e701d5059e0798c2f76ee
+Yaroslav Halchenko,2023-11-22T15:53:48Z,"Merge pull request #3630 from yarikoptic/enh-codespell
+
+Add codespell: workflow, config and fix typos it finds",22ce0c0536c06445e0060cfc7c2bddcf6df162af
+Sergey G. Brester,2023-11-22T11:57:55Z,"Merge pull request #3633 from brunobell/patch-1
+
+Update Arch Linux package URL in RELEASE",9fc754ceeac900f2480694ccf941d20791c3d039
+Dash Lu,2023-11-21T15:05:54Z,Update Arch Linux package URL in RELEASE,0e27811818911317a45c098611af8ffa5cdfb956
+Yaroslav Halchenko,2023-11-18T15:04:04Z,"[DATALAD RUNCMD] run codespell throughout fixing typo automagically
+
+=== Do not change lines below ===
+{
+ ""chain"": [],
+ ""cmd"": ""codespell -w"",
+ ""exit"": 0,
+ ""extra_inputs"": [],
+ ""inputs"": [],
+ ""outputs"": [],
+ ""pwd"": "".""
+}
+^^^ Do not change lines above ^^^",8ef0d3c7a91e8771e5d075ff62e94050a6f12d67
+Yaroslav Halchenko,2023-11-18T14:59:56Z,Add pragma to ignore a codespell-detected typoin postfix.conf,81b2eb32d65730b29bd83bda1c52c9ab1197b287
+Yaroslav Halchenko,2023-11-18T14:56:18Z,Add skipping of  codespell-ignore  annotated lines,5e9060a6132cfb3ecacb6bfc8b5325ea7efeccfe
+Yaroslav Halchenko,2023-11-16T16:13:11Z,"Filter substition -> substitution
+
+I think it is just a filter for testing so should be safe to rename",b3bcd0a0f2230ddf50891735609920ea4b1333d6
+Yaroslav Halchenko,2023-11-16T16:11:16Z,Further adjust regex since apparently \b would not match at the beginning of e.g. [Uu]ser,e2ede1a43e7bda87a7ee8e169e0a617c99cc4e50
+Yaroslav Halchenko,2023-11-16T16:04:07Z,"Ignore URLs and few other specific things, group better in regex",dcb0177d96224bf8e86b1d147e9f5893528503cb
+Yaroslav Halchenko,2023-11-16T15:59:16Z,"[DATALAD RUNCMD] Do interactive fixing of some ambigous typos
+
+=== Do not change lines below ===
+{
+ ""chain"": [],
+ ""cmd"": ""codespell -w -i 3 -C 2 ./files/fail2ban-openrc.conf ./fail2ban/tests/fail2banclienttestcase.py"",
+ ""exit"": 0,
+ ""extra_inputs"": [],
+ ""inputs"": [],
+ ""outputs"": [],
+ ""pwd"": "".""
+}
+^^^ Do not change lines above ^^^",e96ecf78c17ec3ef7b859619ae09a5d3f961c366
+Yaroslav Halchenko,2023-11-16T15:53:31Z,Some ignores for codespell,3b3fcde2e6bd0a092a259a5ed401b6c72ff46826
+Yaroslav Halchenko,2023-11-16T15:55:20Z,Remove .project for Eclipse added originally by Cyril but IMHO never used since never tuned,698cba57086d212f3feccabc743ae6006c63a3b3
+Yaroslav Halchenko,2023-11-16T15:42:20Z,Add rudimentary codespell config,4b4c728558f7e366ded6e35280596bd2032796ce
+Yaroslav Halchenko,2023-11-16T15:42:20Z,Add github action to codespell master on push and PRs,e20bd9402b788baffd2930b67cf97411d28af3de
+Sergey G. Brester,2023-10-18T14:06:56Z,"gh-3604: filter.d/slapd.conf - switched to single-line processing
+
+closes gh-3604",eed319e896f603471cc4027b353b8535faac4208
+Sergey G. Brester,2023-10-16T10:05:42Z,"Merge pull request #3603 from alexdrupal/patch-1
+
+mysqld-auth: no suffix in message (mariadb 10.3 log format)",132c719386730c132f8a77820eab0b3dc58e967b
+Sergey G. Brester,2023-10-16T09:41:05Z,amend,183f805ae379c8340ba933c302b36e4a35ca5d36
+Sergey G. Brester,2023-10-16T09:35:53Z,"mysqld-auth.conf: better RE, optional suffix, non-capturing groups",7931b6732524450853dbaf0eb4a02904df8723f7
+Aliaksandr Yurchyk,2023-10-15T22:45:43Z,Update mysqld-auth test file,162f0c4b6c9dd4cd7a585c871943495dcbded626
+Aliaksandr Yurchyk,2023-10-15T22:35:15Z,Fix issue with Mariadb 10.3 failed message,c55e9949dc96bf862c1e29540c24cbdf26050882
+Sergey G. Brester,2023-09-25T10:43:56Z,"Merge pull request #3579 from stweil/travis
+
+Remove Travis CI (no longer working)",8eac5f597aaf0c993f4ba006beeeafa28b18bafe
+Stefan Weil,2023-09-24T18:12:07Z,"Remove Travis CI (no longer working)
+
+Signed-off-by: Stefan Weil <sw@weilnetz.de>",cd2ba0a3baa283fcfdb4bf6995e5027b41f21a22
+Sergey G. Brester,2023-09-02T16:56:04Z,"Merge pull request #3469 from vitkabele/routeros-auth
+
+New filter: routeros-auth.conf",f8f8c046a277fbf17fcc0a3075234adb07274dcf
+sebres,2023-08-23T14:27:54Z,fixes DNS resolve related tests on systems without IPv6 support (considering that --no-network simulate resolving example.com via cache),35af8b6d5dc7aa224e636cbfd5a8cacac411a8ce
+sebres,2023-08-23T14:26:00Z,fixes IPAddr.searchIP for IPv6 (IPv4 group scanning plain IPv6 is None),f8622c6f922b5da904e9c3cf7d62b085420dca9c
+Sergey G. Brester,2023-08-23T10:41:19Z,"Merge pull request #3564 from nodiscc/ipset-maxelem-argument
+
+action.d/*ipset*: make maxelem ipset option configurable through banaction arguments",db3b410a604f40c6e2bc0921d3944665fae3db39
+Sergey G. Brester,2023-08-23T10:38:12Z,ChangeLog: gh-3564,f7ee023661d4f3a34acd98c906577d33a58cc23c
+nodiscc,2023-08-23T10:08:03Z,"action.d/*ipset*: make maxelem ipset option configurable through banaction arguments
+- previously there was no way to override this value and ipsets would stop being updated when full (Hash is full, cannot add more elements)
+- preserve ipset's default value of 65536
+- update tests
+- Closes #3549",77f80e8c3f02d7a9e33c5597d292b2692f5c431f
+sebres,2023-08-22T12:06:04Z,"`splitwords` (used by ignoreip etc) considers now any kind of space as valid separator (also tabs) besides comma;
+closes gh-3562",bbca81f34cb8104a71f6508dba4c7e2d776ac7fe
+Sergey G. Brester,2023-08-15T10:18:08Z,"Merge pull request #3557 from neofright/neofright-patch-1
+
+Update FILTERS",bcaf1e714e7a9006677f841af0f3802a3b5419ca
+neofright,2023-08-14T20:23:26Z,Update FILTERS,6afaf35263b1398eb83122390494039de6375635
+Sergey G. Brester,2023-07-13T22:00:22Z,"Merge pull request #3539 from Strykar/patch-1
+
+Make ignorecommand help clearer",3e6a60f9407596586fe39fa54fd63818c0972b7b
+Sergey G. Brester,2023-07-13T21:59:28Z,small amend restore groff format (\f escape sequence),76f6bc81bc81150688918606cb3a3eb41c1d1a49
+Avinash H. Duduskar,2023-07-13T19:21:43Z,Make ignorecommand help clearer,c38f6654f7451d077606944803c3eb4016becdf9
+Sergey G. Brester,2023-06-22T11:38:53Z,"Merge pull request #3532 from lade-odoo/master-restore_bans_with_full_ticket_info-lade
+
+Restore bans from the database with full ticket information",48c91dfb6bd8478968c226d0c6ca965bdce2768d
+Sergey G. Brester,2023-06-22T11:36:18Z,small amend: lets use lower level API for restored tickets too,7bfa13320815b20a7511f15a35b4a43e68fde134
+Laurent Desausoi,2023-06-22T07:50:43Z,"Restore bans from the database with full ticket information
+
+In the case where we use the `ignoreCommand` with information from the
+ticket, we want these informations to also be included when restoring
+the bans from the database (the ticket may no longer be required to be
+banned).",3546071aa5ae2f5c97f351d49a82f27b051a3541
+sebres,2023-06-16T15:01:12Z,"merge branch gh-2690--mig2to3 : fail2ban is python 3.x based now;
+closes gh-2690",226a59445a8046b7f86c3bc072be1d78555ccdb0
+sebres,2023-06-16T14:59:22Z,version bump (master / 1.1 is python 3.x based now),9c5f6eea76559036442e1a8ce181feb8f3007ee2
+sebres,2023-06-16T14:24:32Z,remove support of python 2.x,99ff701678262c96613033e79016aeda85b38b81
+sebres,2023-06-16T13:23:41Z,2to3,03d7c92ae860dd29987e2090f4d6a24cc55c5b10
+sebres,2023-06-13T16:58:04Z,"Merge branch 'fix-gh-3485', `filter.d/sshd.conf`:
+  - avoid double counting for ""maximum authentication attempts exceeded"" (gh-3502)
+  - message ""Disconnecting ... Too many authentication failures"" is not a failure anymore",e2c4982417940fb89066523e5ec41275b3c60962
+sebres,2023-06-13T16:57:05Z,ChangeLog (gh-3485),101d6923e3ebc9e94a41aa72ea0c7ddeb8c5f74d
+sebres,2023-06-13T16:49:26Z,"avoid double counting for ""maximum authentication attempts exceeded"" (""Disconnecting ..."" is no failure anymore, now it's helper only);
+closes gh-3485",eebef0089c2327372e9ff38f618e334659a4d9b4
+Ulrich Goettlich,2023-06-13T07:00:38Z,Fixed startup on debian bookworm (using systemd as sshd_backend),7d6b1a4c3b3a3f8e517ecf6c901d44fe9ab16c61
+Sergey G. Brester,2023-06-10T12:15:52Z,"jail.conf: comment only (time abbr format), no function changes
+
+closes gh-3522",66e195b0f3d4002742ec44beabf81b312f1d41d2
+Sergey G. Brester,2023-06-01T14:58:58Z,"Merge pull request #3517 from seaniedan/patch-1
+
+Update README.md: added reference to wiki/How-to-install-fail2ban-packages",8e97474586057ad1ab1a7391df5fda2b884a5926
+Sean Danischevsky,2023-06-01T08:47:53Z,"Update README.md
+
+added link to wiki page install instructions",5cd4c5a29f2b450836f8288776c6f3eed8e1258d
+Sean Danischevsky,2023-05-31T22:13:48Z,"Update README.md
+
+add install instructions for popular linux distributions",217f404b22a7fc4f013f66b0bfaa10373503bad0
+Sergey G. Brester,2023-05-27T11:15:00Z,"Merge pull request #3514 from ulm/gentoo-url
+
+Update URLs for Gentoo",fb8a93b40fbe3deacc47a7b0319226bd1b42bcea
+Ulrich Müller,2023-05-21T08:47:52Z,"Update URLs for Gentoo
+
+Gentoo moved from CVS to Git in 2015.
+
+Drop the Gentoo URL from fail2ban-logrotate, because the distro
+specific config file has been dropped in 2013.",50cbc7e8dd030a5be97a0c488ba65c4f8a0fa46d
+Sergey G. Brester,2023-05-03T10:00:24Z,"failregex.py: resolve deprecation warning for sre_constants
+
+closes gh-3508",5d9603c104fd50c6320d69dec394a28a452606f5
+Sergey G. Brester,2023-05-03T09:55:00Z,"GHA: update python-versions, 3.11 is released",baf8330214f25efaec26a3e54bd1e8dcd25987d6
+sebres,2023-04-26T15:10:39Z,"avoid confusion of path as failure ID with IP/CIDR notation, improve IP/CIDR parsing;
+wrong CIDR notation or invalid plen always causes a fallback to raw string now;
+fixes recognition of `::` and `::/32`",ca4af85cd7743f8989fab7b1890d5cb73c61bde0
+Sergey G. Brester,2023-04-24T21:10:47Z,README.md: code status - switch from travis-ci to GHA,de0ed85fb88e8019efc3b754c0e75723c3f2878e
+Sergey G. Brester,2023-04-24T20:59:00Z,"Merge pull request #3502 from fail2ban/gh-3497
+
+filter.d/exim.conf: fixes ""dropped: too many ..."" regex (also matches unrecognized commands)",871101c3c1b26967c72a5805743873965d4ab0c3
+Sergey G. Brester,2023-04-24T15:11:04Z,Update ChangeLog,3c8d5fd4ef8886aa741873544832582392fabf20
+Sergey G. Brester,2023-04-24T13:40:53Z,"filter.d/exim.conf: fixes ""dropped: too many ..."" regex and also matches unrecognized commands new vector",809b90410674b2be93c2159505b09e1f233b030f
+Sergey G. Brester,2023-04-24T13:36:21Z,new test messages for exim (gh-3497),7544e969d5f708afef9be0b4c657fdb70cacbbc9
+Sergey G. Brester,2023-04-13T17:10:30Z,"Merge pull request #2860 from a16bitsysop/mikrotik
+
+Add action for mikrotik routerOS",2b98f461bb93c6a1a1cec1481fa94b7a84342977
+Sergey G. Brester,2023-04-13T17:09:00Z,Merge branch 'master' into mikrotik,e73748c4422196d7e40b9e3a1d5c6cf2e81d49c1
+Sergey G. Brester,2023-04-04T11:30:12Z,fail2banregextestcase: compatibility fix for testWrongRE,27294c4b9ee5d5568a1d5f83af744ea39d5a1acb
+sebres,2023-04-04T10:46:35Z,filtertestcase.py: byte related copy of lines in tests (locale independent); closes gh-2936,56485c8548785de5083f53beb33b42228d756fc9
+Sergey G. Brester,2023-03-23T11:33:32Z,"Merge pull request #2226 from mbologna/nginx-forbidden
+
+Feat: ban nginx forbidden accesses",a9b30eb86ea4367e7464c90f517b1e1da9c88020
+Sergey G. Brester,2023-03-23T11:16:13Z,anchored datepattern and added journalmatch (if monitoring systemd journal),9cbf59c82718a82887f7326d8f58bc0a185dc292
+Sergey G. Brester,2023-03-23T11:12:55Z,"update changeLog, nginx-forbidden, gh-2226",212a4c236aaeeac79a8f24cf8758d4e7aa4375e5
+Sergey G. Brester,2023-03-23T11:01:50Z,Merge branch 'master' into nginx-forbidden,2c0360d1788d6569c6274ac690799d2a92c459df
+sebres,2023-03-15T14:12:25Z,"Merge fix #3479:
+action.d/cloudflare-token.conf: url-encode args by unban
+closes 'gh-3479'",d1d1730de01de45820db062d811d9b91f261ea83
+Sergey G. Brester,2023-03-15T14:08:45Z,changelog entry (gh-3479),3d4bed50c2db1500365e80758c7a392b1f0ffd48
+Sergey G. Brester,2023-03-15T14:03:48Z,"action.d/cloudflare-token.conf: fixes #3479, url-encode args by unban",c7f8b75e7e013ac893daf78eacfdba98f2c9b689
+Duncan Bellamy,2023-03-08T12:16:35Z,changed missed names,7dc32971f8fa9fb4b4260e4a641aaedde68756d2
+Duncan Bellamy,2023-03-08T09:29:03Z,apply suggestions,9b1417a16912562f15b5e1e252f16d6b1360fa41
+Duncan Bellamy,2023-03-08T09:20:51Z,move new comment in changelog,b892133d516d1389a647a287a1a3b58e2eece65f
+Sergey G. Brester,2020-12-29T14:30:32Z,add jail boundary to flush command for more precise targeting of jail (if some name may be equal to prefix of other name),d46ec3a5550daabcf040cac65ff71b5721d51333
+Duncan Bellamy,2020-12-29T13:17:41Z,change startcomment and comment so correct rules are flushed,5781675a7d8a8b9c48074d68ab9acd5964fc2368
+Duncan Bellamy,2020-12-06T10:53:21Z,change unban back to find comment so correct entry always deleted,ac2076ef4fac366fd62a10ec37964d51f23c803b
+Duncan Bellamy,2020-11-25T18:53:43Z,"Add flushaction
+Change unban to find by ip address not comment",0e3e9b1d7f67443c7dc046997718cc6924c83ef4
+Duncan Bellamy,2020-10-25T13:46:26Z,Add action for mikrotik routerOS,9997807fb329b6c850e9c5ecb5564a234050763d
+Vít Kabele,2023-02-28T06:34:16Z,"New filter: routeros-auth.conf (Closes #3469)
+
+Add filter to detect failed login attempts in the log produced by
+MikroTik RouterOS.
+
+- Add the filter to jail.conf
+- Add testcase for the filter
+
+Signed-off-by: Vít Kabele <vit@kabele.me>",a2c77429b9cd29e653a792463c6cf4fda6a0fbfd
+Sergey G. Brester,2023-02-28T10:39:00Z,CI-workflow: remove 3.5 (seems to have a bug in GHA now),234660e94d0b887aef8ae11d7826420de30a9bef
+Sergey G. Brester,2023-02-28T10:36:34Z,readme: amend,17f060526e7d27c30c3d3caae73b3399c01d5840
+Sergey G. Brester,2023-02-28T10:32:28Z,readme: update version,92fae68071a6933428bebd5f30f7927cbf82a5fa
+Sergey G. Brester,2023-02-20T07:42:53Z,"Merge pull request #3460 from Trotyl84/patch-1
+
+.gitignore: ignore `.venv/`",06e3dea0625ca4a826b64552f6a1ac7033ce63e3
+Łukasz Turon,2023-02-18T22:49:28Z,"Update .gitignore
+
+Please add this entry for virtual python interpreter. This directory name is needed in the PyCharm environment.",5dcbc0dd551f711ade5b24ba5ae706d965c9fb0e
+sebres,2023-01-17T11:53:39Z,"gh-3447: fix careless mistake arisen in b12a3acb06fed4f240e1cea20f4b07f913edf221 by attempt to implement new reload capacity (rewritten latter): causing error ""'noduplicates' is not defined"" by double jail configuration",f93a538693f25c5e735cf88a0f2fc942b943d18b
+sebres,2023-01-11T17:41:15Z,"Merge branch 'fix-gh-3438':
+* circumvent SEGFAULT in a python's socket module by getaddrinfo with disabled IPv6 (gh-3438)
+* improve auto-detection of IPv6 support (`allowipv6 = auto` by default)
+* improve `ignoreself` by considering all local addresses from network interfaces additionally to IPs from hostnames (gh-3132)",a3a3fffa54d54398f87bd2f9692c99bbe0427b2b
+sebres,2023-01-11T17:30:37Z,"changelog entries (gh-3438, gh-3132)",ed135b6a932bb4ab2928cc7617729ebf12a532f8
+sebres,2023-01-11T17:27:44Z,"don't add subnets to local addresses of `ignoreself` from network interfaces, use only IPs instead (subnets may be too heavy and not wanted, todo: make it configurable later)",582436aadf310ff2db4d0dc76668c5fa7e5a3c03
+sebres,2023-01-10T11:20:48Z,"amend with few improvements, IPv6IsAllowed prefers IPs from network interfaces (if available for platform) and uses DNS (socket.getaddrinfo) as a fallback only",cb8674e68a4f2752132443d3be36462078339673
+sebres,2023-01-09T20:52:12Z,"try to obtain local addresses from network interfaces before DNS to IP lookup (closes gh-3132);
+DNSUtils.getSelfIP returns IPAddrSet now (because own IPs may be the subnets now, so the check `ignoreself` must check whether any of subnets contains the IP)",09c23fd5b8593cecc1744db3d6e0dba7de67480c
+sebres,2023-01-09T15:21:36Z,improve auto detection of IPv6 - try to check sysctl net.ipv6.conf.all.disable_ipv6 (prefer value read from `/proc/sys/net/ipv6/conf/all/disable_ipv6`),d8a9812adc0c5b4accc12cd7d1d16efba02af1aa
+sebres,2023-01-06T13:49:22Z,better auto-detection for IPv6 support (`allowipv6 = auto` by default); circumvent SF in some python's socket module by getaddrinfo with disabled IPv6 (closes gh-3438),58834b6734dff4d07e11de304d5aa7be1c14936b
+Sergey G. Brester,2022-11-28T12:21:15Z,"no warning if no config value but default (debug message now)
+
+closes #3420",432e7e1e93936f09e349e80d94254e5f43d0cc8a
+Sergey G. Brester,2022-11-18T11:43:44Z,"Merge pull request #2112 from al42and/dante
+
+Create filter for Dante SOCKS server",bd6e7aeff029db1b52d169efb5f79ce1619ee8db
+Sergey G. Brester,2022-11-18T11:32:15Z,non capturing group,efbbcb41ea51db6722a3ed78767579c98dc2cd0a
+Sergey G. Brester,2022-11-18T11:31:11Z,"review, simplify regex and capture user name",996553f33015547fd2872564bc212ed974b87620
+Andrey Alekseenko,2018-08-13T17:22:37Z,"Dante SOCKS server: handle ""1 byte/second"" case
+
+Thanks to @Loriowar and @sebres for pointing it out",df91b047d2104e0dd26636d2cea33b480538c919
+Andrey Alekseenko,2018-04-14T14:01:36Z,Create filter for Dante SOCKS server,05c162ef102026450244b41a6806e1137f340aba
+Sergey G. Brester,2022-11-15T13:29:59Z,"amend to #3405, eliminate catch-all",ae5fe2e0032b8055a6a3c707f4cabfdd283f4245
+sebres,2022-11-15T13:23:28Z,Merge branch 'gh-3405',36af3f2502cf0608fd569bb82cf24aa30324a6ec
+sebres,2022-11-14T18:00:08Z,"fix cut out of match for pattern with `{EPOCH}` (similar to other datepatterns group capturing whole regex only added if no groups specified at all);
+allows to specify more precise anchored patterns, for example `datepattern = ^type=\S+ msg=audit\(({EPOCH})` for selinux-filters",a58fcb87867f1ec83b98da224872041244f69843
+sebres,2022-11-14T17:56:01Z,small amend (non capturing group),cbb097a2b35260c516ede8620efa4e8317d9ce1c
+sebres,2022-11-14T17:51:06Z,"filter.d/selinux-ssh.conf, filter.d/selinux-common.conf: fixes #3405 (new format with GS and additional parameters, e. g. grantors)",82506f0586d5e3365c74dbb3d51d2ab31bede2a0
+sebres,2022-11-14T17:13:01Z,version bump,eba33d620554ede6d223188ed38677f36c89a2a9
+sebres,2022-11-09T15:46:15Z,update 1.0.2 -- finally-war-game-test-tape-not-a-nuclear-alarm,e1d3006b0330e9777705a7baafe3989d442ed120
+sebres,2022-11-08T18:26:23Z,changelog: backend `systemd`: code review and several fixes,fd3805b40a24bf1f40045a59c8c0282c1588be05
+sebres,2022-11-08T18:03:01Z,Merge branch '0.11',cd17906afee954554a4af6d070945e7a34726be8
+sebres,2022-11-03T10:41:21Z,"`filter.d/named-refused.conf` extended (closes gh-3388):
+  - support BIND named log categories
+  - allow `info:` as possible error prefix too (""query (cache) denied"" may occur as info)",d8e2b03a246ee34ebf0171ca3b7392c9f1e33560
+sebres,2022-11-02T20:06:46Z,Merge branch '0.10' into 0.11,6d19d2e80013efddbb549c33e305f1cd45736d52
+sebres,2022-11-02T20:05:18Z,"filtersystemd: code review, wait only if it is necessary - in operational mode and if no more entries retrieved (end of journal);
+attempt to fix gh-3396 - ensure we give enough time after journal.wait returns with INVALIDATE (due to rotation, vacuuming or journal files added/removed etc) and move cursor back and forth to avoid entering dead space",04c252c34b1a26f3da58fecfa02e5862d46df07d
+sebres,2022-10-04T12:03:07Z,"fixes gh-3370: resolve extremely long search by repeated apply of non-greedy RE `(?:: (?:[^\(]+|\w+\([^\)]*\))+)?` with following branches (it may be extremely slow up to infinite search depending on message); added new regression tests
+amend to gh-3210: fixes regression and matches new format in aggressive mode too",ca2b94c5229bd474f612b57b67d796252a4aab7a
+sebres,2022-09-28T13:37:52Z,test-suite: avoid mistaken match that confuses output with working on line message by deep debugging of test (e. g. with `-l 4`),fc7dbcc6a78b54b76faf6ecfacee096b0686b790
+sebres,2022-09-27T20:57:50Z,version bump,f8fcaf943b0bb1c8d3d98d40aac37442b50621a5
+sebres,2022-09-27T16:27:51Z,release 1.0.1 -- energy-equals-mass-times-the-speed-of-light-squared,677da5156269a3b4d7076acaf2dc2608aa7ec3b8
+sebres,2022-09-23T19:52:14Z,make up leeway of ChangeLog (prepare release of 1.0),bd94b7a47d1221a30d36fc427949f49968e566d9
+sebres,2022-09-16T17:20:44Z,close fork,2df58c5281facd73e73778a734a90f7d4fe95468
+sebres,2022-09-16T17:17:55Z,Merge branch '0.11',7bd4f411714889d9b65d02f9f38e922e745482fe
+sebres,2022-09-16T17:11:53Z,"Merge branch '0.10' into 0.11
+(conflicts resolved)",94dac78afebc2a4a676727527d99e70d970b061a
+sebres,2022-09-16T16:32:19Z,explicitly close cursor if not needed anymore (GC can grab it late),485c50228a4dce38b1766173d3504b174475fd18
+sebres,2022-09-16T15:01:22Z,"fixes gh-3352: failed update of database didn't signal with an error
+  * client and server exit with error code by failure during start process (in foreground mode)
+  * added fallback to repair if database cannot be upgraded
+code review and unify (more homogeneous by client and server now)",45ef36276f33dc2aa9df0671804f4625111f8b6d
+Jeff Johnson,2022-09-13T09:01:46Z,"IPThreat integration (#3349)
+
+new IPThreat action",f9f78ed9d24cc809289c51a5d3da83a1a2434db9
+sebres,2022-09-08T19:22:23Z,Merge branch '0.11',934e1b606dbc1b67db7d7e17f5eb4bd4b8fb07d8
+sebres,2022-09-08T14:32:34Z,"Merge branch '0.10' into 0.11
+(conflicts resolved)",8dccf099e4852483a4e6245f62103499dededae8
+sebres,2022-09-08T13:49:57Z,provides details of failed regex compilation in the error message we throw in Regex-constructor (it's good to know what exactly is wrong),5e74499ffd2358d39cf6d4017fc66ce2e093eb6d
+sebres,2022-08-29T10:30:05Z,"New logtarget: systemd-journal;
+rebased #1403 from da2x:feature-systemd-journal",d6896eb26d81355b3e0eac0da7153f44b2a98c44
+sebres,2022-08-17T14:59:02Z,Merge branch '0.11',a08b9254689c46e0a32537f1f88430d0cb0446f0
+sebres,2022-08-17T14:56:10Z,Merge branch '0.10' into 0.11,467024797f07f2c488d12cafd8fd84f079a310a9
+sebres,2022-08-17T14:09:26Z,"Merge branch 'test-gh-3334' into 0.10 - speedup daemonization process by huge open files limit
+Closes #3334",35eb9acaee6660e2a77b3ce85f0a56a57ed94cea
+sebres,2022-08-17T14:04:10Z,"Revert ""check large nofile limit issue (#3334)"" (back to original open files limit)
+This reverts commit 24b1dea197ec6bd8f1d39c37d02fe31a996b4466.",476136281c7db70a734b87e60f9aa0911be65dee
+sebres,2022-08-17T14:01:04Z,"code review (replace deprecated setter, since python 3.10)",38026e59631fc1e1941a471941134e34ff253a81
+sebres,2022-08-17T13:07:30Z,fixes #3334: speedup daemonization process by huge open files limit (try to close open file descriptors obtained from `/proc/self/fd` or `/proc/fd`),535a982dccfb5e05f8fa0f3965e5bf454716179d
+Sergey G. Brester,2022-08-16T10:44:57Z,check large nofile limit issue (#3334),24b1dea197ec6bd8f1d39c37d02fe31a996b4466
+Sergey G. Brester,2022-08-09T15:23:18Z,"Merge pull request #3330 from tomers/reverse-in-a-single-line
+
+Reverse in a single line",92d5455bdd5df080863a030258e290d44e6e10a6
+Sergey G. Brester,2022-08-09T15:21:16Z,no extra var needed for iterator,aceae84be24896ab7fd2394072add7ea5f4d56d9
+Sergey G. Brester,2022-08-09T14:56:17Z,"Merge pull request #3269 from Logic-32/feature/cloudflare-token
+
+Adding support for Cloudflare Token API.",e289a1155ec1d62f186f1172bf014b6e4eb6f5cb
+Tomer Shalev,2022-08-07T05:56:25Z,reverse in a single line,0c3951b864245ead0e69a95b790bdb9762d099ab
+Sergey G. Brester,2022-08-01T07:40:12Z,"Merge pull request #3324 from fail2ban/patch-sendmail-no-user-part
+
+filter.d/sendmail-auth.conf: detect failures without user part",bcac47d5499f8b383831b0abdf18ec6c713db29b
+Sergey G. Brester,2022-08-01T07:20:28Z,filter.d/sendmail-auth.conf: detect failures without user part,514cca9adeca3f24c6854859d793d26a583329f8
+Sergey G. Brester,2022-08-01T07:17:53Z,"sendmail-auth: coverage for auth-failure without user part
+
+https://github.com/fail2ban/fail2ban/issues/2757#issuecomment-1199948639",3a8ab0c70aa7a04cae374b8afb7251fc540bc5bf
+sebres,2022-06-21T15:17:19Z,Merge branch '0.11',3c22ae161cfe23a9fb00cabb8a7de891e3e8edaf
+sebres,2022-06-21T15:16:03Z,Merge remote-tracking branch 'remotes/gh-upstream/0.10' into 0.11,c6cfd761bb90b4150181d292be3ce309af8cdd5b
+Sergey G. Brester,2022-06-21T15:14:26Z,"Merge pull request #3267 from fail2ban/py-3.11-a7
+
+support python 3.11 version",7ba8f437f1a8a2bafb0511b8716409ea09d76256
+sebres,2022-06-21T15:10:48Z,GHA: update python 3.11 version (3.11.0-beta.3),5d9d86e2f4d40d7e1ee915e40d6ba06ee27b4547
+sebres,2022-06-21T15:05:39Z,skip test if readline module missing (add it as optional module installs in GHA workflow),15f5c36a170f33c62ad9c48826ac37d8179d16e4
+sebres,2022-06-21T14:56:57Z,wrap global flags like ((?i)xxx) or (?:(?i)xxx) to local flags (?i:xxx) if supported by RE-engine in the python version,4337e366163278815ea9fc6c952bffb579e885a0
+sebres,2022-06-21T14:55:57Z,move global groups to start of expression (python 3.11 compat),7e2ab36d86998575853150c0a57de5e22518cf66
+Sergey G. Brester,2022-04-25T16:53:19Z,GHA: update python 3.11 version,500895dcfa31f11c81b3c9128781a49a05e3bd05
+Sergey G. Brester,2022-06-21T12:19:16Z,"Merge pull request #2636 from brianjmurrell/patch-2
+
+FreeIPA renames named to named-pkcs11",a2264dcef047a809d1c6b34183aa0c8b4cf6e062
+Sergey G. Brester,2022-06-21T12:15:38Z,non-capturing group and any variant of suffix,3e9321e71ba6730a93594ac6b8ee9653c75833f1
+Sergey G. Brester,2022-06-19T21:06:42Z,"fixes typo (copy&paste) by logging of flush impossibility at consistency check, #3306",a7ade07bf404e157472b0f6b5eccb0c33a406746
+Sergey G. Brester,2022-06-13T10:23:50Z,"Merge pull request #3304 from koratfood/patch-1
+
+Fix typo in fail2ban-client manpage",72a32d5c18f5af3efbbc5246c58b73fe37d583be
+koratfood,2022-06-10T07:52:00Z,"Fix typo in fail2ban-client manpage
+
+Fix minor typographical error.",e3d8b041a29489cb894525c6ae2506beb4bbdcb3
+sebres,2022-06-02T19:06:12Z,Merge branch '0.11',9272cce13dc343c5284d6a425f6bff93a8720cbe

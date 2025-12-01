@@ -12,7 +12,7 @@ HEADERS = {"Authorization": f"token {TOKEN}"}
 def fetch_commits(owner, repo, pages=5):
     """
     fetch specific repo.
-    pages: pages to fetch (about 30 commits a page)
+    pages: pages to fetch
     """
     print(f"[*] '{owner}/{repo}'의 커밋 데이터를 수집 중입니다...")
 

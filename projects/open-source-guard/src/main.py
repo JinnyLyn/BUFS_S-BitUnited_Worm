@@ -14,7 +14,7 @@ def run_security_engine(threshold=0.4, model_time_path="model_time.pkl", model_s
         print("[!] 모델 파일이 없습니다. 학습을 먼저 진행하세요.")
         return
 
-    # 테스트용 시나리오 (실제로는 실시간 데이터를 받겠지만, 지금은 시뮬레이션)
+    # Scenario cases for test
     test_cases = [
         ("2025-11-28T21:00:00Z", "Fixed typo in jail configuration"), # 정상
         ("2025-11-29T04:00:00Z", "Updated filter regex for apache"),  # 시간 이상
@@ -38,7 +38,7 @@ def evaluate_commit(commit_date_str, commit_message, model_time, vectorizer, tfi
     
     # 3. 판정
     is_time_anomaly = time_score < 0
-    is_style_anomaly = style_score < threshold # 여기서 사용자가 입력한 threshold 사용!
+    is_style_anomaly = style_score < threshold
 
     if is_time_anomaly and is_style_anomaly:
         print(f"[CRITICAL] 패닉 버튼 가동! (Time: {time_score:.3f}, Style: {style_score:.3f})")

@@ -45,21 +45,21 @@ def train_and_detect_time_anomalies(file_path, target_author=None, contamination
     print("[*] 모델 학습 완료! 정상 패턴을 학습했습니다.")
     
     # ---------------------------------------------------------
-    # 5. 테스트: AI가 공격자를 잡을 수 있을까?
+    # 5. 테스트
     # ---------------------------------------------------------
     
     # 시나리오 1: 평소 패턴 (저녁 9시 화요일) -> 정상이어야 함
     normal_test = [[21, 1]] 
     
     # 시나리오 2: 이상 패턴 (새벽 4시 일요일) -> 공격(이상징후)으로 잡아야 함
-    # *참고: 만약 target_author가 원래 새벽에 일하는 사람이면 이게 '정상'으로 뜰 겁니다.
+    # *참고: 만약 target_author가 원래 새벽에 일하는 사람이면 이게 '정상'으로 뜸
     attack_test = [[4, 6]] 
     
     # 예측 (-1은 이상징후, 1은 정상)
     pred_normal = model.predict(normal_test)
     pred_attack = model.predict(attack_test)
     
-    # 점수 (점수가 낮을수록, 즉 음수일수록 더 강력한 이상징후)
+    # 점수 (점수가 낮을수록, 음수일수록 더 강력한 이상징후)
     score_normal = model.decision_function(normal_test)
     score_attack = model.decision_function(attack_test)
 

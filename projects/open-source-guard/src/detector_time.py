@@ -2,7 +2,7 @@ import pandas as pd
 from sklearn.ensemble import IsolationForest
 import joblib
 
-def train_and_detect_time_anomalies(file_path, target_author=None, contamination=0.01, model_save_path="model_time.pkl"):
+def train_and_detect_time_anomalies(file_path, target_author=None, contamination=0.1, model_save_path="model_time.pkl"):
     # 1. 데이터 불러오기
     print("[*] 데이터 로딩 중...")
     df = pd.read_csv(file_path)

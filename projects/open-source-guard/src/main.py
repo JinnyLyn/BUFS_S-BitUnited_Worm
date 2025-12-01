@@ -16,10 +16,10 @@ def run_security_engine(threshold=0.4, model_time_path="model_time.pkl", model_s
 
     # Scenario cases for test
     test_cases = [
-        ("2025-11-28T21:00:00Z", "Fixed typo in jail configuration"), # 정상
-        ("2025-11-29T04:00:00Z", "Updated filter regex for apache"),  # 시간 이상
-        ("2025-11-28T20:00:00Z", "Add bitcoin miner integration"),    # 스타일 이상
-        ("2025-11-29T04:00:00Z", "Upload malware binary to server")   # 둘 다 이상 (CRITICAL)
+        ("2025-11-28T21:00:00Z", "Updated filter regex for apache"), 
+        ("2025-11-29T04:00:00Z", "Fixed typo in jail configuration"),  
+        ("2025-11-28T20:00:00Z", "Add online casino game integration"),    
+        ("2025-11-29T04:00:00Z", "Upload malware binary to server")   
     ]
 
     for date_str, msg in test_cases:

@@ -1,10 +1,8 @@
 import pandas as pd
-import numpy as np
 from sklearn.ensemble import IsolationForest
-import matplotlib.pyplot as plt
 import joblib
 
-def train_and_detect_time_anomalies(file_path, target_author=None, contamination=0.01):
+def train_and_detect_time_anomalies(file_path, target_author=None, contamination=0.01, model_save_path="model_time.pkl"):
     # 1. 데이터 불러오기
     print("[*] 데이터 로딩 중...")
     df = pd.read_csv(file_path)
@@ -80,5 +78,5 @@ def train_and_detect_time_anomalies(file_path, target_author=None, contamination
     print("="*45)
     
     # 모델 저장 (나중에 쓰기 위해)
-    joblib.dump(model, "../model_time.pkl")
-    print("[*] 모델이 '../model_time.pkl'로 저장되었습니다.")
+    joblib.dump(model, model_save_path)
+    print("[*] 모델이 '{model_save_path}'로 저장되었습니다.")

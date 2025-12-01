@@ -3,7 +3,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 import joblib
 
-def train_and_detect_style(file_path, target_author=None):
+def train_and_detect_style(file_path, target_author=None, model_save_path="model_style.pkl", matrix_save_path="model_style_matrix.pkl"):
     # load data
     df = pd.read_csv(file_path)
 
@@ -65,7 +65,7 @@ def train_and_detect_style(file_path, target_author=None):
     print("="*45)
 
     # Save model for later purposes
-    joblib.dump(vectorizer, "../model_style.pkl")
-    joblib.dump(tfidf_matrix, "../model_style_matrix.pkl")
+    joblib.dump(vectorizer, model_save_path)
+    joblib.dump(tfidf_matrix, matrix_save_path)
     print("[*] 스타일 모델 저장 완료")
 

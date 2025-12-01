@@ -1,5 +1,4 @@
 import os
-import pandas as pd
 import collector
 import detector_time
 import detector_style
@@ -15,6 +14,17 @@ def main_process():
     print("   Open Source Guard - Interactive Launcher")
     print("="*50)
 
+    # 경로 설정
+    BASE_DIR = os.getcwd()
+    DATA_DIR = os.path.join(BASE_DIR, "data")
+    if not os.path.exists(DATA_DIR):
+        os.makedirs(DATA_DIR)
+
+    SAVE_PATH = os.path.join(DATA_DIR, "commits.csv")
+    MODEL_TIME = os.path.join(BASE_DIR, "model_time.pkl")
+    MODEL_STYLE = os.path.join(BASE_DIR, "model_style.pkl")
+    MODEL_MATRIX = os.path.join(BASE_DIR, "model_style_matrix.pkl")
+
     # 1. 설정 입력 받기
     repo_input = get_input("Target Repository (owner/repo)", "fail2ban/fail2ban")
     author_input = get_input("Target Author (GitHub Username)", "sebres")
@@ -28,24 +38,32 @@ def main_process():
     df = collector.fetch_commits(owner, repo, pages=5)
     
     # 데이터 저장
-    if not os.path.exists("../data"):
-        os.makedirs("../data")
-    save_path = "../data/commits.csv"
-    df.to_csv(save_path, index=False)
-    print(f"[*] 데이터 저장 완료: {save_path}")
+    df.to_csv(SAVE_PATH, index=False)
+    print(f"[*] 데이터 저장 완료: {SAVE_PATH}")
 
     # 3. 모델 학습 단계
-    print(f"\n[Step 2] '{author_input}' 프로파일링 및 모델 학습...")
+    print(f"\n[Step 2] 모델 학습 및 저장...")
+    detector_time.train_and_detect_time_anomalies(
+        SAVE_PATH, 
+        target_author=author_input, 
+        model_save_path=MODEL_TIME
+    )
     
-    # 시간 분석기 학습
-    detector_time.train_and_detect_time_anomalies(save_path, target_author=author_input)
-    
-    # 스타일 분석기 학습
-    detector_style.train_and_detect_style(save_path, target_author=author_input)
+    detector_style.train_and_detect_style(
+        SAVE_PATH, 
+        target_author=author_input, 
+        model_save_path=MODEL_STYLE,
+        matrix_save_path=MODEL_MATRIX
+    )
 
     # 4. 보안 엔진 가동 (시뮬레이션)
-    print(f"\n[Step 3] 보안 엔진 가동 (Threshold: {threshold_input})...")
-    main.run_security_engine(threshold=threshold_input)
+    print(f"\n[Step 3] 보안 엔진 가동")
+    main.run_security_engine(
+        threshold=threshold_input,
+        model_time_path=MODEL_TIME,   # 전달
+        model_style_path=MODEL_STYLE, # 전달
+        matrix_path=MODEL_MATRIX      # 전달
+    )
 
 if __name__ == "__main__":
     main_process()

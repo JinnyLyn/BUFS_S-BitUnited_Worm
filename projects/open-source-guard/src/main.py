@@ -1,16 +1,15 @@
 import joblib
 from sklearn.metrics.pairwise import cosine_similarity
 from datetime import datetime
-import os
 
-def run_security_engine(threshold=0.4):
+def run_security_engine(threshold=0.4, model_time_path="model_time.pkl", model_style_path="model_style.pkl", matrix_path="model_style_matrix.pkl"):
     print(f"\n[*] 보안 엔진 가동 (Threshold: {threshold})")
     print("[*] 저장된 모델을 로드합니다...")
 
     try:
-        model_time = joblib.load("../model_time.pkl")
-        vectorizer = joblib.load("../model_style.pkl")
-        tfidf_matrix = joblib.load("../model_style_matrix.pkl")
+        model_time = joblib.load(model_time_path)
+        vectorizer = joblib.load(model_style_path)
+        tfidf_matrix = joblib.load(matrix_path)
     except FileNotFoundError:
         print("[!] 모델 파일이 없습니다. 학습을 먼저 진행하세요.")
         return

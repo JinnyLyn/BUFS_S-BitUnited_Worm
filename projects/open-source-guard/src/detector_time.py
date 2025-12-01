@@ -31,13 +31,13 @@ def train_and_detect_time_anomalies(file_path, target_author=None, contamination
     target_df['weekday'] = target_df['date'].dt.weekday
     
     # 학습에 사용할 데이터 (X) 준비
-    # 우리는 '시간'과 '요일' 두 가지 특징만 봅니다.
+    # '시간'과 '요일' 두 가지 특징만 가져옴.
     X_train = target_df[['hour', 'weekday']]
     
     print(f"[*] 학습 데이터 크기: {len(X_train)}개")
 
     # 4. 모델 학습 (Isolation Forest)
-    # - contamination: 전체 데이터 중 이상치(Outlier)가 섞여있을 확률 (보통 0.01~0.05로 잡음)
+    # - contamination: 전체 데이터 중 이상치(Outlier)가 섞여있을 확률 (보통 0.01~0.05)
     # - random_state: 실행할 때마다 결과가 똑같게 고정
     model = IsolationForest(n_estimators=100, contamination=contamination, random_state=42)
     model.fit(X_train.values)

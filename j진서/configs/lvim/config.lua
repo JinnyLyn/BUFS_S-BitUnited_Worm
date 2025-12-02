@@ -4,6 +4,7 @@
 vim.g.copilot_no_tab_map = true
 vim.g.copilot_assume_mapped = true
 
+
 -- =============================================================================
 -- 1. GLOBAL EDITOR SETTINGS
 -- =============================================================================
@@ -293,7 +294,6 @@ lvim.plugins = {
       vim.cmd("let test#strategy = 'vimux'")
     end
   },
-
   {
     "abecodes/tabout.nvim",
     config = function()
@@ -304,15 +304,9 @@ lvim.plugins = {
         act_as_shift_tab = false,
         enable_backwards = true,
         completion = true,
-        ignore_beginning = false,
-        tabouts = {
-          { open = "'",   close = "'" },
-          { open = '"',   close = '"' },
-          { open = "`",   close = "`" },
-          { open = "(",   close = ")" },
-          { open = "\\[", close = "\\]" },
-          { open = "{",   close = "}" },
-        },
+        ignore_beginning = true,
+        -- REMOVED "tabouts = {...}" 
+        -- By removing it, we use the defaults which include [] and work correctly.
         exclude = {},
       })
     end,
@@ -321,14 +315,18 @@ lvim.plugins = {
       "hrsh7th/nvim-cmp",
     },
   },
-
   {
     "github/copilot.vim",
     config = function()
-      vim.keymap.set('i', '<C-l>', 'copilot#Accept("<CR>")', {
-        expr = true,
-        replace_keycodes = false
-      })
+      -- 1. Accept Word: Alt + l
+      vim.keymap.set('i', '<M-l>', 'copilot#AcceptWord()', { expr = true, replace_keycodes = false })
+
+      -- 2. Accept Line: Alt + ;
+      vim.keymap.set('i', '<M-;>', 'copilot#AcceptLine()', { expr = true, replace_keycodes = false })
+
+      -- 3. Accept All: Alt + ' (Single Quote)
+      vim.keymap.set('i', '<M-\'>', 'copilot#Accept("<CR>")', { expr = true, replace_keycodes = false })
+
       vim.g.copilot_enabled = 1
       vim.cmd('autocmd InsertLeave * :call copilot#Clear()')
     end

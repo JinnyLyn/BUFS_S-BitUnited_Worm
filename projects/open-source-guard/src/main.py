@@ -8,6 +8,9 @@ import numpy as np
 # detector_code의 임베딩 함수 재사용
 from detector_code import get_code_embedding
 from transformers import RobertaTokenizer, RobertaModel
+from transformers import logging as hf_logging
+
+hf_logging.set_verbosity_error()
 
 
 def run_security_engine(

@@ -561,7 +561,11 @@ cmp.setup {
     ['<C-d>'] = cmp.mapping.scroll_docs(-4),
     ['<C-f>'] = cmp.mapping.scroll_docs(4),
     ['<C-Space>'] = cmp.mapping.complete(),
-    ['<CR>'] = cmp.mapping.confirm { select = true },
+    
+    -- REMOVED THE ENTER KEY MAPPING HERE
+    -- ['<CR>'] = cmp.mapping.confirm { select = true }, 
+    
+    -- We disable Tab/S-Tab so Tabout plugin can use them
     ['<Tab>'] = nil,
     ['<S-Tab>'] = nil,
   },

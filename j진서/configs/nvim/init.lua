@@ -1,5 +1,5 @@
 -- =============================================================================
--- KICKSTART.NVIM (Final Version with Formatters)
+-- KICKSTART.NVIM (Fixed: Telescope Warnings & Copilot Lua)
 -- =============================================================================
 
 -- Set <space> as the leader key
@@ -24,8 +24,39 @@ vim.opt.rtp:prepend(lazypath)
 -- 2. PLUGINS
 -- =============================================================================
 require('lazy').setup({
+  -- TELESCOPE (Switched to 'master' to fix deprecation warnings)
+  {
+    'nvim-telescope/telescope.nvim',
+    branch = 'master', -- 0.1.x is too old for Nvim 0.10+
+    dependencies = { 'nvim-lua/plenary.nvim' },
+  },
+
+  -- COPILOT LUA (Native version - Fixes "Double Enter" glitch)
+  {
+    "zbirenbaum/copilot.lua",
+    cmd = "Copilot",
+    event = "InsertEnter",
+    config = function()
+      require("copilot").setup({
+        suggestion = {
+          enabled = true,
+          auto_trigger = true,
+          keymap = {
+            -- Your preferred keys:
+            accept = "<M-'>",      -- Alt+' to Accept All
+            accept_word = "<M-l>", -- Alt+l to Accept Word
+            accept_line = "<M-;>", -- Alt+; to Accept Line
+            next = "<M-]>",
+            prev = "<M-[>",
+            dismiss = "<C-]>",
+          },
+        },
+        panel = { enabled = false }, -- Disable the side panel if you don't use it
+      })
+    end,
+  },
+
   -- FORMATTING ENGINE (Conform.nvim)
-  -- This fixes the "no matching languageservers" error by using external tools
   {
     'stevearc/conform.nvim',
     lazy = false,
@@ -41,10 +72,9 @@ require('lazy').setup({
     },
     opts = {
       notify_on_error = false,
-      format_on_save = false, -- Set to true if you want auto-format on save
+      format_on_save = false,
       formatters_by_ft = {
         lua = { 'stylua' },
-        -- Python: Sort imports (isort) then format (black)
         python = { 'isort', 'black' },
       },
     },
@@ -101,22 +131,6 @@ require('lazy').setup({
     end,
   },
 
-  -- Copilot
-  {
-    "github/copilot.vim",
-    init = function()
-      vim.g.copilot_no_tab_map = true
-      vim.g.copilot_assume_mapped = true
-    end,
-    config = function()
-      vim.g.copilot_enabled = 1
-      vim.keymap.set('i', '<M-l>', 'copilot#AcceptWord()', { expr = true, replace_keycodes = false })
-      vim.keymap.set('i', '<M-;>', 'copilot#AcceptLine()', { expr = true, replace_keycodes = false })
-      vim.keymap.set('i', '<M-\'>', 'copilot#Accept("<CR>")', { expr = true, replace_keycodes = false })
-      vim.cmd('autocmd InsertLeave * :call copilot#Clear()')
-    end
-  },
-
   -- Tabout
   {
     "abecodes/tabout.nvim",
@@ -154,7 +168,7 @@ require('lazy').setup({
     dependencies = {
       'williamboman/mason.nvim',
       'williamboman/mason-lspconfig.nvim',
-      'whoissethdaniel/mason-tool-installer.nvim', -- Auto-install Formatters
+      'whoissethdaniel/mason-tool-installer.nvim',
       'j-hui/fidget.nvim',
       {
         "folke/lazydev.nvim",
@@ -232,13 +246,6 @@ require('lazy').setup({
     end,
   },
 
-  -- Telescope
-  {
-    'nvim-telescope/telescope.nvim',
-    branch = '0.1.x',
-    dependencies = { 'nvim-lua/plenary.nvim' },
-  },
-
   -- Theme
   {
     'folke/tokyonight.nvim',
@@ -304,7 +311,7 @@ vim.keymap.set("i", "<A-k>", "<Esc>:m .-2<CR>==gi", { desc = "Move Line Up" })
 vim.keymap.set("v", "<A-j>", ":m '>+1<CR>gv=gv", { desc = "Move Selection Down" })
 vim.keymap.set("v", "<A-k>", ":m '<-2<CR>gv=gv", { desc = "Move Selection Up" })
 
--- LunarVim Globals (Telescope / Git)
+-- LunarVim Globals
 local builtin = require 'telescope.builtin'
 vim.keymap.set('n', '<leader>ff', builtin.find_files, { desc = '[F]ind [F]iles' })
 vim.keymap.set('n', '<leader>fg', builtin.live_grep, { desc = '[F]ind by [G]rep' })
@@ -315,7 +322,6 @@ vim.keymap.set('n', '<leader>gs', vim.cmd.Git, { desc = '[G]it [S]tatus' })
 vim.keymap.set('n', '<leader>v', ':vsplit<CR>', { desc = 'Vertical Split' })
 vim.keymap.set('n', '<leader>h', ':split<CR>', { desc = 'Horizontal Split' })
 vim.keymap.set('n', '<leader>dt', vim.diagnostic.setloclist, { desc = '[D]iagnostic [T]oggle List' })
-
 
 -- =============================================================================
 -- 5. AUTOCOMMANDS
@@ -345,9 +351,9 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 
 -- =============================================================================
--- 6. USER CUSTOM SCRIPTS (Runners)
+-- 6. USER CUSTOM SCRIPTS
 -- =============================================================================
--- --- Script 1: NvimTree Auto-Close ---
+-- Script 1: NvimTree Auto-Close
 local function tab_win_closed(winnr)
   local api = require "nvim-tree.api"
   local tabnr = vim.api.nvim_win_get_tabpage(winnr)
@@ -386,7 +392,7 @@ vim.api.nvim_create_autocmd("WinClosed", {
 })
 
 
--- --- Script 2: Tmux Runner ---
+-- Script 2: Tmux Runner
 _G.runner_panes = {}
 
 local function is_pane_valid(pane_id)
@@ -486,20 +492,15 @@ vim.api.nvim_create_autocmd("VimLeavePre", {
 })
 
 -- =============================================================================
--- 7. LSP & COMPLETION CONFIG (Fixed: LspAttach + Mason Tool Installer)
+-- 7. LSP & COMPLETION CONFIG
 -- =============================================================================
 require('mason').setup()
 
 -- 1. Auto-Install Formatters (Black, Isort, Stylua)
 require('mason-tool-installer').setup({
   ensure_installed = {
-    'black',   -- Python Formatter
-    'isort',   -- Python Import Sorter
-    'stylua',  -- Lua Formatter
-    'clang-format', -- C/C++ Formatter
-    auto_update = true,
-    run_on_start = true,
-    'clangd', 'pyright', 'rust_analyzer', 'gopls', 'lua_ls' -- LSPs
+    'black', 'isort', 'stylua', 
+    'clangd', 'pyright', 'rust_analyzer', 'gopls', 'lua_ls' 
   },
 })
 
@@ -546,9 +547,6 @@ vim.api.nvim_create_autocmd('LspAttach', {
     map('K', vim.lsp.buf.hover, 'Hover Documentation')
     map('<leader>rn', vim.lsp.buf.rename, '[R]e[n]ame')
     map('<leader>ca', vim.lsp.buf.code_action, '[C]ode [A]ction')
-    
-    -- NOTE: Formatting <leader>lf is handled by "conform.nvim" plugin above,
-    -- so we don't map it here to avoid conflicts.
   end,
 })
 

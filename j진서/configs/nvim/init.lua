@@ -1,5 +1,5 @@
 -- =============================================================================
--- KICKSTART.NVIM (Migrated User Config)
+-- KICKSTART.NVIM (Final Version with Formatters)
 -- =============================================================================
 
 -- Set <space> as the leader key
@@ -24,10 +24,59 @@ vim.opt.rtp:prepend(lazypath)
 -- 2. PLUGINS
 -- =============================================================================
 require('lazy').setup({
-  -- Smart Buffer Closing (keeps split open)
+  -- FORMATTING ENGINE (Conform.nvim)
+  -- This fixes the "no matching languageservers" error by using external tools
+  {
+    'stevearc/conform.nvim',
+    lazy = false,
+    keys = {
+      {
+        '<leader>lf',
+        function()
+          require('conform').format { async = true, lsp_fallback = true }
+        end,
+        mode = '',
+        desc = '[L]SP [F]ormat',
+      },
+    },
+    opts = {
+      notify_on_error = false,
+      format_on_save = false, -- Set to true if you want auto-format on save
+      formatters_by_ft = {
+        lua = { 'stylua' },
+        -- Python: Sort imports (isort) then format (black)
+        python = { 'isort', 'black' },
+      },
+    },
+  },
+
+  -- Which-Key (Visual Menu)
+  {
+    'folke/which-key.nvim',
+    event = 'VeryLazy',
+    init = function()
+      vim.o.timeout = true
+      vim.o.timeoutlen = 300
+    end,
+    config = function() 
+      local wk = require("which-key")
+      wk.setup()
+      wk.add({
+        { "<leader>c", group = "[C]ode" },
+        { "<leader>d", group = "[D]ocument" },
+        { "<leader>g", group = "[G]it" },
+        { "<leader>h", group = "Git [H]unk" },
+        { "<leader>r", group = "[R]un / [R]ename" },
+        { "<leader>s", group = "[S]earch" },
+        { "<leader>l", group = "[L]SP / [L]anguage" },
+      })
+    end,
+  },
+
+  -- Smart Buffer Closing
   { 'moll/vim-bbye' },
 
-  -- Autopairs (Required for Tabout)
+  -- Autopairs
   {
     'windwp/nvim-autopairs',
     event = "InsertEnter",
@@ -52,10 +101,9 @@ require('lazy').setup({
     end,
   },
 
-  -- Copilot (Vimscript version)
+  -- Copilot
   {
     "github/copilot.vim",
-    -- Init runs BEFORE plugin loads (Critical for mapping)
     init = function()
       vim.g.copilot_no_tab_map = true
       vim.g.copilot_assume_mapped = true
@@ -69,7 +117,7 @@ require('lazy').setup({
     end
   },
 
-  -- Tabout (Tab out of quotes/brackets)
+  -- Tabout
   {
     "abecodes/tabout.nvim",
     lazy = false,
@@ -93,23 +141,34 @@ require('lazy').setup({
     end,
   },
 
-  -- Git related plugins
+  -- Git
   'tpope/vim-fugitive',
   'tpope/vim-rhubarb',
 
-  -- Detect tabstop and shiftwidth automatically
+  -- Sleuth
   'tpope/vim-sleuth',
 
-  -- Standard Kickstart LSP/Completion bundle
+  -- LSP Support
   {
     'neovim/nvim-lspconfig',
     dependencies = {
       'williamboman/mason.nvim',
       'williamboman/mason-lspconfig.nvim',
+      'whoissethdaniel/mason-tool-installer.nvim', -- Auto-install Formatters
       'j-hui/fidget.nvim',
+      {
+        "folke/lazydev.nvim",
+        ft = "lua", 
+        opts = {
+          library = {
+            { path = "luvit-meta/library", words = { "vim%.uv" } },
+          },
+        },
+      },
     },
   },
 
+  -- Autocompletion
   {
     'hrsh7th/nvim-cmp',
     dependencies = {
@@ -120,7 +179,7 @@ require('lazy').setup({
     },
   },
 
-  -- Treesitter (Highlighting & Parsing - Vital for Tabout)
+  -- Treesitter
   {
     'nvim-treesitter/nvim-treesitter',
     dependencies = {
@@ -131,13 +190,13 @@ require('lazy').setup({
       require('nvim-treesitter.configs').setup {
         ensure_installed = { 'c', 'cpp', 'go', 'lua', 'python', 'rust', 'vimdoc', 'vim', 'bash' },
         auto_install = false,
-        highlight = { enable = true }, -- REQUIRED for Tabout
+        highlight = { enable = true },
         indent = { enable = true },
       }
     end,
   },
 
-  -- Legacy Utilities
+  -- Utilities
   { 'preservim/vimux' },
   { 'lambdalisue/suda.vim' },
   { 'tpope/vim-surround' },
@@ -215,8 +274,6 @@ vim.opt.updatetime = 250
 vim.opt.timeoutlen = 300
 vim.opt.completeopt = 'menuone,noselect'
 vim.opt.termguicolors = true
-
--- Indentation (User Config)
 vim.opt.shiftwidth = 2
 vim.opt.softtabstop = 2
 vim.opt.tabstop = 8
@@ -227,7 +284,7 @@ vim.opt.expandtab = true
 -- =============================================================================
 vim.keymap.set({ 'n', 'v' }, '<Space>', '<Nop>', { silent = true })
 
--- Buffer Navigation (Bufferline + Bbye)
+-- Buffer Navigation
 vim.keymap.set("n", "H", ":BufferLineCyclePrev<CR>", { desc = "Prev Buffer" })
 vim.keymap.set("n", "L", ":BufferLineCycleNext<CR>", { desc = "Next Buffer" })
 vim.keymap.set("n", "W", ":Bdelete!<CR>", { desc = "Close Buffer" })
@@ -239,8 +296,29 @@ vim.keymap.set("i", "<C-o>", "<Esc>A", { noremap = true, silent = true })
 -- File Explorer
 vim.keymap.set("n", "<leader>e", ":NvimTreeToggle<CR>", { desc = "Toggle NvimTree" })
 
+-- Move Lines (Alt+j/k)
+vim.keymap.set("n", "<A-j>", ":m .+1<CR>==", { desc = "Move Line Down" })
+vim.keymap.set("n", "<A-k>", ":m .-2<CR>==", { desc = "Move Line Up" })
+vim.keymap.set("i", "<A-j>", "<Esc>:m .+1<CR>==gi", { desc = "Move Line Down" })
+vim.keymap.set("i", "<A-k>", "<Esc>:m .-2<CR>==gi", { desc = "Move Line Up" })
+vim.keymap.set("v", "<A-j>", ":m '>+1<CR>gv=gv", { desc = "Move Selection Down" })
+vim.keymap.set("v", "<A-k>", ":m '<-2<CR>gv=gv", { desc = "Move Selection Up" })
+
+-- LunarVim Globals (Telescope / Git)
+local builtin = require 'telescope.builtin'
+vim.keymap.set('n', '<leader>ff', builtin.find_files, { desc = '[F]ind [F]iles' })
+vim.keymap.set('n', '<leader>fg', builtin.live_grep, { desc = '[F]ind by [G]rep' })
+vim.keymap.set('n', '<leader>fb', builtin.buffers, { desc = '[F]ind [B]uffers' })
+vim.keymap.set('n', '<leader>fh', builtin.help_tags, { desc = '[F]ind [H]elp' })
+vim.keymap.set('n', '<leader>sk', builtin.keymaps, { desc = '[S]earch [K]eymaps' })
+vim.keymap.set('n', '<leader>gs', vim.cmd.Git, { desc = '[G]it [S]tatus' })
+vim.keymap.set('n', '<leader>v', ':vsplit<CR>', { desc = 'Vertical Split' })
+vim.keymap.set('n', '<leader>h', ':split<CR>', { desc = 'Horizontal Split' })
+vim.keymap.set('n', '<leader>dt', vim.diagnostic.setloclist, { desc = '[D]iagnostic [T]oggle List' })
+
+
 -- =============================================================================
--- 5. AUTOCOMMANDS (INDENTATION)
+-- 5. AUTOCOMMANDS
 -- =============================================================================
 local indent_group = vim.api.nvim_create_augroup("LanguageSpecificIndents", { clear = true })
 
@@ -267,9 +345,8 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 
 -- =============================================================================
--- 6. USER CUSTOM SCRIPTS
+-- 6. USER CUSTOM SCRIPTS (Runners)
 -- =============================================================================
-
 -- --- Script 1: NvimTree Auto-Close ---
 local function tab_win_closed(winnr)
   local api = require "nvim-tree.api"
@@ -409,42 +486,73 @@ vim.api.nvim_create_autocmd("VimLeavePre", {
 })
 
 -- =============================================================================
--- 7. LSP & COMPLETION CONFIG (Mason v2.0 Compliant)
+-- 7. LSP & COMPLETION CONFIG (Fixed: LspAttach + Mason Tool Installer)
 -- =============================================================================
 require('mason').setup()
 
-local servers = {
-  clangd = {},
-  pyright = {},
-  rust_analyzer = {},
-  gopls = {},
-}
+-- 1. Auto-Install Formatters (Black, Isort, Stylua)
+require('mason-tool-installer').setup({
+  ensure_installed = {
+    'black',   -- Python Formatter
+    'isort',   -- Python Import Sorter
+    'stylua',  -- Lua Formatter
+    'clang-format', -- C/C++ Formatter
+    auto_update = true,
+    run_on_start = true,
+    'clangd', 'pyright', 'rust_analyzer', 'gopls', 'lua_ls' -- LSPs
+  },
+})
 
-local capabilities = vim.lsp.protocol.make_client_capabilities()
-capabilities = require('cmp_nvim_lsp').default_capabilities(capabilities)
-capabilities.offsetEncoding = { "utf-16" }
-
-local on_attach = function(_, bufnr)
-  local nmap = function(keys, func, desc)
-    if desc then desc = 'LSP: ' .. desc end
-    vim.keymap.set('n', keys, func, { buffer = bufnr, desc = desc })
-  end
-  nmap('gd', vim.lsp.buf.definition, '[G]oto [D]efinition')
-  nmap('K', vim.lsp.buf.hover, 'Hover Documentation')
-end
-
+-- 2. Setup LSP Config
 require('mason-lspconfig').setup({
-  ensure_installed = vim.tbl_keys(servers),
   handlers = {
     function(server_name)
-      require('lspconfig')[server_name].setup {
-        capabilities = capabilities,
-        on_attach = on_attach,
-      }
+      local capabilities = require('cmp_nvim_lsp').default_capabilities()
+      capabilities.offsetEncoding = { "utf-16" }
+      local opts = { capabilities = capabilities }
+      
+      if server_name == "lua_ls" then
+        opts.settings = { Lua = { diagnostics = { globals = { 'vim' } } } }
+      end
+
+      require('lspconfig')[server_name].setup(opts)
     end,
   }
 })
 
+-- 3. THE KEYMAP LISTENER (LspAttach)
+vim.api.nvim_create_autocmd('LspAttach', {
+  group = vim.api.nvim_create_augroup('UserLspConfig', { clear = true }),
+  callback = function(event)
+    local map = function(keys, func, desc)
+      vim.keymap.set('n', keys, func, { buffer = event.buf, desc = 'LSP: ' .. desc })
+    end
+
+    print("LSP KEYS SET!")
+
+    -- Navigation
+    map('gd', require('telescope.builtin').lsp_definitions, '[G]oto [D]efinition')
+    map('gr', require('telescope.builtin').lsp_references, '[G]oto [R]eferences')
+    map('gI', require('telescope.builtin').lsp_implementations, '[G]oto [I]mplementation')
+    map('<leader>D', require('telescope.builtin').lsp_type_definitions, 'Type [D]efinition')
+    map('<leader>ds', require('telescope.builtin').lsp_document_symbols, '[D]ocument [S]ymbols')
+
+    -- Diagnostics
+    map('gl', vim.diagnostic.open_float, 'Show Line Diagnostics') 
+    map('[d', vim.diagnostic.goto_prev, 'Previous Diagnostic')
+    map(']d', vim.diagnostic.goto_next, 'Next Diagnostic')
+
+    -- Standard
+    map('K', vim.lsp.buf.hover, 'Hover Documentation')
+    map('<leader>rn', vim.lsp.buf.rename, '[R]e[n]ame')
+    map('<leader>ca', vim.lsp.buf.code_action, '[C]ode [A]ction')
+    
+    -- NOTE: Formatting <leader>lf is handled by "conform.nvim" plugin above,
+    -- so we don't map it here to avoid conflicts.
+  end,
+})
+
+-- 4. Autocompletion (CMP)
 local cmp = require 'cmp'
 local luasnip = require 'luasnip'
 require('luasnip.loaders.from_vscode').lazy_load()

@@ -205,6 +205,7 @@ require('lazy').setup({
 -- 3. OPTIONS & SETTINGS
 -- =============================================================================
 vim.o.mouse = "a"
+vim.o.number = true
 vim.o.relativenumber = true
 vim.opt.breakindent = true
 vim.opt.undofile = true

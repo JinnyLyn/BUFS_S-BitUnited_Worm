@@ -112,7 +112,7 @@ alias bufs="cd ~/bufs/"
 alias jin="cd ~/bufs/j진서/"
 alias sch="cd ~/bufs/j진서/school/"
 alias lg="lazygit"
-alias n="lvim"
+alias n="nvim"
 alias gl="git pull --rebase --autostash"
 alias l="eza -l --icons=always --group-directories-first --follow-symlinks"
 alias la="eza -la --icons=always --group-directories-first --follow-symlinks"
@@ -122,8 +122,10 @@ alias bat="batcat"
 alias ctfs="cd ~/bufs/j진서/CTFnWARGAMES/"
 alias desk="cd ~/Desktop/"
 alias down="cd ~/Downloads/"
+alias ac="source .venv/bin/activate"
+alias dc="deactivate"
 # fix the dir accordingly if different.
-alias win="cd /mnt/c/Users/noh88/"
+alias win="cd /mnt/c/Users/User/"
 
 # if [ -z "$TMUX" ]; then
 #   tmux attach || tmux new

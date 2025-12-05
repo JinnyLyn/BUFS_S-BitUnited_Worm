@@ -558,14 +558,23 @@ require('luasnip.loaders.from_vscode').lazy_load()
 cmp.setup {
   snippet = { expand = function(args) luasnip.lsp_expand(args.body) end },
   mapping = cmp.mapping.preset.insert {
+    -- Scroll down/up (Pre-selects the item)
+    ['<C-n>'] = cmp.mapping.select_next_item(),
+    ['<C-p>'] = cmp.mapping.select_prev_item(),
+
+    -- ACCEPT / EXPAND SNIPPET (The "Yes" Key)
+    -- Use this when you need to trigger a snippet expansion
+    ['<C-y>'] = cmp.mapping.confirm { select = true },
+
+    -- Scroll documentation window
     ['<C-d>'] = cmp.mapping.scroll_docs(-4),
     ['<C-f>'] = cmp.mapping.scroll_docs(4),
     ['<C-Space>'] = cmp.mapping.complete(),
     
-    -- REMOVED THE ENTER KEY MAPPING HERE
-    -- ['<CR>'] = cmp.mapping.confirm { select = true }, 
-    
-    -- We disable Tab/S-Tab so Tabout plugin can use them
+    -- DISABLE ENTER (Let Enter always be Newline)
+    ['<CR>'] = nil, 
+
+    -- Disable Tab (Let Tabout handle it)
     ['<Tab>'] = nil,
     ['<S-Tab>'] = nil,
   },

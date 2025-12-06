@@ -51,7 +51,7 @@ require('lazy').setup({
             dismiss = "<C-]>",
           },
         },
-        panel = { enabled = false }, -- Disable the side panel if you don't use it
+        panel = { enabled = true }, -- Disable the side panel if you don't use it
       })
     end,
   },
@@ -564,7 +564,7 @@ cmp.setup {
 
     -- ACCEPT / EXPAND SNIPPET (The "Yes" Key)
     -- Use this when you need to trigger a snippet expansion
-    ['<C-y>'] = cmp.mapping.confirm { select = true },
+    ['<C-l>'] = cmp.mapping.confirm { select = true },
 
     -- Scroll documentation window
     ['<C-d>'] = cmp.mapping.scroll_docs(-4),

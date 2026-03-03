@@ -24,6 +24,53 @@ vim.opt.rtp:prepend(lazypath)
 -- 2. PLUGINS
 -- =============================================================================
 require('lazy').setup({
+  -- MCPHUB with mcpserver config
+  { 'ravitemer/mcphub.nvim',
+    dependencies = { "nvim-lua/plenary.nvim" },
+    build = "npm install -g mcp-hub@latest", -- installs mcp-hub node binary globally
+    config = function()
+      require("mcphub").setup({
+        config = vim.fn.expand("~/.config/nvim/mcpservers.json"),
+        on_ready = function()
+          vim.notify("MCPHub Started!", vim.log.levels.INFO)
+        end,
+      })
+    end
+  },
+
+  -- Avante.nvim for AI chat and tool runner UI
+  {
+    'yetone/avante.nvim',
+    event = "VeryLazy",
+    lazy = false,
+    version = false,
+    build = "make",
+    dependencies = {
+      "nvim-treesitter/nvim-treesitter",
+      "nvim-lua/plenary.nvim",
+      "MunifTanjim/nui.nvim",
+      "stevearc/dressing.nvim",
+      "nvim-tree/nvim-web-devicons",
+      "ravitemer/mcphub.nvim",
+    },
+    opts = {
+      -- set provider to copilot since it is already being used
+      provider = "copilot",
+      auto_suggestions_provider = "copilot",
+
+      -- Hexstrike Tools connecting to Avante
+      custom_tools = function()
+        return {
+          require("mcphub.extensions.avante").mcp_tool(), 
+        }
+      end,
+
+      behaviour = {
+        auto_suggestions = false, -- disable auto suggestions to avoid conflict with copilot
+      },
+    },
+  },
+
   -- TELESCOPE (Switched to 'master' to fix deprecation warnings)
   {
     'nvim-telescope/telescope.nvim',
@@ -99,6 +146,7 @@ require('lazy').setup({
         { "<leader>r", group = "[R]un / [R]ename" },
         { "<leader>s", group = "[S]earch" },
         { "<leader>l", group = "[L]SP / [L]anguage" },
+	{ "<leader>a", group = "[A]vante AI" },
       })
     end,
   },
@@ -202,7 +250,7 @@ require('lazy').setup({
     build = ':TSUpdate',
     config = function()
       require('nvim-treesitter.configs').setup {
-        ensure_installed = { 'c', 'cpp', 'go', 'lua', 'python', 'rust', 'vimdoc', 'vim', 'bash' },
+        ensure_installed = { 'c', 'cpp', 'go', 'lua', 'python', 'rust', 'vimdoc', 'vim', 'bash', 'markdown', 'markdown_inline', 'java', 'json', 'yaml', 'toml', 'asm' },
         auto_install = false,
         highlight = { enable = true },
         indent = { enable = true },

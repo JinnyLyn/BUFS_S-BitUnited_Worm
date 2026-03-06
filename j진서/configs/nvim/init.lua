@@ -29,7 +29,7 @@ require('lazy').setup({
     build = "npm install -g mcp-hub@latest", 
     config = function()
       require("mcphub").setup({
-        config = vim.fn.expand("~/.config/nvim/mcpservers.json"),
+        config = vim.fn.expand("/home/jin/.config/nvim/mcpservers.json"),
         on_ready = function()
           vim.notify("MCPHub Started!", vim.log.levels.INFO)
         end,
@@ -37,41 +37,47 @@ require('lazy').setup({
     end
   },
 
-  {
-    "olimorris/codecompanion.nvim",
-    dependencies = {
-      "nvim-lua/plenary.nvim",
-      "nvim-treesitter/nvim-treesitter",
+  { 
+    'yetone/avante.nvim', 
+    event = "VeryLazy", 
+    lazy = false, 
+    version = false, 
+    build = "make", 
+    dependencies = { 
+      "nvim-treesitter/nvim-treesitter", 
+      "nvim-lua/plenary.nvim", 
+      "MunifTanjim/nui.nvim", 
+      "stevearc/dressing.nvim", 
+      "nvim-tree/nvim-web-devicons", 
       "ravitemer/mcphub.nvim", 
-    },
+    }, 
     keys = {
-      -- Normal and Visual mode toggle
-      { "<C-a>", "<cmd>CodeCompanionChat Toggle<cr>", mode = { "n", "v" }, desc = "Toggle AI Chat" },
-      -- Insert mode toggle: Drops to Normal mode (<Esc>) before closing
-      { "<C-a>", "<Esc><cmd>CodeCompanionChat Toggle<cr>", mode = "i", desc = "Toggle AI Chat" },
-      { "<leader>ac", "<cmd>CodeCompanionActions<cr>", mode = { "n", "v" }, desc = "AI Actions" },
+      { "<C-a>", "<cmd>AvanteToggle<CR>", mode = { "n", "v" }, desc = "Toggle Avante Chat" },
+      { "<C-a>", "<cmd>AvanteToggle<CR>", mode = "i", desc = "Toggle Avante Chat" }, -- Removed <Esc> to prevent the nil input crash
     },
-    opts = {
-      strategies = {
-        chat = {
-          adapter = "copilot",
-          keymaps = {
-            send = {
-              modes = { n = "<CR>", i = "<CR>" },
-            },
-            close = {
-              modes = { n = "q" },
-            },
-          },
-        },
-        inline = { adapter = "copilot" },
-      },
-      display = {
-        chat = {
-          window = { layout = "vertical", width = 0.3 },
-        },
-      },
-    },
+    opts = { 
+      provider = "copilot", 
+      auto_suggestions_provider = "copilot", 
+      
+      -- Wire up Hexstrike MCP tools
+      custom_tools = function() 
+        return { 
+          require("mcphub.extensions.avante").mcp_tool(), 
+        } 
+      end, 
+      
+      behaviour = { 
+        auto_suggestions = false, 
+      }, 
+      
+      -- Custom mappings
+      mappings = { 
+        submit = { 
+          normal = "<CR>", 
+          insert = "<C-CR>", -- Default kept valid to prevent nui.nvim crashes; tmux submission handled via Esc -> Enter
+        }, 
+      }, 
+    }, 
   },
 
   {

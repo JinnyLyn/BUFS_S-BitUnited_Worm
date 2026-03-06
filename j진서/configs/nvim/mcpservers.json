@@ -1,15 +1,18 @@
 {
   "mcpServers": {
     "hexstrike-ai": {
+      "description": "HexStrike AI v6.0 - Advanced Cybersecurity Automation Platform. Turn off alwaysAllow if you dont want autonomous execution!",
+      "disabled": false,
+      "timeout": 300,
+      "alwaysAllow": [
+        
+      ],
       "command": "python3",
       "args": [
-        "/path/hexstrike_mcp.py",
+        "/home/jin/hexstrike/hexstrike_mcp.py",
         "--server",
         "http://localhost:8888"
-      ],
-      "description": "HexStrike AI v6.0 - Advanced Cybersecurity Automation Platform. Turn off alwaysAllow if you dont want autonomous execution!",
-      "timeout": 300,
-      "alwaysAllow": []
+      ]
     }
   }
 }

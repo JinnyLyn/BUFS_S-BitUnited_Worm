@@ -1,3 +1,8 @@
+local ok, secrets = pcall(require, "secrets")
+if ok and secrets.gemini_api_key then
+    vim.env.GEMINI_API_KEY = secrets.gemini_api_key
+end
+
 -- =============================================================================
 -- KICKSTART.NVIM (Fixed & Cleaned)
 -- =============================================================================
@@ -55,9 +60,24 @@ require('lazy').setup({
       { "<C-a>", "<cmd>AvanteToggle<CR>", mode = { "n", "v" }, desc = "Toggle Avante Chat" },
       { "<C-a>", "<cmd>AvanteToggle<CR>", mode = "i", desc = "Toggle Avante Chat" }, -- Removed <Esc> to prevent the nil input crash
     },
-    opts = { 
-      provider = "copilot", 
-      auto_suggestions_provider = "copilot", 
+    opts = {
+      -- PROVIDER CONFIG
+      -- provider = "copilot", 
+      -- auto_suggestions_provider = "copilot", 
+      provider = "gemini",
+      auto_suggestions_provider = "gemini",
+      -- Gemini specific config
+      providers = {
+        gemini = {
+          endpoint = "https://generativelanguage.googleapis.com/v1beta/models",
+          model = "gemini-3.1-pro-preview",
+          timeout = 30000,
+          extra_request_body = {
+            temperature = 0,
+            max_tokens = 8192,
+          },
+        },
+      },
       
       -- Wire up Hexstrike MCP tools
       custom_tools = function() 
@@ -349,6 +369,11 @@ vim.keymap.set('n', '<leader>v', ':vsplit<CR>', { desc = 'Vertical Split' })
 vim.keymap.set('n', '<leader>h', ':split<CR>', { desc = 'Horizontal Split' })
 vim.keymap.set('n', '<leader>dt', vim.diagnostic.setloclist, { desc = '[D]iagnostic [T]oggle List' })
 
+-- Ctrl + arrow keys to resize windows
+vim.keymap.set("n", "<C-Up>", "<cmd>resize +2<CR>", { desc = "Increase Window Height" })
+vim.keymap.set("n", "<C-Down>", "<cmd>resize -2<CR>", { desc = "Decrease Window Height" })
+vim.keymap.set("n", "<C-Left>", "<cmd>vertical resize -2<CR>", { desc = "Decrease Window Width" })
+vim.keymap.set("n", "<C-Right>", "<cmd>vertical resize +2<CR>", { desc = "Increase Window Width" })
 -- =============================================================================
 -- 5. AUTOCOMMANDS
 -- =============================================================================
@@ -400,22 +425,31 @@ local function tab_win_closed(winnr)
   local buf_info = vim.fn.getbufinfo(bufnr)[1]
   local tab_wins = vim.tbl_filter(function(w) return w ~= winnr end, vim.api.nvim_tabpage_list_wins(tabnr))
   local tab_bufs = vim.tbl_map(vim.api.nvim_win_get_buf, tab_wins)
+
+  -- NvimTree가 닫힐 때의 처리
   if buf_info.name:match(".*NvimTree_%d*$") then
     if not vim.tbl_isempty(tab_bufs) then
       api.tree.close()
     end
   else
-    if #tab_bufs == 1 then
-      local last_buf_info = vim.fn.getbufinfo(tab_bufs[1])[1]
-      if last_buf_info.name:match(".*NvimTree_%d*$") then
-        vim.schedule(function()
-          if #vim.api.nvim_list_wins() == 1 then
-            vim.cmd "quit"
-          else
-            vim.api.nvim_win_close(tab_wins[1], true)
-          end
-        end)
+    -- 코드 창이 닫혔을 때, 남은 창들이 모두 사이드바(NvimTree, Avante)인지 확인
+    local only_sidebars_left = true
+    for _, b in ipairs(tab_bufs) do
+      local ft = vim.api.nvim_get_option_value("filetype", { buf = b })
+      local name = vim.fn.getbufinfo(b)[1].name
+      
+      -- 일반 파일(코드 창)이 하나라도 남아있다면 false 처리
+      if not (name:match(".*NvimTree_%d*$") or ft == "avante" or ft == "avante_input") then
+        only_sidebars_left = false
+        break
       end
+    end
+
+    -- 코드 창이 모두 닫히고 NvimTree나 Avante만 남았다면 전체 종료(:qa)
+    if only_sidebars_left and #tab_bufs > 0 then
+      vim.schedule(function()
+        vim.cmd("qa")
+      end)
     end
   end
 end

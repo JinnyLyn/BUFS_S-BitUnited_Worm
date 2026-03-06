@@ -1,0 +1,6 @@
+create secrets.lua and then add the following code to it:
+return {
+  -- Example of how to use this file:
+  -- gemini_api_key = "key"
+  -- You can also use this file to store other secrets, such as database passwords, API keys, etc.
+}

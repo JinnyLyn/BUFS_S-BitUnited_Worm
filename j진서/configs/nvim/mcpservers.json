@@ -1,18 +1,18 @@
 {
   "mcpServers": {
     "hexstrike-ai": {
-      "description": "HexStrike AI v6.0 - Advanced Cybersecurity Automation Platform. Turn off alwaysAllow if you dont want autonomous execution!",
-      "disabled": false,
+      "args": [
+        "/home/jin/hexstrike-ai/hexstrike_mcp.py",
+        "--server",
+        "http://localhost:8888"
+      ],
       "timeout": 300,
+      "command": "/home/jin/hexstrike-ai/hexstrike-env/bin/python3",
+      "disabled": false,
       "alwaysAllow": [
         
       ],
-      "command": "python3",
-      "args": [
-        "/home/jin/hexstrike/hexstrike_mcp.py",
-        "--server",
-        "http://localhost:8888"
-      ]
+      "description": "HexStrike AI v6.0 - Advanced Cybersecurity Automation Platform. Turn off alwaysAllow if you dont want autonomous execution!"
     }
   }
 }

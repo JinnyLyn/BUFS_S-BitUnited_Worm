@@ -72,13 +72,20 @@ require('lazy').setup({
           endpoint = "https://generativelanguage.googleapis.com/v1beta/models",
           model = "gemini-3.1-pro-preview",
           timeout = 30000,
+          disable_tools = true,
           extra_request_body = {
             temperature = 0,
             max_tokens = 8192,
+            safetySettings = {
+              { category = "HARM_CATEGORY_HATE_SPEECH", threshold = "BLOCK_NONE" },
+              { category = "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold = "BLOCK_NONE" },
+              { category = "HARM_CATEGORY_DANGEROUS_CONTENT", threshold = "BLOCK_NONE" },
+              { category = "HARM_CATEGORY_HARASSMENT", threshold = "BLOCK_NONE" }
+            },
           },
         },
       },
-      
+
       -- Wire up Hexstrike MCP tools
       custom_tools = function() 
         return { 

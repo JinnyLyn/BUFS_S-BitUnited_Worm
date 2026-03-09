@@ -124,6 +124,7 @@ alias desk="cd ~/Desktop/"
 alias down="cd ~/Downloads/"
 alias ac="source .venv/bin/activate"
 alias dc="deactivate"
+alias pdb="pwndbg"
 # fix the dir accordingly if different.
 alias win="cd /mnt/c/Users/User/"
 

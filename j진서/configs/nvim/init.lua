@@ -20,7 +20,7 @@ vim.g.have_nerd_font = true
 -- 1. LAZY.NVIM BOOTSTRAP
 -- =============================================================================
 local lazypath = vim.fn.stdpath 'data' .. '/lazy/lazy.nvim'
-if not vim.loop.fs_stat(lazypath) then
+if not vim.uv.fs_stat(lazypath) then
   vim.fn.system {
     'git', 'clone', '--filter=blob:none',
     'https://github.com/folke/lazy.nvim.git',
@@ -40,7 +40,7 @@ require('lazy').setup({
     config = function()
       require("mcphub").setup({
         config = vim.fn.expand("~/.config/nvim/mcpservers.json"),
-	auto_approve = false, -- approve toolsmanually until stable
+	auto_approve = false, -- approve tools manually until stable
         on_ready = function()
           vim.notify("MCPHub Started!", vim.log.levels.INFO)
         end,

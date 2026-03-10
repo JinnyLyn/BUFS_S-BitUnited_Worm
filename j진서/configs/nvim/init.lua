@@ -1,6 +1,11 @@
 local ok, secrets = pcall(require, "secrets")
-if ok and secrets.gemini_api_key then
+if ok then
+  if secrets.gemini_api_key then
     vim.env.GEMINI_API_KEY = secrets.gemini_api_key
+  end
+  if secrets.openclaw_gateway_token then
+    vim.env.OPENCLAW_GATEWAY_TOKEN = secrets.openclaw_gateway_token
+  end
 end
 
 -- =============================================================================
@@ -34,7 +39,8 @@ require('lazy').setup({
     build = "npm install -g mcp-hub@latest", 
     config = function()
       require("mcphub").setup({
-        config = vim.fn.expand("/home/jin/.config/nvim/mcpservers.json"),
+        config = vim.fn.expand("~/.config/nvim/mcpservers.json"),
+	auto_approve = false, -- approve toolsmanually until stable
         on_ready = function()
           vim.notify("MCPHub Started!", vim.log.levels.INFO)
         end,
@@ -42,70 +48,116 @@ require('lazy').setup({
     end
   },
 
-  { 
-    'yetone/avante.nvim', 
-    event = "VeryLazy", 
-    lazy = false, 
-    version = false, 
-    build = "make", 
-    dependencies = { 
-      "nvim-treesitter/nvim-treesitter", 
-      "nvim-lua/plenary.nvim", 
-      "MunifTanjim/nui.nvim", 
-      "stevearc/dressing.nvim", 
-      "nvim-tree/nvim-web-devicons", 
-      "ravitemer/mcphub.nvim", 
-    }, 
+  {
+    "ravitemer/codecompanion-history.nvim",
+    dependencies = { "olimorris/codecompanion.nvim" },
+  },
+  
+  {
+    "olimorris/codecompanion.nvim",
+    lazy = false,
+    dependencies = {
+      "nvim-lua/plenary.nvim",
+      "nvim-treesitter/nvim-treesitter",
+      "ravitemer/mcphub.nvim",
+    },
     keys = {
-      { "<C-a>", "<cmd>AvanteToggle<CR>", mode = { "n", "v" }, desc = "Toggle Avante Chat" },
-      { "<C-a>", "<cmd>AvanteToggle<CR>", mode = "i", desc = "Toggle Avante Chat" }, -- Removed <Esc> to prevent the nil input crash
+      { "<C-a>", "<cmd>CodeCompanionChat Toggle<cr>", mode = { "n", "v" }, desc = "Toggle AI Chat" },
+      { "<C-a>", "<Esc><cmd>CodeCompanionChat Toggle<cr>", mode = "i", desc = "Toggle AI Chat" },
+      { "<leader>ac", "<cmd>CodeCompanionActions<cr>", mode = { "n", "v" }, desc = "AI Actions" },
     },
     opts = {
-      -- PROVIDER CONFIG
-      -- provider = "copilot", 
-      -- auto_suggestions_provider = "copilot", 
-      provider = "gemini",
-      auto_suggestions_provider = "gemini",
-      -- Gemini specific config
-      providers = {
-        gemini = {
-          endpoint = "https://generativelanguage.googleapis.com/v1beta/models",
-          model = "gemini-3.1-pro-preview",
-          timeout = 30000,
-          disable_tools = true,
-          extra_request_body = {
-            temperature = 0,
-            max_tokens = 8192,
-            safetySettings = {
-              { category = "HARM_CATEGORY_HATE_SPEECH", threshold = "BLOCK_NONE" },
-              { category = "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold = "BLOCK_NONE" },
-              { category = "HARM_CATEGORY_DANGEROUS_CONTENT", threshold = "BLOCK_NONE" },
-              { category = "HARM_CATEGORY_HARASSMENT", threshold = "BLOCK_NONE" }
+      adapters = {
+        http = {
+          opts = {
+            show_model_choices = false,
+          },
+
+          openclaw = function()
+            return require("codecompanion.adapters").extend("openai_compatible", {
+              name = "openclaw",
+              formatted_name = "OpenClaw",
+              env = {
+                url = "http://127.0.0.1:18789",
+                api_key = "OPENCLAW_GATEWAY_TOKEN",
+              },
+              schema = {
+                model = {
+                  default = "openclaw:main",
+                },
+                temperature = {
+                  default = 0,
+                },
+                max_tokens = {
+                  default = 8192,
+                },
+              },
+            })
+          end,
+        },
+      },
+
+      extensions = {
+        mcphub = {
+          callback = "mcphub.extensions.codecompanion",
+          opts = {
+            show_result_in_chat = false,
+            make_vars = false,
+            make_slash_commands = true,
+          },
+        },
+        history = {
+          enabled = true,
+          opts = {
+            keymap = "gh",
+            save_chat_keymap = "sc",
+            auto_save = true,
+            continue_last_chat = true,
+            delete_on_clearing_chat = false,
+            expiration_days = 0,
+            picker = "default",
+            picker_keymaps = {
+              rename = { n = "r", i = "" },
+              delete = { n = "d", i = "" },
+              duplicate = { n = "y", i = "" },
             },
+            dir_to_save = vim.fn.stdpath("data") .. "/codecompanion_history",
           },
         },
       },
 
-      -- Wire up Hexstrike MCP tools
-      custom_tools = function() 
-        return { 
-          require("mcphub.extensions.avante").mcp_tool(), 
-        } 
-      end, 
-      
-      behaviour = { 
-        auto_suggestions = false, 
-      }, 
-      
-      -- Custom mappings
-      mappings = { 
-        submit = { 
-          normal = "<CR>", 
-          insert = "<C-CR>", -- Default kept valid to prevent nui.nvim crashes; tmux submission handled via Esc -> Enter
-        }, 
-      }, 
-    }, 
+      interactions = {
+        chat = {
+          adapter = "openclaw",
+          keymaps = {
+            send = {
+              modes = { n = "<CR>", i = "<CR>" },
+            },
+            close = {
+              modes = { n = "q" },
+            },
+          },
+        },
+        inline = {
+          adapter = "openclaw",
+        },
+        cmd = {
+          adapter = "openclaw",
+        },
+      },
+
+      display = {
+        chat = {
+          show_settings = false,
+          window = {
+            layout = "vertical", -- float|vertical|horizontal|buffer
+            width = 0.3,
+          },
+        },
+      },
+    },
   },
+
 
   {
     'nvim-telescope/telescope.nvim',
@@ -425,39 +477,46 @@ vim.api.nvim_create_autocmd("FileType", {
 -- =============================================================================
 -- 6. USER CUSTOM SCRIPTS
 -- =============================================================================
+local function is_sidebar_buffer(bufnr)
+  local name = vim.api.nvim_buf_get_name(bufnr)
+  local ft = vim.bo[bufnr].filetype
+
+  return name:match(".*NvimTree_%d*$")
+    or ft == "codecompanion"
+end
+
 local function tab_win_closed(winnr)
-  local api = require "nvim-tree.api"
+  local api = require("nvim-tree.api")
   local tabnr = vim.api.nvim_win_get_tabpage(winnr)
   local bufnr = vim.api.nvim_win_get_buf(winnr)
-  local buf_info = vim.fn.getbufinfo(bufnr)[1]
-  local tab_wins = vim.tbl_filter(function(w) return w ~= winnr end, vim.api.nvim_tabpage_list_wins(tabnr))
+
+  local tab_wins = vim.tbl_filter(function(w)
+    return w ~= winnr
+  end, vim.api.nvim_tabpage_list_wins(tabnr))
+
   local tab_bufs = vim.tbl_map(vim.api.nvim_win_get_buf, tab_wins)
 
-  -- NvimTree가 닫힐 때의 처리
-  if buf_info.name:match(".*NvimTree_%d*$") then
+  -- If NvimTree itself was closed, also close the tree cleanly
+  if vim.api.nvim_buf_get_name(bufnr):match(".*NvimTree_%d*$") then
     if not vim.tbl_isempty(tab_bufs) then
       api.tree.close()
     end
-  else
-    -- 코드 창이 닫혔을 때, 남은 창들이 모두 사이드바(NvimTree, Avante)인지 확인
-    local only_sidebars_left = true
-    for _, b in ipairs(tab_bufs) do
-      local ft = vim.api.nvim_get_option_value("filetype", { buf = b })
-      local name = vim.fn.getbufinfo(b)[1].name
-      
-      -- 일반 파일(코드 창)이 하나라도 남아있다면 false 처리
-      if not (name:match(".*NvimTree_%d*$") or ft == "avante" or ft == "avante_input") then
-        only_sidebars_left = false
-        break
-      end
-    end
+    return
+  end
 
-    -- 코드 창이 모두 닫히고 NvimTree나 Avante만 남았다면 전체 종료(:qa)
-    if only_sidebars_left and #tab_bufs > 0 then
-      vim.schedule(function()
-        vim.cmd("qa")
-      end)
+  -- If only sidebars are left, quit Neovim
+  local only_sidebars_left = #tab_bufs > 0
+  for _, b in ipairs(tab_bufs) do
+    if not is_sidebar_buffer(b) then
+      only_sidebars_left = false
+      break
     end
+  end
+
+  if only_sidebars_left then
+    vim.schedule(function()
+      vim.cmd("qa")
+    end)
   end
 end
 

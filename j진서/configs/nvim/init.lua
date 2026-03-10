@@ -50,7 +50,7 @@ require('lazy').setup({
 
   {
     "ravitemer/codecompanion-history.nvim",
-    dependencies = { "olimorris/codecompanion.nvim" },
+    dependencies = { "olimorris/codecompanion.nvim", "folke/snacks.nvim" },
   },
   
   {
@@ -113,13 +113,13 @@ require('lazy').setup({
             save_chat_keymap = "sc",
             auto_save = true,
             continue_last_chat = true,
-            delete_on_clearing_chat = false,
+            delete_on_clearing_chat = true,
             expiration_days = 0,
-            picker = "default",
+            picker = "snacks",
             picker_keymaps = {
-              rename = { n = "r", i = "" },
-              delete = { n = "d", i = "" },
-              duplicate = { n = "y", i = "" },
+              rename = { n = "r", i = "<M-r>" },
+              delete = { n = "d", i = "<M-d>" },
+              duplicate = { n = "y", i = "<M-y>" },
             },
             dir_to_save = vim.fn.stdpath("data") .. "/codecompanion_history",
           },
@@ -131,7 +131,7 @@ require('lazy').setup({
           adapter = "openclaw",
           keymaps = {
             send = {
-              modes = { n = "<CR>", i = "<CR>" },
+              modes = { n = "<CR>", i = "<C-CR>" },
             },
             close = {
               modes = { n = "q" },
@@ -682,3 +682,4 @@ cmp.setup {
     { name = 'luasnip' },
   },
 }
+require("custom_mappings")
